@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://xmg221221.github.io/funnelcompare/sitemap.xml
+Sitemap: https://funnelcompare.com/sitemap.xml

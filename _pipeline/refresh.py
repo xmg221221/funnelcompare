@@ -46,7 +46,7 @@ class Blocked(Exception):
 def _get(url, timeout=75):
     req = urllib.request.Request(
         PROXY + url,
-        headers={"User-Agent": UA, "Accept": "text/plain", "X-Return-Format": "text"},
+        headers={"User-Agent": UA, "Accept": "text/plain"},
     )
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "replace")

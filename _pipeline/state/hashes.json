@@ -12,14 +12,14 @@
       "$97",
       "$245"
     ],
-    "checked": "2026-12-04T01:19:04Z",
+    "checked": "2026-12-04T01:25:08Z",
     "source": "https://systeme.io/pricing"
   },
   "clickfunnels": {
     "sha": "d11b6e87daf8e1447636a9e3e7d401ed4df0db7cfba78957e08bdcb54807282a",
     "size": 20773,
     "prices": [],
-    "checked": "2026-12-04T01:19:04Z",
+    "checked": "2026-12-04T01:25:08Z",
     "source": "https://www.clickfunnels.com/pricing"
   },
   "leadpages": {
@@ -48,7 +48,7 @@
       "$707.97",
       "$1,187.92"
     ],
-    "checked": "2026-12-04T01:19:04Z",
+    "checked": "2026-12-04T01:25:08Z",
     "source": "https://www.leadpages.com/pricing"
   },
   "aweber": {
@@ -111,7 +111,7 @@
       "$9,200.00",
       "$10,500.00"
     ],
-    "checked": "2026-12-04T01:19:04Z",
+    "checked": "2026-12-04T01:25:08Z",
     "source": "https://www.aweber.com/pricing.htm"
   },
   "kartra": {
@@ -128,7 +128,7 @@
       "$429",
       "$549"
     ],
-    "checked": "2026-12-04T01:19:04Z",
+    "checked": "2026-12-04T01:25:08Z",
     "source": "https://kartra.com/pricing/"
   },
   "getresponse": {
@@ -146,7 +146,7 @@
       "$127",
       "$149"
     ],
-    "checked": "2026-12-04T01:19:04Z",
+    "checked": "2026-12-04T01:25:08Z",
     "source": "https://www.getresponse.com/pricing"
   }
 }

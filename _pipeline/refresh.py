@@ -8,6 +8,10 @@ _pipeline/data/plans.json 的动作留给人——一次误报的价格，比晚
 抓取走 r.jina.ai 文本渲染代理：kartra 有 Cloudflare 拦截、getresponse
 是前端渲染，直连拿不到价格。代理返回的是渲染后的正文，按日期/时间把
 易变字段归一化后再算指纹，避免每次都因为页脚年份变化而误报。
+
+两类噪音单独处理，不让它们变成假警报：
+- 反爬拦截：返回的是 Cloudflare 挑战页，标记为「需人工核对」；
+- 渲染不稳：同一页面这次比上次短/长三成以上，判为抓取不完整，不报告变更。
 """
 import hashlib
 import json
@@ -15,7 +19,6 @@ import os
 import re
 import sys
 import time
-import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
@@ -26,25 +29,45 @@ DATA = os.path.join(BASE, "_pipeline", "data", "plans.json")
 PROXY = "https://r.jina.ai/"
 UA = "Mozilla/5.0 (compatible; FunnelCompareBot/1.0; +https://funnelcompare.com/)"
 
+# 反爬页面常见的字样，命中即视为没抓到正文
+BLOCK_MARKERS = (
+    "just a moment",
+    "attention required",
+    "enable javascript and cookies",
+    "verify you are human",
+    "access denied",
+)
 
-def fetch(url, tries=2):
+
+class Blocked(Exception):
+    """抓回来的不是正文。"""
+
+
+def _get(url, timeout=75):
+    req = urllib.request.Request(
+        PROXY + url,
+        headers={"User-Agent": UA, "Accept": "text/plain", "X-Return-Format": "text"},
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def fetch(url, tries=2, wait=20):
     last = None
     for i in range(tries):
         try:
-            req = urllib.request.Request(
-                PROXY + url,
-                headers={"User-Agent": UA, "Accept": "text/plain"},
-            )
-            with urllib.request.urlopen(req, timeout=90) as r:
-                body = r.read().decode("utf-8", "replace")
+            body = _get(url)
+            head = body[:2000].lower()
             if len(body) < 500:
-                raise ValueError("payload too short: %d bytes" % len(body))
+                raise Blocked("正文只有 %d 字节" % len(body))
+            if any(m in head for m in BLOCK_MARKERS):
+                raise Blocked("返回的是反爬挑战页")
             return body
         except Exception as exc:  # noqa: BLE001
             last = exc
             if i + 1 < tries:
-                time.sleep(8)
-    raise RuntimeError(str(last))
+                time.sleep(wait)
+    raise last if last else RuntimeError("unknown")
 
 
 def normalise(text):
@@ -76,12 +99,19 @@ def main():
             previous = json.load(f)
 
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    current, changed, broken = {}, [], []
+    current, changed, broken, blocked, unstable = {}, [], [], [], []
     lines = ["# 定价巡检 · %s" % stamp, ""]
 
     for slug, url in sources.items():
         try:
             body = normalise(fetch(url))
+        except Blocked as exc:
+            blocked.append(slug)
+            lines.append("- %s — 被反爬拦截（%s），需人工打开页面看一眼" % (slug, exc))
+            print("BLOCKED %s: %s" % (slug, exc), file=sys.stderr)
+            if slug in previous:
+                current[slug] = previous[slug]
+            continue
         except Exception as exc:  # noqa: BLE001
             broken.append(slug)
             lines.append("- %s — **抓取失败**：%s" % (slug, exc))
@@ -92,22 +122,38 @@ def main():
 
         digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
         prices = money(body)
+        size = len(body)
         old = previous.get(slug)
-        entry = {"sha": digest, "prices": prices, "checked": stamp, "source": url}
+        entry = {
+            "sha": digest,
+            "size": size,
+            "prices": prices,
+            "checked": stamp,
+            "source": url,
+        }
         current[slug] = entry
 
         if old is None:
             lines.append("- %s — 首次建档，%d 个价格点" % (slug, len(prices)))
-        elif old.get("sha") != digest:
-            changed.append(slug)
-            added = [p for p in prices if p not in set(old.get("prices", []))]
-            removed = [p for p in old.get("prices", []) if p not in set(prices)]
-            lines.append(
-                "- %s — **页面有变更**；新增价格 %s；消失价格 %s"
-                % (slug, ", ".join(added) or "无", ", ".join(removed) or "无")
-            )
-        else:
+        elif old.get("sha") == digest:
             lines.append("- %s — 无变化" % slug)
+        else:
+            prev_size = old.get("size") or 0
+            ratio = size / prev_size if prev_size else 1.0
+            if not 0.7 <= ratio <= 1.4:
+                unstable.append(slug)
+                lines.append(
+                    "- %s — 指纹变了但正文长度从 %d 变到 %d，判为本次渲染不完整，不计变更"
+                    % (slug, prev_size, size)
+                )
+            else:
+                changed.append(slug)
+                added = [p for p in prices if p not in set(old.get("prices", []))]
+                removed = [p for p in old.get("prices", []) if p not in set(prices)]
+                lines.append(
+                    "- %s — **页面有变更**；新增价格 %s；消失价格 %s"
+                    % (slug, ", ".join(added) or "无", ", ".join(removed) or "无")
+                )
 
     with open(hash_path, "w", encoding="utf-8") as f:
         json.dump(current, f, ensure_ascii=False, indent=2)
@@ -121,13 +167,34 @@ def main():
         for slug in changed:
             lines.append("- %s → %s" % (slug, sources[slug]))
 
+    if blocked or broken or unstable:
+        lines += ["", "## 本次没拿干净的", ""]
+        for slug in blocked:
+            lines.append("- %s — 反爬拦截，值得手点一次；连续多周如此就换来源" % slug)
+        for slug in broken:
+            lines.append("- %s — 网络或代理出错" % slug)
+        for slug in unstable:
+            lines.append("- %s — 渲染不完整，下周再看" % slug)
+
     with open(os.path.join(STATE, "report.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
     with open(os.path.join(STATE, "changed.json"), "w", encoding="utf-8") as f:
-        json.dump({"changed": changed, "broken": broken, "checked": stamp}, f)
+        json.dump(
+            {
+                "changed": changed,
+                "blocked": blocked,
+                "broken": broken,
+                "unstable": unstable,
+                "checked": stamp,
+            },
+            f,
+        )
 
-    print("changed=%d broken=%d total=%d" % (len(changed), len(broken), len(sources)))
+    print(
+        "changed=%d blocked=%d broken=%d unstable=%d total=%d"
+        % (len(changed), len(blocked), len(broken), len(unstable), len(sources))
+    )
     return 0
 
 

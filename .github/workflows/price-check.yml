@@ -67,21 +67,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ ! -f _pipeline/state/changed.json ]; then
-            echo "没有巡检结果"
-            exit 0
-          fi
-          n=$(python -c "
-import json, datetime
-d = json.load(open('_pipeline/state/changed.json'))
-# 报告必须是本次跑出来的，避免抓取失败时把上周的结论再发一遍
-fresh = str(d.get('checked', '')).startswith(datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d'))
-print(len(d.get('changed', [])) if fresh else 0)
-")
-          if [ "$n" != "0" ]; then
+          if python _pipeline/should_notify.py; then
             gh issue create \
               --title "定价页有变化：$(date -u +%F)" \
               --body-file _pipeline/state/report.md
-          else
-            echo "全部无变化"
           fi

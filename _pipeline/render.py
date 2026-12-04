@@ -64,6 +64,7 @@ table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:#fff;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
 td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.txt{overflow-wrap:anywhere}
 tr:last-child td{border-bottom:none}
 .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:22px 0}
 .verdict{border-left:3px solid var(--acc)}
@@ -72,6 +73,8 @@ tr:last-child td{border-bottom:none}
 .answer b{color:var(--acc)}
 .cta{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:600;font-size:15px}
 .cta:hover{opacity:.9}
+.cta2{display:inline-block;border:1px solid var(--acc);color:var(--acc);text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600;font-size:15px;background:#fff}
+.cta2:hover{background:#f2f7f5}
 .small{font-size:13px;color:var(--mute)}
 ul{margin:0 0 15px;padding-left:20px}
 li{margin-bottom:6px}
@@ -95,7 +98,13 @@ def money(v):
 def table(headers, rows):
     th = "".join(f"<th>{h}</th>" for h in headers)
     body = "".join(
-        "<tr>" + "".join(f'<td class="num">{c}</td>' for c in r) + "</tr>" for r in rows
+        "<tr>"
+        + "".join(
+            f'<td class="num">{c}</td>' if j < len(r) - 1 else f'<td class="txt">{c}</td>'
+            for j, c in enumerate(r)
+        )
+        + "</tr>"
+        for r in rows
     )
     return f"<table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table>"
 
@@ -153,6 +162,124 @@ def cta_block(product="systeme"):
 <strong>{head}</strong>
 <p>{text}</p>
 <a class="cta" href="{vendor_link(product)}"{rel} target="_blank">{btn}</a>
+<p class="small" style="margin-top:12px">{note}</p>
+</div>
+"""
+
+
+# 次选推荐：每页主 CTA 之后补一个方向相反的出口。
+# 只是把"看完这页还该往哪走"说完，不是再塞一个按钮——所以措辞必须和
+# 正文里已经给出的事实一致，且不重复主 CTA 的理由。
+ALT = {
+    "": (
+        "clickfunnels", "If the template library is what you are missing",
+        "Nothing on this site builds plainer funnels than systeme.io for the money. ClickFunnels at $97 is the library and the funnel tooling people pay the difference for.",
+        "See ClickFunnels' plans"),
+    "systeme-io-pricing/": (
+        "clickfunnels", "If the funnel is the product and email is the side dish",
+        "The $97 buys ClickFunnels' template library and funnel tooling. systeme.io's funnels are plainer and cheaper — pay for the part you will actually open.",
+        "See ClickFunnels' plans"),
+    "systeme-io-vs-clickfunnels/": (
+        "clickfunnels", "If this page talked you into ClickFunnels",
+        "Same figures, other direction: $97 Launch against $17 Startup. ClickFunnels earns that gap on templates and funnel tooling, not on email.",
+        "See ClickFunnels' plans"),
+    "systeme-io-vs-leadpages/": (
+        "leadpages", "If pages are the whole job",
+        "Leadpages at $29 builds the better looking page and hands the list to someone else. If you already have email, that is the smaller bill.",
+        "See Leadpages' plans"),
+    "systeme-io-free-plan/": (
+        "kit", "If the ceiling you hit is subscribers, not funnels",
+        "Kit's free plan covers 10,000 subscribers against systeme.io's 2,000. No funnels, five times the list.",
+        "See Kit's pricing"),
+    "funnel-builder-pricing/": (
+        "clickfunnels", "If price is not the deciding column",
+        "The most expensive tool on the table is also the one with the most funnel tooling. Once you are past price, that is the whole trade.",
+        "See ClickFunnels' plans"),
+    "cheapest-funnel-builder/": (
+        "clickfunnels", "If you would rather pay for the templates",
+        "Cheap gets you a working funnel. $97 gets you the library, the community and the funnel-specific tooling people stay for.",
+        "See ClickFunnels' plans"),
+    "email-marketing-or-funnel-builder-first/": (
+        "kit", "If you have nothing to sell yet",
+        "Then the list comes first, and Kit's free tier covers 10,000 subscribers at no cost while you work out what to sell them.",
+        "See Kit's pricing"),
+    "clickfunnels-pricing/": (
+        "systeme", "If $97 is more than the funnel is worth",
+        "systeme.io Startup is $17 for 5,000 contacts with funnels, email and course hosting. The templates are plainer; the maths is not close.",
+        "See systeme.io's current plans"),
+    "aweber-pricing/": (
+        "systeme", "If you also need the page and the checkout",
+        "AWeber is email only. systeme.io's free plan adds 3 funnels, a course and a checkout at no cost, so one bill covers what AWeber leaves to a second vendor.",
+        "See systeme.io's free plan"),
+    "kit-pricing/": (
+        "systeme", "If the list needs somewhere to buy from",
+        "Kit holds subscribers better than almost anything here, and sells nothing. systeme.io's free tier adds the funnel, the checkout and a course for $0.",
+        "See systeme.io's free plan"),
+    "cheapest-email-marketing-tool/": (
+        "systeme", "If cheap has to include the funnel",
+        "The cheapest email tool is not the cheapest way to sell. systeme.io's $17 plan puts funnels, courses and unlimited sends on one bill.",
+        "See systeme.io's current plans"),
+    "free-email-marketing-plans/": (
+        "systeme", "If you want the funnel on the free plan too",
+        "Kit's free tier carries more subscribers. systeme.io's free tier also builds the funnel, the course and the checkout that Kit cannot.",
+        "See systeme.io's free plan"),
+    "systeme-io-alternatives/": (
+        "clickfunnels", "If templates are the reason you are looking",
+        "Nothing here beats systeme.io on price per contact. If what you actually want is a finished looking funnel, ClickFunnels is the one people move to for that.",
+        "See ClickFunnels' plans"),
+    "aweber-vs-systeme-io/": (
+        "systeme", "If you would rather pay one bill than two",
+        "systeme.io Startup is $17 for 5,000 contacts with funnels, courses and 0% transaction fees — the bundle AWeber cannot assemble at any price.",
+        "See systeme.io's current plans"),
+    "kartra-pricing/": (
+        "systeme", "If $59 for 500 contacts is the sticking point",
+        "systeme.io Startup is $17 for 5,000 contacts covering funnels, email and courses. What you give up is Kartra's automation depth and video hosting.",
+        "See systeme.io's current plans"),
+    "kartra-vs-systeme-io/": (
+        "systeme", "If you are paying Kartra prices for the price",
+        "At 500 contacts the gap is $59 against $17. If the automation, the helpdesk and the video hosting go unopened, you are paying for what you do not use.",
+        "See systeme.io's current plans"),
+    "kartra-alternatives/": (
+        "systeme", "If the swap you are considering is the cheap one",
+        "systeme.io Startup at $17 for 5,000 contacts is the direct replacement for the Essentials tier. It is the one swap here that keeps the checkout and the email.",
+        "See systeme.io's current plans"),
+    "getresponse-pricing/": (
+        "systeme", "If you want the funnel in the same bill",
+        "GetResponse's edge is unlimited sends at $19. systeme.io is $17, also uncapped on sends, and builds the funnel and the checkout GetResponse cannot.",
+        "See systeme.io's current plans"),
+    "getresponse-alternatives/": (
+        "systeme", "If the missing piece is the funnel",
+        "Both Kit and systeme.io beat GetResponse's free account on capacity. systeme.io at $17 is the one that also builds the funnel and hosts the course.",
+        "See systeme.io's current plans"),
+    "getresponse-vs-aweber/": (
+        "systeme", "If neither one can build the page",
+        "Both are email tools with no funnel builder between them. The page, the checkout and the course that sit in front of the list are what systeme.io adds at $17.",
+        "See systeme.io's current plans"),
+    "leadpages-pricing/": (
+        "systeme", "If you also need somewhere to send the traffic",
+        "Leadpages builds the page and stops. systeme.io's $17 plan builds the funnel, sends the email and hosts the course, which is the rest of the stack.",
+        "See systeme.io's current plans"),
+}
+
+
+def alt_cta(slug):
+    """主 CTA 之后的次选。没有配对的页面就不出现，不为了凑数硬塞。"""
+    item = ALT.get(slug.strip("/") + "/" if slug.strip("/") else "")
+    if not item:
+        return ""
+    product, head, text, btn = item
+    aff = product in AFF
+    rel = ' rel="sponsored nofollow noopener"' if aff else ' rel="nofollow noopener"'
+    note = (
+        "Affiliate link. Same price for you."
+        if aff
+        else "Direct link to the vendor's own pricing page."
+    )
+    return f"""
+<div class="box">
+<strong>{head}</strong>
+<p>{text}</p>
+<a class="cta2" href="{vendor_link(product)}"{rel} target="_blank">{btn}</a>
 <p class="small" style="margin-top:12px">{note}</p>
 </div>
 """
@@ -248,6 +375,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 <main><div class="wrap">
 {body}
 {cta_block(product)}
+{alt_cta(slug)}
 {faq_block(faqs)}
 <div class="meta">Every price on this page was read directly from the vendor's own pricing page on {CAPTURED} and re-checked against the plan limits they publish. Where a vendor was running a promotion, the standard price is listed first and the promotional price is labelled separately.</div>
 </div></main>
@@ -293,6 +421,7 @@ def page_home():
 <li><a href="/aweber-pricing/">AWeber pricing, Lite against Plus</a> — $15 and $30 for the same 500 subscribers</li>
 <li><a href="/kit-pricing/">Kit pricing</a> — free up to {P['kit']['plans'][0]['subscribers_up_to']:,} subscribers, paid plans priced around 1,000</li>
 <li><a href="/clickfunnels-pricing/">ClickFunnels pricing</a> — $97, $197, $297, and what the yearly rate really costs</li>
+<li><a href="/leadpages-pricing/">Leadpages pricing</a> — $29 to $199, and the tier where split testing actually starts</li>
 <li><a href="/cheapest-funnel-builder/">The cheapest funnel builder</a> — and what each entry tier leaves out</li>
 <li><a href="/cheapest-email-marketing-tool/">The cheapest email tool we could verify</a></li>
 <li><a href="/kartra-pricing/">Kartra pricing</a> — {money(P['kartra']['plans'][0]['price_monthly'])} for {P['kartra']['plans'][0]['contacts']} contacts, four tiers to {money(P['kartra']['plans'][3]['price_monthly'])}</li>
@@ -325,7 +454,7 @@ def page_home():
         ("How often are prices here updated?",
          f"Every figure is re-read from the vendor's pricing page. The current snapshot is dated {CAPTURED}. Vendors change prices and plan limits without announcement, so treat any number older than a few weeks as unverified."),
     ]
-    return layout("", "Funnel builder and email tool pricing, compared", "Funnel, landing page and email marketing tools compared by real published price and real plan limits. Updated snapshots, no invented numbers.", body, faqs, product="kit")
+    return layout("", "Funnel builder and email tool pricing, compared", "Funnel, landing page and email marketing tools compared by real published price and real plan limits. Updated snapshots, no invented numbers.", body, faqs, product="systeme")
 
 
 # ---------- 页面 2：systeme.io pricing ----------
@@ -817,6 +946,71 @@ def page_aweber_vs_systeme():
                   body, faqs, product="aweber")
 
 
+# ---------- 页面 22：Leadpages pricing ----------
+def page_leadpages_pricing():
+    lp = P["leadpages"]
+    pl = lp["plans"]
+    rows = []
+    for p in pl:
+        base = p["price_monthly"]
+        eff = p["price_annual_first_year_effective"]
+        off = round((1 - eff / base) * 100)
+        adds = []
+        if "pages" in p:
+            adds.append(f"{p['pages']} pages")
+        if p.get("unlimited_pages"):
+            adds.append("unlimited pages")
+        if p.get("unlimited_traffic"):
+            adds.append("unlimited traffic")
+        if p.get("custom_domains"):
+            adds.append(f"{p['custom_domains']} custom domain{'s' if p['custom_domains'] > 1 else ''}")
+        if p.get("blog"):
+            adds.append("built-in blog")
+        if p.get("ab_testing") == "manual":
+            adds.append("dynamic text replacement")
+        if p.get("ab_testing") is True:
+            adds.append("full split testing")
+        if p.get("api"):
+            adds.append("API access")
+        if p.get("custom_slugs"):
+            adds.append("custom slugs")
+        if p.get("limits"):
+            adds.append(p["limits"])
+        rows.append([
+            p["name"], money(base), f"{money(eff)}", f"{money(p['annual_first_year_total'])}",
+            f"{off}%", ", ".join(adds),
+        ])
+    body = f"""
+<h1>Leadpages pricing: four tiers, and the one that actually includes testing</h1>
+<p class="lede">{money(pl[0]['price_monthly'])}, {money(pl[1]['price_monthly'])}, {money(pl[2]['price_monthly'])}, {money(pl[3]['price_monthly'])} monthly — and the cheap end does not include the feature Leadpages is bought for.</p>
+<div class="box verdict">
+<strong>The tier trap, stated plainly</strong>
+<p>The {money(pl[0]['price_monthly'])} Publishing plan has no split testing and none of the optimisation features Leadpages is bought for. Dynamic text replacement arrives at Grow ({money(pl[2]['price_monthly'])}); the full test suite arrives at Advanced ({money(pl[3]['price_monthly'])}). If testing is why you wanted Leadpages, your real entry price is {money(pl[3]['price_monthly'])}, not {money(pl[0]['price_monthly'])}.</p>
+</div>
+{table(["Plan", "$/month", "Year 1 $/month", "Year 1 total", "Discount", "What it adds"], rows)}
+<p class="small">List prices and the annual prepay figures were read from Leadpages' own pricing page on {CAPTURED}. "{lp['promo']}" — the discount differs by tier, which is why the percentage column is per row and not one headline number.</p>
+<h2>What the discount actually is</h2>
+<p>Every figure in the "Year 1" columns is a promotional first-year rate billed as one annual payment: {money(pl[0]['annual_first_year_total'])} on Publishing, {money(pl[1]['annual_first_year_total'])} on Business, {money(pl[2]['annual_first_year_total'])} on Grow, {money(pl[3]['annual_first_year_total'])} on Advanced. The promotion covers the first year only. Paying monthly is the only way to avoid committing a full year to a page builder you have not tested yet.</p>
+<h2>The ladder is not monotonic</h2>
+<p>Business at {money(pl[1]['price_monthly'])} sits above Publishing but below Grow, and it is not simply a smaller Grow: it adds API access and custom slugs, while Grow adds unlimited pages and traffic. Volume and integration are being sold separately here. Read the "What it adds" column rather than assuming the next tier up contains the one below it.</p>
+<h2>What Leadpages does not include at any price</h2>
+<p>Email. There is no sending layer on any tier — Leadpages builds the page and hands the visitor to a separate email tool, which is a second subscription and a second place your list lives. For a one-page offer that is fine. For a funnel with follow-up sequences it is the cost that decides the comparison.</p>
+<h2>The one thing here that is genuinely ahead</h2>
+<p>{lp['notable']}. No email tool or funnel builder on this site has shipped one, and it matters if you build pages by talking to an assistant rather than clicking a canvas.</p>
+"""
+    faqs = [
+        ("How much does Leadpages cost?",
+         f"{money(pl[0]['price_monthly'])}/month for Publishing, {money(pl[1]['price_monthly'])} for Business, {money(pl[2]['price_monthly'])} for Grow and {money(pl[3]['price_monthly'])} for Advanced. The annual first-year rates are {money(pl[0]['price_annual_first_year_effective'])}, {money(pl[1]['price_annual_first_year_effective'])}, {money(pl[2]['price_annual_first_year_effective'])} and {money(pl[3]['price_annual_first_year_effective'])} per month."),
+        ("Does the cheapest Leadpages plan include A/B testing?",
+         f"No. Publishing is {money(pl[0]['price_monthly'])} and explicitly excludes the optimisation features. Full split testing requires Advanced at {money(pl[3]['price_monthly'])}; Grow adds dynamic text replacement in between."),
+        ("Is Leadpages a funnel builder?",
+         "It is a landing page builder. It has no email sending, no course hosting and no order bumps. systeme.io at $17 and ClickFunnels at $97 both include the funnel and the email; Leadpages assumes you already have those."),
+    ]
+    return layout("leadpages-pricing/", "Leadpages pricing: four tiers, and which one includes A/B testing",
+                  "Leadpages costs $29, $49, $99 or $199 a month; first-year annual rates run $11.58 to $98.99. The cheaper tiers exclude the split testing Leadpages is known for.",
+                  body, faqs, product="leadpages")
+
+
 # ---------- 页面 13：ClickFunnels pricing ----------
 def page_clickfunnels_pricing():
     c = P["clickfunnels"]
@@ -873,7 +1067,7 @@ def page_cheapest_funnel():
     ])}
 <p class="small">Entry monthly prices read on {CAPTURED}. Leadpages and ClickFunnels were both running promotions at capture; the figures above are standard prices.</p>
 <h2>Leadpages' entry tier is a pricing decision, not a product</h2>
-<p>The {money(l[0]['price_monthly'])} Publishing plan excludes A/B testing and the optimization features — the things Leadpages is known for. The plan that includes them is Grow at {money(l[2]['price_monthly'])}, more than three times the entry price. If split testing is why you wanted Leadpages, the real entry price is not {money(l[0]['price_monthly'])}.</p>
+<p>The {money(l[0]['price_monthly'])} Publishing plan excludes A/B testing and the optimization features — the things Leadpages is known for. The plan that includes them is Grow at {money(l[2]['price_monthly'])}, more than three times the entry price. If split testing is why you wanted Leadpages, the real entry price is not {money(l[0]['price_monthly'])}. <a href="/leadpages-pricing/">The four-tier breakdown</a> shows which tier carries which test.</p>
 <h2>ClickFunnels' entry tier is fine — the second tier is where it hurts</h2>
 <p>Launch at {money(c[0]['price_monthly'])} is a complete funnel builder. The pressure comes at Scale, {money(c[1]['price_monthly'])}, when you need more workspaces or the automation limits that come with them. That is a {money(c[1]['price_monthly']-c[0]['price_monthly'])} step, and it is the single largest upgrade jump on this site.</p>
 <h2>What "cheap" does not cover</h2>
@@ -1185,6 +1379,7 @@ PAGES.extend([
     ("systeme-io-alternatives/", page_systeme_alternatives),
     ("aweber-vs-systeme-io/", page_aweber_vs_systeme),
     ("clickfunnels-pricing/", page_clickfunnels_pricing),
+    ("leadpages-pricing/", page_leadpages_pricing),
     ("cheapest-funnel-builder/", page_cheapest_funnel),
     ("email-marketing-or-funnel-builder-first/", page_email_vs_funnel),
     ("kartra-pricing/", page_kartra_pricing),
@@ -1246,6 +1441,10 @@ ANSWER = {
     "clickfunnels-pricing/": f"<b>In short:</b> Launch {money(97)}, Scale {money(197)}, Optimize {money(297)} at list; "
         f"annual billing cuts them to {money(81)}, {money(164)} and {money(248)} effective. "
         "The black-Friday figure is a first-year discount, not a renewal price.",
+
+    "leadpages-pricing/": f"<b>In short:</b> Publishing {money(29)}, Business {money(49)}, Grow {money(99)}, Advanced {money(199)} monthly; "
+        f"first-year annual rates are {money(11.58)}–{money(98.99)}. "
+        f"The {money(29)} plan excludes A/B testing — testing starts at Grow and is only complete at Advanced.",
 
     "cheapest-funnel-builder/": f"<b>In short:</b> the cheapest way into a funnel builder is systeme.io's {money(17)} Startup plan; "
         f"ClickFunnels starts at {money(97)}. The catch is what each one leaves out — systeme.io caps funnels per plan, ClickFunnels caps workspaces.",

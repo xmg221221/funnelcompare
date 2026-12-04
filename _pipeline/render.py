@@ -5,6 +5,8 @@
 """
 import json
 import os
+import re
+import shutil
 from datetime import date
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -380,13 +382,51 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 <div class="meta">Every price on this page was read directly from the vendor's own pricing page on {CAPTURED} and re-checked against the plan limits they publish. Where a vendor was running a promotion, the standard price is listed first and the promotional price is labelled separately.</div>
 </div></main>
 <footer><div class="wrap">
-funnelcompare tracks what funnel, landing-page and email tools actually cost and what their plans actually limit you to. Prices change without notice — treated every figure here as a snapshot, not a promise.<br><br>
+funnelcompare tracks what funnel, landing-page and email tools actually cost and what their plans actually limit you to. Prices change without notice — treat every figure here as a snapshot, not a promise.<br><br>
 This site is reader-supported. Links to systeme.io and ClickFunnels are affiliate links: if you subscribe through one, we may earn a commission at no extra cost to you, and each one is labelled on the page before you click it. In the wording ClickFunnels asks for: we are an independent ClickFunnels affiliate, not an employee, and we receive referral payments from ClickFunnels. Every other outbound link goes straight to the vendor's own pricing page, unmonetised. No vendor has paid for placement, ranking or wording, and no ranking on this site is for sale. Prices are read directly from the vendors' own pricing pages and dated on each page.
 </div></footer>
 </body></html>"""
 
 
+PNAME = {
+    "systeme-io": "systeme.io", "clickfunnels": "ClickFunnels", "leadpages": "Leadpages",
+    "aweber": "AWeber", "kit": "Kit", "kartra": "Kartra", "getresponse": "GetResponse",
+}
+
+
+def _pair_sides(slug):
+    s = slug.rstrip("/")
+    return s.split("-vs-", 1) if "-vs-" in s else None
+
+
+def related_block(slug, limit=4):
+    me = _pair_sides(slug)
+    if not me:
+        return ""
+    picks = []
+    for other, _ in PAGES:
+        o = _pair_sides(other) if other else None
+        if not o or other == slug:
+            continue
+        if set(o) & set(me):
+            picks.append(other)
+    if not picks:
+        return ""
+    items = "".join(
+        f'<li><a href="/{o}">{PNAME.get(_pair_sides(o)[0], _pair_sides(o)[0])} vs '
+        f'{PNAME.get(_pair_sides(o)[1], _pair_sides(o)[1])}</a></li>'
+        for o in picks[:limit]
+    )
+    return f'<h2>Related comparisons</h2>\n<ul>{items}</ul>\n'
+
+
 def write_page(slug, html):
+    block = related_block(slug)
+    if block and "Related comparisons" not in html:
+        if "<footer" in html:
+            html = html.replace("<footer", block + "<footer", 1)
+        else:
+            html = html + block
     d = os.path.join(OUT, slug) if slug else OUT
     os.makedirs(d, exist_ok=True)
     path = os.path.join(d, "index.html")
@@ -1012,6 +1052,46 @@ def page_leadpages_pricing():
                   body, faqs, product="leadpages")
 
 
+# ---------- 页面 39：方法与数据 ----------
+def page_method():
+    body = f"""
+<h1>How these prices were collected, and what this site cannot verify</h1>
+<p class="lede">Every figure on every page comes from the vendor's own pricing page, read on the date stamped on that page. Nothing here is quoted from a press kit, a review roundup or another comparison site.</p>
+<h2>The capture process</h2>
+<ul>
+<li>Each vendor's pricing page is opened through a text-rendering fetch, because several of these pages build their price table in JavaScript and a plain request returns an empty shell.</li>
+<li>Plan names, list prices, annual prices, contact or subscriber ceilings and the limits each tier withholds are written into a single JSON file, with the capture date attached.</li>
+<li>Promotional prices are stored separately from list prices. Where a vendor was running an offer, the page shows the standard price first and labels the discount as a first-year rate.</li>
+<li>A scheduled job re-reads all 7 pricing pages every Monday and rewrites the site only when something changed.</li>
+</ul>
+<h2>What is checked automatically, and what is not</h2>
+<p>The weekly job compares the text it fetches against the previous capture. If a page is blocked by a bot filter, it is recorded as blocked rather than as a price change — those two states are kept apart on purpose, because a blocked fetch and a real price rise look identical to a naive scraper and only one of them should change a page.</p>
+<p>Kit's pricing page sits behind a Cloudflare challenge and is blocked on most runs. Its figures here were captured on {CAPTURED} and are the least fresh on the site; they are worth re-checking by hand each quarter rather than trusting indefinitely.</p>
+<h2>Where the numbers do not line up</h2>
+<p>Vendors count different things. systeme.io and Kartra count contacts, Kit and GetResponse count subscribers, AWeber counts subscribers and caps sends, Leadpages counts pages. A contact and a subscriber are close but not identical once you have unsubscribes and non-openers. The per-contact column divides the entry price by the entry capacity so the comparison is at least arithmetic rather than vibes, and where a vendor does not bill by contact the column reads n/a instead of a number that would imply otherwise.</p>
+<h2>Editorial rules this site holds itself to</h2>
+<ul>
+<li>No vendor has paid for placement, ranking or wording, and no ranking is for sale.</li>
+<li>Links to systeme.io and ClickFunnels are affiliate links and are labelled as such before you click. Every other outbound link goes straight to the vendor's page, unmonetised.</li>
+<li>No table is ordered by commission. Where a cheaper or free tool wins on price, it is stated as the winner even when it pays nothing.</li>
+<li>No invented numbers. If a figure could not be read from the vendor, it is absent, not estimated.</li>
+</ul>
+<h2>The dataset is public</h2>
+<p>The JSON that generates these pages is served at <a href="/data/plans.json">/data/plans.json</a>. It is free to reuse for any purpose with attribution to funnelcompare.com — the point of publishing it is that a dated snapshot is more useful than another undated opinion.</p>
+"""
+    faqs = [
+        ("How often are the prices updated?",
+         f"A scheduled job re-reads every vendor's pricing page every Monday and rewrites the site when something changed. The capture date on each page is the last time that vendor's page was actually read, currently {CAPTURED}."),
+        ("Why are there no star ratings or scores?",
+         "Because a score is an editorial preference wearing a number. The figures, the limits and the date are here instead, so you can apply your own weighting to a price you can check."),
+        ("How does this site make money?",
+         "Affiliate commissions from systeme.io and ClickFunnels when a reader subscribes through a labelled link. No vendor pays for a position, and the comparisons where those two lose are published all the same."),
+    ]
+    return layout("method/", "How funnelcompare collects its pricing data",
+                  "The capture process behind every price on this site: text-rendered reads of vendor pricing pages, weekly re-checks, promotions separated from list prices, and the limits of what can be verified.",
+                  body, faqs, product="systeme")
+
+
 # ---------- 参数化对比页 ----------
 # 表格和算术由脚本生成，判断句逐页手写。同一个模板套 16 页会变成薄内容，
 # 所以每页的 verdict、中段和取舍都必须回答这两家特有的问题。
@@ -1289,6 +1369,250 @@ PAIR_DEFS = [
 ]
 
 
+PAIR_DEFS += [
+    dict(
+        slug="clickfunnels-vs-aweber/", a="clickfunnels", b="aweber",
+        title="ClickFunnels vs AWeber (2026): $97 With Email, $15 Without Funnels",
+        desc="ClickFunnels includes email sending at $97 a month; AWeber charges $15 and builds no funnel. The question is whether the email inside ClickFunnels is good enough to retire the specialist.",
+        h1="ClickFunnels vs AWeber: $97 with email, $15 without funnels",
+        lede="AWeber is the email tool other email tools are measured against. ClickFunnels includes email at six times the price. The only question that matters: is the included email good enough.",
+        verdict_head="Paying twice for one of these is the usual mistake",
+        verdict="ClickFunnels sends email to the contacts in your funnel and charges nothing extra for it. AWeber sends email better — deliverability tooling, a longer history, 5,000 sends a month at the entry tier. If ClickFunnels' sending meets your volume, $15 a month buys you a second inbox rather than a capability. If your list is the business, the specialist is worth keeping and the $97 should be spent on traffic.",
+        mid_head="The send cap that actually bites",
+        mid_text="AWeber Lite stops at 5,000 sends for 500 subscribers — roughly ten sends per person per month. ClickFunnels does not publish a send cap on its pricing table, and that absence is not the same as unlimited. If your sequences are long, the tool with the published limit is at least honest about where the wall is.",
+        pick_a=[
+            "Your funnel sends a handful of emails and you have no list to migrate",
+            "You want the checkout, the order bump and the delivery in one bill",
+            "You would rather not run two vendors for a five-email sequence",
+        ],
+        pick_b=[
+            "Your list is the asset and deliverability is the priority",
+            "You send often enough that a published send cap is the number you plan around",
+            "You already have a checkout and only need the sending layer",
+        ],
+        faqs=[
+            ("Does ClickFunnels include email marketing?",
+             "Yes, sending is included in the plans rather than billed as an add-on. What it does not publish is a monthly send cap, so capacity has to be checked against your own sequence length."),
+            ("Is AWeber cheaper than ClickFunnels?",
+             "At entry, $15 against $97. But AWeber builds no funnel, checkout or course, so the comparison at equal capability shifts by several times in the other direction."),
+            ("Can I use both?",
+             "Plenty of people do — AWeber for the list, ClickFunnels for the offer. It is only rational once the list is big enough that losing it would hurt more than $15 a month."),
+        ],
+        answer="<b>In short:</b> ClickFunnels at $97 includes email sending; AWeber at $15 does email only, with 5,000 sends for 500 subscribers. If your funnel sends a handful of emails, the $15 is a second inbox; if the list is the business, it is the better $15 you will spend.",
+    ),
+    dict(
+        slug="leadpages-vs-aweber/", a="leadpages", b="aweber",
+        title="Leadpages vs AWeber (2026): The Page and the List, Bought Separately",
+        desc="Leadpages $29 plus AWeber $15 is $44 a month for a page and a list. The same two jobs cost $17 on one bill elsewhere. What the $27 difference actually buys.",
+        h1="Leadpages vs AWeber: the page and the list, bought separately",
+        lede="Neither of these is a funnel builder. Bought together they cost $44 a month and still cannot take a payment.",
+        verdict_head="$44 for two halves of a funnel with no checkout",
+        verdict="Leadpages builds the page at $29; AWeber keeps the list at $15. Together that is $44 and the visitor still has to be handed to a third tool to pay you. The honest comparison is not these two against each other — it is $44 against systeme.io's $17, which does pages, email and the checkout on one bill. Buy these two only if you are deliberately buying best-in-class email.",
+        mid_head="What you gain for the extra $27",
+        mid_text="AWeber's deliverability tooling is real and Leadpages' page designer is better than most bundled ones. That is the trade: $27 a month for two specialists instead of one generalist. It is defensible for a newsletter business and hard to defend for anyone who still needs a checkout.",
+        pick_a=[
+            "You want better looking pages than any bundled builder produces",
+            "You already have email and are only replacing the page layer",
+            "You need the page, not the funnel infrastructure around it",
+        ],
+        pick_b=[
+            "Deliverability is the constraint, not page design",
+            "You send to a large list and want a published send cap you can plan around",
+            "You are building a newsletter rather than a sales funnel",
+        ],
+        faqs=[
+            ("Do I need both Leadpages and AWeber?",
+             "Only if you have decided the checkout belongs to a third vendor. Leadpages has no sending and AWeber has no page builder, so the pair is a complete email stack minus the payment step."),
+            ("What do they cost together?",
+             "$44 a month at entry, $29 and $15. systeme.io covers pages, email and checkout at $17 for 5,000 contacts."),
+            ("Which one first?",
+             "AWeber, if you have no list. A page with no list is a billboard in a field."),
+        ],
+        answer="<b>In short:</b> Leadpages $29 plus AWeber $15 is $44 for a page and a list, and still no checkout. The same two jobs sit on one bill at $17 elsewhere. This combination is for people deliberately buying specialist email, not for people assembling a funnel.",
+    ),
+    dict(
+        slug="leadpages-vs-kit/", a="leadpages", b="kit",
+        title="Leadpages vs Kit (2026): $29 for Pages, $0 for 10,000 Subscribers",
+        desc="Kit is free to 10,000 subscribers and includes a landing page. Leadpages charges $29 for better pages and no list. Whether the $29 is worth paying depends on how much the page matters.",
+        h1="Leadpages vs Kit: $29 for pages, $0 for 10,000 subscribers",
+        lede="Kit already gives you a landing page for nothing. Leadpages charges $29 for a better one. That is the entire comparison.",
+        verdict_head="Kit's free plan makes this a design decision, not a cost one",
+        verdict="Kit's free tier holds 10,000 subscribers and ships a landing page builder. Leadpages at $29 builds a better page, with 25 pages, a custom domain and a blog, and no email at all. If your page is a squeeze page that collects an address, Kit's is adequate and free. If the page is what converts a visitor into a buyer of a $200 product, $29 for a better page is a rounding error.",
+        mid_head="Where the $29 stops being optional",
+        mid_text="A/B testing is the reason most people want Leadpages, and it is not on the $29 plan — dynamic text replacement starts at $99 and the full test suite at $199. Kit's free tier has no test at all. So the real question is not $0 against $29, it is $0 against $99 once you intend to test anything.",
+        pick_a=[
+            "The page itself is the conversion mechanism and it has to look right",
+            "You need a custom domain, a blog and more than one page",
+            "You already have email elsewhere and are replacing the page layer only",
+        ],
+        pick_b=[
+            "You need 10,000 subscribers for nothing",
+            "A single squeeze page is all the design you need",
+            "You would rather spend the $29 on traffic than on typography",
+        ],
+        faqs=[
+            ("Does Kit include landing pages?",
+             "Yes, on the free plan. They are functional rather than designed — enough to collect an address, not enough to sell a $200 product on their own."),
+            ("Is Leadpages worth $29 when Kit is free?",
+             "Only if the page is doing the selling. For a squeeze page, Kit's free builder and 10,000 free subscribers win on cost by a wide margin."),
+            ("Do either of them take payments?",
+             "Neither. Both hand the visitor to a separate checkout — which is the job systeme.io and ClickFunnels are actually paid for."),
+        ],
+        answer="<b>In short:</b> Kit's free plan holds 10,000 subscribers and includes a landing page builder; Leadpages charges $29 for better pages and no email. If the page is a squeeze page, Kit wins at $0. If the page is what sells, $29 is cheap — and testing starts at $99.",
+    ),
+    dict(
+        slug="leadpages-vs-kartra/", a="leadpages", b="kartra",
+        title="Leadpages vs Kartra (2026): $30 Buys the Rest of the Funnel",
+        desc="Leadpages is $29 for pages. Kartra is $59 for pages, email, checkout, video hosting and a helpdesk. The $30 gap is the cheapest upgrade on this site.",
+        h1="Leadpages vs Kartra: $30 buys the rest of the funnel",
+        lede="$29 against $59 looks like a 2x gap. It is the smallest functional gap on this site, because $30 is what the checkout, the email and the delivery cost here.",
+        verdict_head="The cheapest way to stop stitching vendors together",
+        verdict="Kartra at $59 includes what Leadpages at $29 leaves out: email sending, a checkout, video hosting, a helpdesk and automation. Its ceiling is 500 contacts, which is small, and its depth is real. If you are currently paying Leadpages $29 plus an email tool plus a checkout, $59 is not a price increase — it is a consolidation.",
+        mid_head="Where Leadpages still wins",
+        mid_text="Page quality and speed. Leadpages has spent a decade on one thing; Kartra's page builder is one module among many and it shows in the editor. If you publish pages weekly and never touch the automation, you are paying $30 a month for modules that stay closed.",
+        pick_a=[
+            "The page is the product and you publish often",
+            "You have email and checkout handled and want the better editor",
+            "You prefer paying two vendors you understand to one bundle you do not",
+        ],
+        pick_b=[
+            "You are paying three vendors today and want one bill",
+            "The automation, video hosting and helpdesk will actually be used",
+            "500 contacts covers your first year, which for most people it does",
+        ],
+        faqs=[
+            ("Is Kartra worth $30 more than Leadpages?",
+             "If it replaces an email tool and a checkout, yes — $59 is less than $29 plus those two. If you only need pages, the $30 buys modules you will not open."),
+            ("How many contacts does Kartra include at $59?",
+             "500. That is the real limit of the entry tier and the reason its per-contact cost is the highest on this site."),
+            ("Does Leadpages have automation?",
+             "No. It has no sending, no sequences and no checkout, so there is nothing to automate. Everything after the page belongs to another vendor."),
+        ],
+        answer="<b>In short:</b> Leadpages is $29 for pages and nothing else; Kartra is $59 for pages plus email, checkout, video and helpdesk at 500 contacts. The $30 gap is the cheapest consolidation available here — but only if you open the modules.",
+    ),
+    dict(
+        slug="leadpages-vs-getresponse/", a="leadpages", b="getresponse",
+        title="Leadpages vs GetResponse (2026): $48 Together, $19 for Sends",
+        desc="Leadpages $29 plus GetResponse $19 is $48 for pages and unlimited email. GetResponse alone is $19 and includes landing pages. Paying the extra $29 has to be justified by design.",
+        h1="Leadpages vs GetResponse: $48 together, $19 for unlimited sends",
+        lede="GetResponse already builds landing pages. Leadpages charges $29 for better ones. The question is what $29 of design is worth against unlimited sends at $19.",
+        verdict_head="One of these is redundant unless you care about the editor",
+        verdict="GetResponse Starter is $19, sends without a monthly cap, and includes a page builder. Leadpages is $29, builds better pages and sends nothing. Bought together they are $48 — the same two jobs systeme.io does at $17. This pairing only makes sense if the page is where the money is made and you refuse to compromise on the editor.",
+        mid_head="Why unlimited sends changes the maths",
+        mid_text="GetResponse's $19 has no send ceiling, which matters as soon as your sequences get long. Leadpages has no sending at all, so its $29 buys nothing on that axis. For a list-first business, the $19 is doing all the work and the $29 is a design luxury.",
+        pick_a=[
+            "Page design is the differentiator and you publish a lot of them",
+            "You need A/B testing and accept that it starts at $99",
+            "You already have an email tool you will not replace",
+        ],
+        pick_b=[
+            "You send a lot and want the cap removed rather than raised",
+            "You want the cheapest credible plan with landing pages included",
+            "Your revenue happens downstream of the email, not on the page",
+        ],
+        faqs=[
+            ("Is Leadpages better than GetResponse's page builder?",
+             "For design, generally yes — it is the whole product rather than one module. Whether that is worth $29 depends on how much of your revenue is decided on the page."),
+            ("What do both cost?",
+             "$48 at entry, $29 and $19. systeme.io covers pages, email and checkout at $17 with 5,000 contacts."),
+            ("Does GetResponse cap sends?",
+             "No. Paid plans include unlimited monthly sends, which is the single strongest argument for it over any page builder at this price."),
+        ],
+        answer="<b>In short:</b> GetResponse is $19 with unlimited sends and landing pages included; Leadpages is $29 for better pages and no sending. Together they are $48 for two jobs that cost $17 elsewhere — so buy the pair only if page design is what makes your money.",
+    ),
+    dict(
+        slug="aweber-vs-kit/", a="aweber", b="kit",
+        title="AWeber vs Kit (2026): 10,000 Free Subscribers Against 500 at $15",
+        desc="Both are email tools and neither builds a funnel. Kit is free to 10,000 subscribers; AWeber charges $15 for 500. The free tiers decide this before the paid plans do.",
+        h1="AWeber vs Kit: 10,000 free subscribers against 500 at $15",
+        lede="Two pure email tools, no checkouts, no funnels. This is the rare comparison where both sides are the same category.",
+        verdict_head="Kit's free tier is twenty times AWeber's paid entry",
+        verdict="Kit's free plan holds 10,000 subscribers at $0. AWeber's entry plan costs $15 for 500. That is not a pricing difference, it is a different theory of the market: Kit gives away capacity to capture the long tail, AWeber charges from the first subscriber and invests in deliverability instead. Anyone under 10,000 subscribers should start on Kit and ask whether they need AWeber's tooling at all.",
+        mid_head="The ladder inverts once you pay",
+        mid_text="Kit's paid plan starts at $33 for 1,000 subscribers — smaller than its own free tier, because free covers 10,000. AWeber's $15 covers 500 and $35 covers 2,500. At 2,500 subscribers AWeber is $35 and Kit is free. The only way AWeber wins the arithmetic is on features, not capacity.",
+        pick_a=[
+            "Deliverability and a decade of sender reputation are what you are buying",
+            "You want a published send cap and a plan that scales in clean steps to 15,000",
+            "You send to a list where a single inbox placement is worth more than $35",
+        ],
+        pick_b=[
+            "You are under 10,000 subscribers — which is most people for years",
+            "You want automation included on the free tier rather than a paid feature",
+            "You would rather spend the $15 on traffic than on the tool",
+        ],
+        faqs=[
+            ("Which is cheaper, AWeber or Kit?",
+             "Kit, by a wide margin. Its free plan covers 10,000 subscribers; AWeber's cheapest plan is $15 for 500. Kit's first paid tier is $33 at 1,000 subscribers."),
+            ("Do either of them build sales funnels?",
+             "No. Both host landing pages and send email. Neither has a checkout, an order bump or course hosting."),
+            ("Which has better deliverability?",
+             "AWeber, on operating history and tooling. Whether that matters before you have a list worth protecting is a separate question — and at 500 subscribers, it usually does not."),
+        ],
+        answer="<b>In short:</b> Kit is free to 10,000 subscribers; AWeber is $15 for 500 and $35 for 2,500. Neither builds a funnel. Under 10,000 subscribers Kit wins on cost outright; AWeber's case is deliverability tooling, not capacity.",
+    ),
+    dict(
+        slug="aweber-vs-kartra/", a="aweber", b="kartra",
+        title="AWeber vs Kartra (2026): $15 for Sends, $59 for Everything Else",
+        desc="AWeber is $15 and sends email. Kartra is $59 and sends email plus funnels, checkout, video and helpdesk. Forty-four dollars separates an email tool from a business operating system.",
+        h1="AWeber vs Kartra: $15 for sends, $59 for everything else",
+        lede="Both send email to a small list. One charges for that and stops; the other charges four times as much and keeps going.",
+        verdict_head="The $44 is buying four modules you may never open",
+        verdict="AWeber at $15 covers 500 subscribers and 5,000 sends with the best deliverability reputation on this site. Kartra at $59 covers 500 contacts and adds funnels, a checkout, video hosting and a helpdesk. If your funnel is one page and one product, those modules are worth something. If you are running a newsletter, they are $44 a month of unused software.",
+        mid_head="Cost per contact at the entry tier",
+        mid_text="AWeber is $0.030 per subscriber at entry; Kartra is $0.118 — nearly four times the rate for the same 500 people. Kartra's premium is not a rounding error at this tier; it is the entire justification for the product. Pay it only if the checkout and the helpdesk are doing real work.",
+        pick_a=[
+            "Email is the product and the list is the asset",
+            "You want the lowest cost per subscriber with a published send cap",
+            "You already have a checkout, or you sell through someone else's",
+        ],
+        pick_b=[
+            "You need the checkout, the upsell and the delivery in one place",
+            "The helpdesk and video hosting replace two other subscriptions",
+            "You want the 14-day trial before committing to $59",
+        ],
+        faqs=[
+            ("Is Kartra worth four times AWeber?",
+             "Only if you use the checkout, video hosting and helpdesk. On email alone, Kartra costs $0.118 per contact against AWeber's $0.030 for the same 500 people."),
+            ("Which one should a newsletter use?",
+             "AWeber. A newsletter needs sending and a landing page, not order bumps and a helpdesk."),
+            ("Do both have free trials?",
+             "Kartra has 14 days. AWeber has a free account and a trial rather than a permanent free plan at this tier."),
+        ],
+        answer="<b>In short:</b> AWeber is $15 for 500 subscribers and 5,000 sends; Kartra is $59 for 500 contacts plus funnels, checkout, video and helpdesk. That is $0.030 against $0.118 per contact — justified only if the four extra modules are actually used.",
+    ),
+    dict(
+        slug="kit-vs-getresponse/", a="kit", b="getresponse",
+        title="Kit vs GetResponse (2026): 10,000 Free Against $19 Unlimited",
+        desc="Kit is free to 10,000 subscribers; GetResponse charges $19 at 1,000 with unlimited sends. Above 1,000 subscribers GetResponse costs less than Kit's first paid tier — if sends are what you need.",
+        h1="Kit vs GetResponse: 10,000 free against $19 unlimited",
+        lede="One gives away ten times the capacity and charges more once you pay. The other charges from the start and never counts your sends.",
+        verdict_head="Free is not the same as cheapest",
+        verdict="Kit's free plan covers 10,000 subscribers at $0; its first paid tier is $33 at 1,000. GetResponse is $19 at 1,000 with no send cap. So between 1,000 and 10,000 subscribers there is a band where GetResponse costs less than Kit's paid plan while Kit's free plan still works. Which one is cheaper depends entirely on whether you send more than Kit's free tier allows.",
+        mid_head="The send cap is the number Kit does not publish",
+        mid_text="GetResponse publishes unlimited monthly sends on paid plans. Kit's free tier is capacity-generous and its sending limits are the part to check before you migrate a list. For a weekly newsletter, either works. For daily sequences to 8,000 people, the tool with the published cap is the safer bet.",
+        pick_a=[
+            "You want 10,000 subscribers at $0 and sending is modest",
+            "You want automation included on the free tier",
+            "You are building an audience before you have anything to sell",
+        ],
+        pick_b=[
+            "You send often and want the cap removed rather than raised",
+            "You want a paid plan at $19 rather than $33 for the same 1,000 subscribers",
+            "You need a page builder in the same bill",
+        ],
+        faqs=[
+            ("Which is cheaper at 1,000 subscribers?",
+             "GetResponse at $19, against Kit's $33 paid tier. Kit's free plan still covers 1,000 subscribers at $0, so the honest answer is that free beats both until you hit a limit."),
+            ("Does Kit have unlimited sends?",
+             "Its free tier is generous on subscribers; sending limits are the figure to verify on your own plan before moving a large list. GetResponse publishes unlimited monthly sends explicitly."),
+            ("Do either build a sales funnel?",
+             "Neither. Both are email tools with landing pages. There is no checkout, order bump or course hosting on either pricing page."),
+        ],
+        answer="<b>In short:</b> Kit is free to 10,000 subscribers and $33 at 1,000 once you pay; GetResponse is $19 at 1,000 with unlimited sends. Between 1,000 and 10,000 subscribers GetResponse can cost less than Kit's paid plan — but $0 still beats both until a limit is reached.",
+    ),
+]
+
+
 def make_pair_page(cfg):
     def _page():
         s_a, s_b = LADDER[cfg["a"]], LADDER[cfg["b"]]
@@ -1391,7 +1715,7 @@ def page_cheapest_funnel():
 <h2>ClickFunnels' entry tier is fine — the second tier is where it hurts</h2>
 <p>Launch at {money(c[0]['price_monthly'])} is a complete funnel builder. The pressure comes at Scale, {money(c[1]['price_monthly'])}, when you need more workspaces or the automation limits that come with them. That is a {money(c[1]['price_monthly']-c[0]['price_monthly'])} step, and it is the single largest upgrade jump on this site.</p>
 <h2>What "cheap" does not cover</h2>
-<p>None of these three prices includes the thing that decides whether a funnel works: traffic, an offer, and enough testing to find out. The software is the cheapest part of the equation at every tier.</p>
+<p>Not one of these three prices includes the thing that decides whether a funnel works: traffic, an offer, and enough testing to find out. The software is the cheapest part of the equation at every tier.</p>
 """
     faqs = [
         ("What is the cheapest funnel builder?",
@@ -1539,7 +1863,7 @@ def page_kartra_vs_systeme():
         ["Funnels", "Included", f"{s[1]['funnels']}"],
         ["Courses", "Included", f"{s[1]['courses']}"],
         ["Products", f"{k[0]['products']}", "Unlimited"],
-        ["Free tier", "None", f"{s[0]['contacts']:,} contacts"],
+        ["Free tier", "No free plan", f"{s[0]['contacts']:,} contacts"],
         ["Trial", f"{P['kartra']['trial_days']} days", "Permanent free plan"],
     ])}
 <p class="small">Both read from the vendors' own pricing pages on {CAPTURED}.</p>
@@ -1621,10 +1945,10 @@ def page_getresponse_alternatives():
 {table(["Alternative", "Entry price", "Sends", "Funnels / courses", "Best for"],
     [
         ["Kit Free", money(0), "Included", "Landing pages only", f"Up to {kf['subscribers_up_to']:,} subscribers, no cost"],
-        ["AWeber Lite", money(aw['monthly']), f"{aw['sends']:,} cap", "None", "Cheapest paid email"],
-        ["GetResponse Starter", money(g[0]['price_monthly']), "Unlimited", "None", "High send volume on a small list"],
+        ["AWeber Lite", money(aw['monthly']), f"{aw['sends']:,} cap", "No free tier", "Cheapest paid email"],
+        ["GetResponse Starter", money(g[0]['price_monthly']), "Unlimited", "No free tier", "High send volume on a small list"],
         ["systeme.io Startup", money(s[1]['price_monthly']), "Unlimited", f"{s[1]['funnels']} funnels, {s[1]['courses']} courses", "Selling something, not just emailing"],
-        ["Leadpages Publishing", money(29), "None", "Landing pages only", "Pages without email"],
+        ["Leadpages Publishing", money(29), "No sending", "Landing pages only", "Pages without email"],
     ])}
 <p class="small">Prices read from each vendor on {CAPTURED}.</p>
 <h2>Where GetResponse is genuinely hard to replace</h2>
@@ -1665,7 +1989,7 @@ def page_getresponse_vs_aweber():
         ["Monthly billed yearly", money(aw_year_month), money(g['price_annual_effective'])],
         ["Subscribers at this price", f"{aw['subscribers']:,}", "1,000"],
         ["Monthly sends", f"{aw['sends']:,}", "Unlimited"],
-        ["Send cap per subscriber", f"{aw['sends']//aw['subscribers']}", "None"],
+        ["Send cap per subscriber", f"{aw['sends']//aw['subscribers']}", "Not published"],
         ["Free account", "Advertised, limits not published", f"Yes, with badge"],
         ["Trial", "14 days", f"{P['getresponse']['trial_days']} days"],
         ["Funnels", "No", "No"],
@@ -1700,6 +2024,7 @@ PAGES.extend([
     ("aweber-vs-systeme-io/", page_aweber_vs_systeme),
     ("clickfunnels-pricing/", page_clickfunnels_pricing),
     ("leadpages-pricing/", page_leadpages_pricing),
+    ("method/", page_method),
     ("cheapest-funnel-builder/", page_cheapest_funnel),
     ("email-marketing-or-funnel-builder-first/", page_email_vs_funnel),
     ("kartra-pricing/", page_kartra_pricing),
@@ -1768,6 +2093,10 @@ ANSWER = {
         f"first-year annual rates are {money(11.58)}–{money(98.99)}. "
         f"The {money(29)} plan excludes A/B testing — testing starts at Grow and is only complete at Advanced.",
 
+    "method/": f"<b>In short:</b> every price on this site was read from the vendor's own pricing page through a text-rendering fetch on {CAPTURED}, "
+        "re-checked weekly by a scheduled job, with promotions stored separately from list prices. "
+        "The generating JSON is public at /data/plans.json, and Kit's page is the one figure that cannot be re-read automatically.",
+
     "cheapest-funnel-builder/": f"<b>In short:</b> the cheapest way into a funnel builder is systeme.io's {money(17)} Startup plan; "
         f"ClickFunnels starts at {money(97)}. The catch is what each one leaves out — systeme.io caps funnels per plan, ClickFunnels caps workspaces.",
 
@@ -1818,8 +2147,47 @@ def write_sitemap():
     print("wrote sitemap.xml + robots.txt")
 
 
+def page_label(slug):
+    s = slug.rstrip("/")
+    if "-vs-" in s:
+        a, b = s.split("-vs-", 1)
+        return f"{PNAME.get(a, a)} vs {PNAME.get(b, b)}"
+    for suf in ("-pricing", "-alternatives", "-free-plan"):
+        if s.endswith(suf):
+            base = s[: -len(suf)]
+            if base in PNAME:
+                return f"{PNAME[base]} {suf.strip('-').replace('-', ' ')}"
+    return s.replace("-", " ")
+
+
+def write_extras():
+    os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
+    shutil.copyfile(DATA, os.path.join(OUT, "data", "plans.json"))
+    head = [
+        "# funnelcompare",
+        "",
+        "> Dated price data for funnel builders and email marketing tools, read from the vendors' own pricing "
+        f"pages and re-checked weekly. Every page states the date its figures were captured (currently {CAPTURED}).",
+        "",
+        "## Data",
+        f"- [Full dataset (JSON)]({SITE}/data/plans.json): every plan, price, capacity and limit the pages are generated from",
+        f"- [Method]({SITE}/method/): how the figures are captured, what is verified weekly, and what cannot be read automatically",
+        "",
+        "## Pages",
+    ]
+    for slug, _ in PAGES:
+        if not slug:
+            continue
+        desc = re.sub(r"<[^>]+>", "", ANSWER.get(slug, "")).replace("In short:", "").strip()
+        head.append(f"- [{page_label(slug)}]({SITE}/{slug}): {desc}")
+    with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(head) + "\n")
+    print("wrote llms.txt + data/plans.json")
+
+
 if __name__ == "__main__":
     for slug, fn in PAGES:
         write_page(slug, fn())
     write_sitemap()
+    write_extras()
     print(f"\n{len(PAGES)} pages generated into {OUT}")

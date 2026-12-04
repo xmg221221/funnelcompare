@@ -423,8 +423,10 @@ def related_block(slug, limit=4):
 def write_page(slug, html):
     block = related_block(slug)
     if block and "Related comparisons" not in html:
-        if "<footer" in html:
-            html = html.replace("<footer", block + "<footer", 1)
+        i = html.rfind("</main>")
+        j = html.rfind("</div>", 0, i)
+        if i > 0 and j > 0:
+            html = html[:j] + block + html[j:]
         else:
             html = html + block
     d = os.path.join(OUT, slug) if slug else OUT

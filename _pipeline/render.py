@@ -68,6 +68,8 @@ tr:last-child td{border-bottom:none}
 .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:22px 0}
 .verdict{border-left:3px solid var(--acc)}
 .verdict strong{display:block;margin-bottom:6px}
+.answer{background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:18px 22px;margin:0 0 26px;font-size:17px}
+.answer b{color:var(--acc)}
 .cta{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:600;font-size:15px}
 .cta:hover{opacity:.9}
 .small{font-size:13px;color:var(--mute)}
@@ -177,11 +179,49 @@ def faq_jsonld(faqs, slug):
     return f'<script type="application/ld+json">{json.dumps(data)}</script>'
 
 
+def page_jsonld(slug, title, desc):
+    """机器可读的页面身份：这是哪一页、属于哪个站、什么时候改的。
+
+    对比站被 AI 搜索引用的前提不是"写得好"，而是能一眼解析出
+    "这页在回答什么、结论是什么、哪天核对过"。
+    """
+    url = f"{SITE}/{slug}"
+    page_type = "WebSite" if not slug else "WebPage"
+    page = {
+        "@context": "https://schema.org",
+        "@type": page_type,
+        "url": url,
+        "name": title,
+        "description": desc,
+        "inLanguage": "en",
+        "dateModified": CAPTURED,
+    }
+    if slug:
+        page["isPartOf"] = {"@type": "WebSite", "name": "funnelcompare", "url": SITE + "/"}
+    blocks = [page]
+    if slug:
+        blocks.append({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "funnelcompare", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": title, "item": url},
+            ],
+        })
+    return "".join(
+        f'<script type="application/ld+json">{json.dumps(b, ensure_ascii=False)}</script>'
+        for b in blocks
+    )
+
+
 def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="systeme"):
     faqs = faqs or []
     rel = "" if not slug else "../"
     home = rel or "."
     body = body.replace('href="/', 'href="' + rel)
+    lead = ANSWER.get(slug, "")
+    if lead:
+        body = body.replace("</h1>", f'</h1>\n<p class="answer">{lead}</p>', 1)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -193,7 +233,11 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="article">
+<meta property="og:url" content="{canonical_base}/{slug}">
+<meta property="og:site_name" content="funnelcompare">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <style>{CSS}</style>
+{page_jsonld(slug, title, desc)}
 {faq_jsonld(faqs, slug)}
 </head>
 <body>
@@ -1150,6 +1194,86 @@ PAGES.extend([
     ("kartra-vs-systeme-io/", page_kartra_vs_systeme),
     ("getresponse-vs-aweber/", page_getresponse_vs_aweber),
 ])
+
+# 每页开头的一句答案。写死的不是价格，是判断——价格从上表算，判断是这一页的
+# 全部价值所在。AI 搜索抓走的就是这一段，所以必须能独立成立、不带上下文。
+ANSWER = {
+    "": "<b>In short:</b> if one bill has to cover email and a funnel, "
+        f"systeme.io's {money(17)} Startup plan covers 5,000 contacts; "
+        f"if you only need landing pages, Leadpages starts at {money(29)}. "
+        "Every figure below was read from the vendor's own pricing page.",
+
+    "systeme-io-pricing/": f"<b>In short:</b> four plans — Free {money(0)} (2,000 contacts), "
+        f"Startup {money(17)}, Webinar {money(47)}, Unlimited {money(97)}. "
+        "Unlimited sends and no transaction fees on all four is what changes the maths against ClickFunnels.",
+
+    "systeme-io-vs-clickfunnels/": f"<b>In short:</b> systeme.io Startup is {money(17)} for 5,000 contacts; "
+        f"ClickFunnels Launch is {money(97)} for one workspace. "
+        "If the job is funnels plus email at a known contact count, that gap is the whole decision.",
+
+    "systeme-io-vs-leadpages/": f"<b>In short:</b> Leadpages builds pages and hands the list to someone else to send; "
+        f"systeme.io at {money(17)} sends as well. "
+        "Pick by which of the two you would otherwise be paying a second vendor for.",
+
+    "systeme-io-free-plan/": "<b>In short:</b> $0 gets 2,000 contacts, 3 funnels, 1 course, 500 students and one automation rule. "
+        "Enough to run a real list — the 3-funnel cap is what actually pushes people to the $17 plan.",
+
+    "funnel-builder-pricing/": f"<b>In short:</b> entry prices run Kit {money(0)} (10,000 subscribers), "
+        f"AWeber {money(15)} (500), systeme.io {money(17)} (5,000), Leadpages {money(29)}, ClickFunnels {money(97)} — "
+        "and each number buys a different thing, which is why the per-contact column matters more than the sticker.",
+
+    "aweber-pricing/": f"<b>In short:</b> Lite starts at {money(15)} for 500 subscribers and 5,000 sends; "
+        f"Plus is {money(30)} for the same 500. "
+        "The gap is feature depth, not contact count — and the per-subscriber cost falls as you climb both ladders.",
+
+    "kit-pricing/": f"<b>In short:</b> free covers 10,000 subscribers at {money(0)}, more than most paid plans here; "
+        f"Creator is {money(33)} and Pro {money(66)}, both quoted at 1,000 subscribers. "
+        "If email is the whole job, this is the cheapest start on the site.",
+
+    "cheapest-email-marketing-tool/": f"<b>In short:</b> cheapest by sticker is Kit's free tier to 10,000 subscribers; "
+        f"cheapest paid plan that also sends at volume is systeme.io at {money(17)}. "
+        "Cheap stops being the right question the moment you need funnels or automation depth.",
+
+    "free-email-marketing-plans/": "<b>In short:</b> two free plans are worth the name — Kit (10,000 subscribers) and "
+        "systeme.io (2,000 contacts, 3 funnels). GetResponse's free account exists but is capped on both contacts and sends.",
+
+    "systeme-io-alternatives/": f"<b>In short:</b> sort by what you are fixing — cheaper per contact: Kit free or systeme.io Startup at {money(17)}; "
+        f"better page builder: ClickFunnels at {money(97)}; deliverability: AWeber Lite from {money(15)}.",
+
+    "aweber-vs-systeme-io/": f"<b>In short:</b> at 500 subscribers AWeber Lite is {money(15)} and systeme.io Startup is {money(17)}. "
+        "AWeber wins on deliverability; systeme.io wins by bundling funnels, courses and 0% transaction fees into the same bill.",
+
+    "clickfunnels-pricing/": f"<b>In short:</b> Launch {money(97)}, Scale {money(197)}, Optimize {money(297)} at list; "
+        f"annual billing cuts them to {money(81)}, {money(164)} and {money(248)} effective. "
+        "The black-Friday figure is a first-year discount, not a renewal price.",
+
+    "cheapest-funnel-builder/": f"<b>In short:</b> the cheapest way into a funnel builder is systeme.io's {money(17)} Startup plan; "
+        f"ClickFunnels starts at {money(97)}. The catch is what each one leaves out — systeme.io caps funnels per plan, ClickFunnels caps workspaces.",
+
+    "email-marketing-or-funnel-builder-first/": f"<b>In short:</b> do you already have traffic? If yes, email first — Kit free to 10,000, AWeber from {money(15)}. "
+        f"If no, the page is what creates the list, and systeme.io covers both for {money(17)}.",
+
+    "kartra-pricing/": f"<b>In short:</b> Essentials {money(59)} (500 contacts), Starter {money(119)} (2,500), Growth {money(229)} (12,500), "
+        f"Professional {money(549)} (25,000); annual billing lands at {money(52)}–{money(429)}. "
+        "Per contact it is the most expensive bundle on this site.",
+
+    "kartra-vs-systeme-io/": f"<b>In short:</b> at 500 contacts Kartra Essentials is {money(59)}; systeme.io Startup is {money(17)} for 5,000. "
+        "Kartra's case is depth — automation, video hosting, helpdesk — not price.",
+
+    "getresponse-pricing/": f"<b>In short:</b> Starter {money(19)}, Marketer {money(59)}, Creator {money(69)} at list for 1,000 subscribers, "
+        f"dropping to {money(13.24)}/{money(41.12)}/{money(48.09)} on annual. Unlimited monthly sends on every paid plan.",
+
+    "kartra-alternatives/": f"<b>In short:</b> if the {money(59)} floor is the problem, systeme.io at {money(17)} for 5,000 contacts is the direct swap. "
+        "If what you actually use is the automation depth, nothing here replaces it cheaply, and that is the honest answer.",
+
+    "getresponse-alternatives/": "<b>In short:</b> Kit's free tier beats GetResponse's free account on subscribers by an order of magnitude, "
+        f"and systeme.io at {money(17)} adds the funnel GetResponse cannot build. "
+        f"GetResponse's one edge is unlimited sends at {money(19)}.",
+
+    "getresponse-vs-aweber/": f"<b>In short:</b> GetResponse Starter is {money(19)} with unlimited monthly sends; "
+        f"AWeber Lite is {money(15)} for 500 subscribers and 5,000 sends. "
+        "Small list, frequent sends: GetResponse. Rare sends, deliverability: AWeber.",
+}
 
 
 def write_sitemap():

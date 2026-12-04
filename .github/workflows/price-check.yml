@@ -1,0 +1,81 @@
+name: Weekly price check
+
+on:
+  schedule:
+    # 每周一 06:00 UTC（北京时间 14:00）
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+concurrency:
+  group: price-check
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # 用默认 token 提交即可，commit 目的只是让 Pages 重新构建
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 抓取官方定价页并比对指纹
+        continue-on-error: true
+        run: python _pipeline/refresh.py
+
+      - name: 按最新数据重建站点
+        run: python _pipeline/render.py
+
+      - name: 提交改动
+        id: commit
+        run: |
+          git config user.name "funnelcompare-bot"
+          git config user.email "bot@funnelcompare.com"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "chore: weekly price check $(date -u +%F)"
+            git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "没有改动"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 提交 IndexNow
+        continue-on-error: true
+        run: python _pipeline/indexnow.py
+
+      - name: 触发 Pages 重建
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" \
+            -o /dev/null -w "pages build queued: %{http_code}\n"
+
+      - name: 定价有变化就开 issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f _pipeline/state/changed.json ]; then
+            echo "没有巡检结果"
+            exit 0
+          fi
+          n=$(python -c "import json;print(len(json.load(open('_pipeline/state/changed.json'))['changed']))")
+          if [ "$n" != "0" ]; then
+            gh issue create \
+              --title "定价页有变化：$(date -u +%F)" \
+              --body-file _pipeline/state/report.md
+          else
+            echo "全部无变化"
+          fi

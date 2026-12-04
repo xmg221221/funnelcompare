@@ -1,0 +1,366 @@
+{
+  "meta": {
+    "generated": "2026-12-03",
+    "note": "全部数据来自各产品官方定价页。kartra 与 getresponse 的定价由前端渲染，经文本渲染代理读取官方页面后解析；促销价与标准价分开记录。任何无法从官方页面确认的数字不写入本文件。",
+    "sources": {
+      "systeme": "https://systeme.io/pricing",
+      "clickfunnels": "https://www.clickfunnels.com/pricing",
+      "leadpages": "https://www.leadpages.com/pricing",
+      "aweber": "https://www.aweber.com/pricing.htm",
+      "kit": "https://kit.com/pricing",
+      "kartra": "https://kartra.com/pricing/",
+      "getresponse": "https://www.getresponse.com/pricing"
+    }
+  },
+  "products": {
+    "systeme-io": {
+      "name": "systeme.io",
+      "category": "All-in-one funnel + email + course",
+      "pricing_model": "contact-based tiers",
+      "captured": "2026-12-03",
+      "page_last_updated": "2026-04",
+      "share_all_plans": [
+        "Unlimited email sends",
+        "Unlimited sub-accounts",
+        "0% transaction fees",
+        "Same core toolset on every plan"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "price_monthly": 0,
+          "contacts": 2000,
+          "funnels": 3,
+          "courses": 1,
+          "students": 500,
+          "blog": 1,
+          "affiliate_programs": 1,
+          "custom_domains": 1,
+          "automation_rules": 1,
+          "email_campaigns": 1,
+          "notes": "Never expires, no credit card required"
+        },
+        {
+          "name": "Startup",
+          "price_monthly": 17,
+          "contacts": 5000,
+          "funnels": 10,
+          "courses": 5
+        },
+        {
+          "name": "Webinar",
+          "price_monthly": 47,
+          "contacts": 10000,
+          "funnels": 50,
+          "courses": 20,
+          "extras": [
+            "Evergreen webinars"
+          ]
+        },
+        {
+          "name": "Unlimited",
+          "price_monthly": 97,
+          "contacts": "unlimited",
+          "funnels": "unlimited",
+          "courses": "unlimited",
+          "automation_rules": "unlimited"
+        }
+      ]
+    },
+    "clickfunnels": {
+      "name": "ClickFunnels",
+      "category": "Funnel builder",
+      "pricing_model": "feature tiers",
+      "captured": "2026-12-03",
+      "promo": "Black Friday: 4 months free on annual + up to $1,500 Overskill credits",
+      "plans": [
+        {
+          "name": "Launch",
+          "price_monthly": 97,
+          "price_annual_effective": 81,
+          "annual_saving": 194,
+          "workspaces": 1,
+          "funnels": "unlimited"
+        },
+        {
+          "name": "Scale",
+          "price_monthly": 197,
+          "price_annual_effective": 164,
+          "annual_saving": 394,
+          "funnels": "unlimited",
+          "tag": "Most popular"
+        },
+        {
+          "name": "Optimize",
+          "price_monthly": 297,
+          "price_annual_effective": 248,
+          "annual_saving": 594,
+          "funnels": "unlimited",
+          "extras": [
+            "Custom code editor",
+            "Webhooks / full API access",
+            "Priority + live chat support"
+          ]
+        }
+      ],
+      "free_trial": true
+    },
+    "leadpages": {
+      "name": "Leadpages",
+      "category": "Landing page builder",
+      "pricing_model": "publishing vs optimization tiers",
+      "captured": "2026-12-03",
+      "promo": "Cyber Week: up to 60% off first year on annual plans, ends Dec 6",
+      "plans": [
+        {
+          "name": "Publishing (entry)",
+          "price_monthly": 29,
+          "price_annual_first_year_effective": 11.58,
+          "annual_first_year_total": 138.99,
+          "pages": 25,
+          "custom_domains": 1,
+          "blog": 1,
+          "limits": "No A/B testing or optimization features"
+        },
+        {
+          "name": "Business",
+          "price_monthly": 49,
+          "price_annual_first_year_effective": 19.58,
+          "annual_first_year_total": 234.98,
+          "custom_slugs": true,
+          "api": true
+        },
+        {
+          "name": "Grow",
+          "price_monthly": 99,
+          "price_annual_first_year_effective": 59,
+          "annual_first_year_total": 707.97,
+          "unlimited_traffic": true,
+          "unlimited_pages": true,
+          "custom_domains": 3,
+          "ab_testing": "manual",
+          "extras": [
+            "Dynamic text replacement"
+          ]
+        },
+        {
+          "name": "Advanced",
+          "price_monthly": 199,
+          "price_annual_first_year_effective": 98.99,
+          "annual_first_year_total": 1187.92,
+          "custom_domains": 6,
+          "ab_testing": true
+        }
+      ],
+      "notable": "Ships an MCP connector for Claude and ChatGPT — the first funnel-adjacent tool we have seen ship one"
+    },
+    "aweber": {
+      "name": "AWeber",
+      "category": "Email marketing",
+      "pricing_model": "subscriber tiers across two plan families",
+      "captured": "2026-12-03",
+      "free_tier": {
+        "available": true,
+        "note": "AWeber advertises a free account and a 14-day trial, but its pricing page routes free signups into the trial rather than publishing a separate free tier's send limits. We do not print a free-tier send cap because the page does not state one."
+      },
+      "tiers": {
+        "Lite": [
+          {
+            "subscribers": 500,
+            "sends": 5000,
+            "monthly": 15,
+            "annual": 150
+          },
+          {
+            "subscribers": 1000,
+            "sends": 10000,
+            "monthly": 25,
+            "annual": 250
+          },
+          {
+            "subscribers": 2500,
+            "sends": 25000,
+            "monthly": 35,
+            "annual": 350
+          },
+          {
+            "subscribers": 5000,
+            "sends": 50000,
+            "monthly": 60,
+            "annual": 600
+          },
+          {
+            "subscribers": 7500,
+            "sends": 75000,
+            "monthly": 85,
+            "annual": 850
+          },
+          {
+            "subscribers": 10000,
+            "sends": 100000,
+            "monthly": 100,
+            "annual": 1000
+          },
+          {
+            "subscribers": 15000,
+            "sends": 150000,
+            "monthly": 150,
+            "annual": 1500
+          }
+        ],
+        "Plus": [
+          {
+            "subscribers": 500,
+            "sends": 6000,
+            "monthly": 30,
+            "annual": 240
+          },
+          {
+            "subscribers": 1000,
+            "sends": 12000,
+            "monthly": 45,
+            "annual": 450
+          },
+          {
+            "subscribers": 2500,
+            "sends": 30000,
+            "monthly": 55,
+            "annual": 550
+          },
+          {
+            "subscribers": 5000,
+            "sends": 60000,
+            "monthly": 90,
+            "annual": 900
+          },
+          {
+            "subscribers": 7500,
+            "sends": 90000,
+            "monthly": 120,
+            "annual": 1200
+          },
+          {
+            "subscribers": 10000,
+            "sends": 120000,
+            "monthly": 135,
+            "annual": 1350
+          },
+          {
+            "subscribers": 15000,
+            "sends": 180000,
+            "monthly": 180,
+            "annual": 1800
+          }
+        ]
+      },
+      "addons": {
+        "expert_services": {
+          "price_monthly": 20,
+          "billing": "annual",
+          "setup_fee_promo": 79,
+          "setup_fee_standard": 599,
+          "what": "AWeber's team builds your emails, landing pages and workflows in 7 days, plus 30 days of unlimited edits"
+        }
+      },
+      "positioning": "Lite at $15/month for 500 subscribers is the cheapest paid entry among every email tool tracked here. Plus is $30 at the same subscriber count — the step up buys more monthly sends and the extra automation features."
+    },
+    "kit": {
+      "name": "Kit (formerly ConvertKit)",
+      "category": "Email marketing for creators",
+      "pricing_model": "subscriber tiers, three plans",
+      "captured": "2026-12-03",
+      "plans": [
+        {
+          "name": "Free",
+          "price_monthly": 0,
+          "subscribers_up_to": 10000,
+          "notes": "No credit card required"
+        },
+        {
+          "name": "Creator",
+          "price_monthly": 33,
+          "price_annual": 390,
+          "annual_saving": 78,
+          "subscribers": 1000,
+          "trial_days": 14
+        },
+        {
+          "name": "Pro",
+          "price_monthly": 66,
+          "price_annual": 790,
+          "subscribers": 1000,
+          "trial_days": 14
+        }
+      ],
+      "notable": "Kit gives away up to 10,000 subscribers on the free plan — ten times systeme.io's 2,000 — while charging $33/month for the 1,000-subscriber Creator plan. That inversion is worth understanding before you compare headline prices."
+    },
+    "kartra": {
+      "name": "Kartra",
+      "category": "All-in-one marketing platform",
+      "pricing_model": "contact tiers, four plans",
+      "captured": "2026-12-03",
+      "trial_days": 14,
+      "plans": [
+        {
+          "name": "Essentials",
+          "price_monthly": 59,
+          "price_annual_effective": 52,
+          "contacts": 500,
+          "products": 1
+        },
+        {
+          "name": "Starter",
+          "price_monthly": 119,
+          "price_annual_effective": 99,
+          "contacts": 2500,
+          "products": "unlimited"
+        },
+        {
+          "name": "Growth",
+          "price_monthly": 229,
+          "price_annual_effective": 189,
+          "contacts": 12500
+        },
+        {
+          "name": "Professional",
+          "price_monthly": 549,
+          "price_annual_effective": 429,
+          "contacts": 25000
+        }
+      ],
+      "notable": "Kartra's cheapest plan is $59 for 500 contacts. systeme.io gives away 2,000 contacts and three funnels for nothing, so the price of entry here is roughly three and a half times systeme.io's paid entry tier for a tenth of the contact capacity."
+    },
+    "getresponse": {
+      "name": "GetResponse",
+      "category": "Email marketing + automation",
+      "pricing_model": "list-size tiers, three paid plans",
+      "captured": "2026-12-03",
+      "trial_days": 14,
+      "free_account": true,
+      "pricing_basis": "The prices below are the 1,000-subscriber bracket. GetResponse brackets every plan by list size, so your number moves with your list.",
+      "plans": [
+        {
+          "name": "Starter",
+          "price_monthly": 19,
+          "price_annual_effective": 13.24,
+          "annual_saving": 69,
+          "unlimited_monthly_sends": true
+        },
+        {
+          "name": "Marketer",
+          "price_monthly": 59,
+          "price_annual_effective": 41.12,
+          "annual_saving": 215
+        },
+        {
+          "name": "Creator",
+          "price_monthly": 69,
+          "price_annual_effective": 48.09,
+          "annual_saving": 251
+        }
+      ],
+      "notable": "Unlimited monthly email sends are included on Starter at $19. AWeber Lite charges $15 and caps you at 5,000 sends — so the two cheapest email plans here differ on exactly one axis, and it is the one that bites when you mail often."
+    }
+  },
+  "pending": {}
+}

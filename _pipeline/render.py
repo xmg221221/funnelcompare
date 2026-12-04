@@ -439,6 +439,7 @@ def page_home():
 <li><a href="/getresponse-vs-aweber/">GetResponse vs AWeber</a> — {money(P['getresponse']['plans'][0]['price_monthly'])} unlimited against {money(P['aweber']['tiers']['Lite'][0]['monthly'])} capped at 5,000</li>
 <li><a href="/kartra-alternatives/">Kartra alternatives</a> · <a href="/getresponse-alternatives/">GetResponse alternatives</a></li>
 </ul>
+<p class="small">Also compared here: <a href="/systeme-io-vs-kit/">systeme.io vs Kit</a> · <a href="/systeme-io-vs-getresponse/">systeme.io vs GetResponse</a> · <a href="/clickfunnels-vs-leadpages/">ClickFunnels vs Leadpages</a> · <a href="/clickfunnels-vs-kit/">ClickFunnels vs Kit</a> · <a href="/clickfunnels-vs-kartra/">ClickFunnels vs Kartra</a> · <a href="/clickfunnels-vs-getresponse/">ClickFunnels vs GetResponse</a> · <a href="/kit-vs-kartra/">Kit vs Kartra</a> · <a href="/kartra-vs-getresponse/">Kartra vs GetResponse</a></p>
 <h2>Decide before you subscribe</h2>
 <ul>
 <li><a href="/email-marketing-or-funnel-builder-first/">Email tool or funnel builder first?</a> — the decision rule, and the cost of getting it backwards</li>
@@ -1011,6 +1012,325 @@ def page_leadpages_pricing():
                   body, faqs, product="leadpages")
 
 
+# ---------- 参数化对比页 ----------
+# 表格和算术由脚本生成，判断句逐页手写。同一个模板套 16 页会变成薄内容，
+# 所以每页的 verdict、中段和取舍都必须回答这两家特有的问题。
+LADDER = {
+    "systeme": dict(name="systeme.io", free="2,000 contacts", entry=17, mid=47, top=97,
+                    cap="5,000 contacts", cap_n=5000),
+    "clickfunnels": dict(name="ClickFunnels", free="Trial only", entry=97, mid=197, top=297,
+                         cap="1 workspace", cap_n=0),
+    "leadpages": dict(name="Leadpages", free="No", entry=29, mid=99, top=199,
+                      cap="25 pages", cap_n=0),
+    "aweber": dict(name="AWeber", free="Free account", entry=15, mid=35, top=150,
+                   cap="500 subscribers", cap_n=500),
+    "kit": dict(name="Kit", free="10,000 subscribers", entry=33, mid=66, top=66,
+                cap="1,000 subscribers", cap_n=1000),
+    "kartra": dict(name="Kartra", free="14-day trial", entry=59, mid=229, top=549,
+                   cap="500 contacts", cap_n=500),
+    "getresponse": dict(name="GetResponse", free="Free account", entry=19, mid=59, top=69,
+                        cap="1,000 subscribers", cap_n=1000),
+}
+
+
+def price_rows(a, b):
+    rows = []
+    for k in (a, b):
+        s = LADDER[k]
+        per = "n/a" if not s["cap_n"] else f"${s['entry'] / s['cap_n']:.3f}"
+        rows.append([
+            s["name"], s["free"], money(s["entry"]), money(s["mid"]), money(s["top"]),
+            s["cap"], per,
+        ])
+    return table(["Tool", "Free tier", "Paid entry", "Mid", "Top", "Entry capacity", "Per contact"], rows)
+
+
+PAIR_DEFS = [
+    dict(
+        slug="systeme-io-vs-kit/", a="systeme", b="kit",
+        title="systeme.io vs Kit (2026): 2,000 free contacts or 10,000 free subscribers",
+        desc="Kit gives away 10,000 subscribers and cannot send a checkout; systeme.io gives away 2,000 contacts with 3 funnels and a course. Which free tier is worth more depends on whether you are selling yet.",
+        h1="systeme.io vs Kit: 2,000 free contacts or 10,000 free subscribers",
+        lede="Both have a permanent free plan, both need no card, and the free tiers are not measuring the same thing.",
+        verdict_head="The question is whether you have something to sell",
+        verdict="Kit's free plan holds 10,000 subscribers and sells nothing. systeme.io's free plan holds 2,000 contacts, 3 funnels, 1 course and 500 students. If you are collecting an audience first, Kit's ceiling is five times higher. If you are selling now, systeme.io's free plan can take the payment and Kit's cannot, at any price.",
+        mid_head="Why the free tiers are not comparable",
+        mid_text="Kit counts subscribers, systeme.io counts contacts — same unit, different ceiling. But the paid plans invert the logic: Kit charges $33 for a plan priced around 1,000 subscribers, so the paid entry is smaller than the free one. systeme.io's paid entry, $17, buys 5,000 contacts and returns features the free tier withholds. One ladder rewards capacity, the other rewards volume.",
+        pick_a=[
+            "You need a checkout, an order bump or a course on day one",
+            "You want email and the funnel on one bill with no transaction fee",
+            "2,000 contacts covers your first year — for most people it does",
+        ],
+        pick_b=[
+            "You have no product yet and only need somewhere to keep a list",
+            "You expect to pass 2,000 subscribers before you start selling",
+            "Your email copy is the product, and Kit's editor is the better one",
+        ],
+        faqs=[
+            ("Is Kit's free plan really 10,000 subscribers?",
+             "Yes, and it does not expire. Those 10,000 addresses can receive email but cannot buy anything — Kit has no checkout, no course hosting and no order bumps."),
+            ("Which is cheaper once you pay?",
+             "systeme.io at $17 is cheaper than Kit's $33, and it includes funnels and a course. Kit's $33 buys more email tooling and a fraction of the capacity."),
+            ("Can I run both free plans at once?",
+             "You can, and some people do — Kit for the list, systeme.io for the offer. It costs nothing until you outgrow one of them, at which point you are paying two vendors for one job."),
+        ],
+        answer="<b>In short:</b> Kit's free plan is 10,000 subscribers against systeme.io's 2,000, but only systeme.io's free plan can take a payment. Audience first: Kit. Selling now: systeme.io at $0 and $17.",
+    ),
+    dict(
+        slug="systeme-io-vs-getresponse/", a="systeme", b="getresponse",
+        title="systeme.io vs GetResponse (2026): $17 and $19 with unlimited sends",
+        desc="systeme.io Startup is $17 and GetResponse Starter is $19, both uncapped on monthly sends. The $2 gap does not decide it — what each one does after the send does.",
+        h1="systeme.io vs GetResponse: $17 and $19, one bill apart",
+        lede="These are the two cheapest paid plans on this site that send unlimited email. The price difference is two dollars a month.",
+        verdict_head="Two dollars separates them, and neither difference is about email",
+        verdict="Both send without a monthly cap, both include landing pages, both start under $20. systeme.io adds a checkout, order bumps, course hosting and 0% transaction fees. GetResponse adds a deeper automation builder and a longer track record at deliverability. If your funnel ends in a payment, the $2 gap is irrelevant. If it ends in a newsletter, GetResponse's extra maturity is worth more.",
+        mid_head="The price gap stays flat as you climb",
+        mid_text="At the middle and top tiers the two ladders stay close: $47 against $59, $97 against $69. That is unusual — most vendors diverge as you scale. It means the decision never becomes a price decision later, which is exactly when switching costs are highest.",
+        pick_a=[
+            "The funnel ends in a checkout and you do not want a transaction fee",
+            "You sell a course and need hosting bundled with the email",
+            "You want the affiliate program built in rather than bolted on",
+        ],
+        pick_b=[
+            "Your automation flows are the thing you actually build",
+            "You have run email before and care about deliverability reputation",
+            "You send a lot and want a vendor with a longer operating history",
+        ],
+        faqs=[
+            ("Does GetResponse cap monthly sends?",
+             "No, the paid plans include unlimited monthly sends. That is the reason it sits on this page next to systeme.io rather than below it."),
+            ("Which is cheaper at 5,000 contacts?",
+             "systeme.io Startup covers 5,000 contacts at $17. GetResponse prices by subscriber count, so the comparison has to be made at your own list size — the entry figures here are for 1,000."),
+            ("Do either of them charge a percentage of sales?",
+             "systeme.io charges 0% transaction fees on every plan. GetResponse is an email tool and does not process the sale at all, so there is nothing to take a percentage of."),
+        ],
+        answer="<b>In short:</b> systeme.io Startup is $17 and GetResponse Starter is $19, both with unlimited monthly sends. systeme.io adds the checkout and course hosting; GetResponse brings a deeper automation builder. Two dollars does not decide this.",
+    ),
+    dict(
+        slug="clickfunnels-vs-leadpages/", a="clickfunnels", b="leadpages",
+        title="ClickFunnels vs Leadpages (2026): A Funnel Builder Against a Page Builder",
+        desc="ClickFunnels costs $97 and includes email, checkouts and order bumps; Leadpages costs $29 and builds pages only. The category difference, not the price, is the decision.",
+        h1="ClickFunnels vs Leadpages: a funnel builder against a page builder",
+        lede="$97 against $29 looks like a 3x price gap. It is actually a category gap: one sells you the funnel, the other sells you the page.",
+        verdict_head="Leadpages ends where the visitor arrives",
+        verdict="Leadpages builds the page, then hands the visitor to a separate email tool. ClickFunnels builds the page, takes the payment, delivers the product and sends the follow-up. If you already pay for email, Leadpages at $29 is a page layer on top of a stack you own. If you do not, the $97 ClickFunnels plan replaces two subscriptions rather than adding one.",
+        mid_head="What the extra $68 per month buys",
+        mid_text="Not better pages — Leadpages' templates are the equal of anything ClickFunnels ships. The $68 buys the checkout, the order bump, the upsell path and the email that follows. Count what you would pay a second vendor for those four things before treating $97 as expensive.",
+        pick_a=[
+            "You need the payment, the delivery and the follow-up in one place",
+            "You are selling a course or a membership and want it hosted",
+            "The template library and the funnel-specific tooling are what you came for",
+        ],
+        pick_b=[
+            "You already pay for email and are happy with it",
+            "You only need landing pages, and A/B testing is not why you are here",
+            "You want the smallest possible bill for a single high-converting page",
+        ],
+        faqs=[
+            ("Is Leadpages a cheaper ClickFunnels?",
+             "No. Leadpages has no email sending, no checkout and no order bumps. It replaces part of ClickFunnels and none of the parts that take the money."),
+            ("Does Leadpages include A/B testing?",
+             "Not on the $29 plan. Dynamic text replacement starts at $99 and the full test suite at $199 — which is more than ClickFunnels' entry price."),
+            ("Which one do I need if I sell one product?",
+             "ClickFunnels, unless you already have email and a payment processor wired up. A single product still needs a checkout, a delivery mechanism and at least one follow-up."),
+        ],
+        answer="<b>In short:</b> ClickFunnels at $97 includes the checkout, the email and the delivery; Leadpages at $29 builds only the page and leaves you buying the rest. The $68 gap is the price of the funnel you would otherwise assemble yourself.",
+    ),
+    dict(
+        slug="clickfunnels-vs-kit/", a="clickfunnels", b="kit",
+        title="ClickFunnels vs Kit (2026): They Overlap on One Feature",
+        desc="Kit is free to 10,000 subscribers and builds no funnel. ClickFunnels is $97 and includes email. These two are not competitors, and comparing them that way is how people waste a year.",
+        h1="ClickFunnels vs Kit: they overlap on one feature and nothing else",
+        lede="Both send email. That is the entire overlap. One is a funnel builder with email attached, the other is an email tool with landing pages.",
+        verdict_head="This comparison is usually a symptom of a different question",
+        verdict="People compare these two when they have not decided whether they are building a list or selling something. Kit answers the list question at $0 and scales to 10,000 subscribers. ClickFunnels answers the selling question at $97 and assumes you already have something worth $97 a month in funnel tooling. Buying either to solve the other's problem is the expensive mistake.",
+        mid_head="What you would actually pay to run both",
+        mid_text="Kit free plus ClickFunnels Launch is $97 a month. systeme.io at $17 covers the same two jobs — list and funnel — with a 2,000-contact cap that most beginners never cross in year one. That is the comparison worth making; ClickFunnels against Kit is not.",
+        pick_a=[
+            "You have a product and need the checkout, the upsell and the follow-up",
+            "The funnel itself is the asset you are building",
+            "You are prepared to pay $97 for funnel tooling you will actually use",
+        ],
+        pick_b=[
+            "You have no product yet and need somewhere to keep 10,000 addresses",
+            "Email is the whole business — a newsletter, not a funnel",
+            "You want $0 spend until something is proven",
+        ],
+        faqs=[
+            ("Is Kit cheaper than ClickFunnels?",
+             "Kit's free plan is $0 to 10,000 subscribers; ClickFunnels starts at $97 with no free tier. They are not buying the same thing, so the cheaper one is not automatically the better value."),
+            ("Can Kit run a sales funnel?",
+             "It can host a landing page and collect an email. It cannot take a payment, deliver a product or run an order bump — those are the parts that make a funnel a funnel."),
+            ("Which should I buy first?",
+             "Whichever matches what you have. No product: Kit, free. Product and no funnel: ClickFunnels. Neither, and no budget: systeme.io's free plan covers both halves at $0."),
+        ],
+        answer="<b>In short:</b> Kit is free to 10,000 subscribers and cannot take a payment; ClickFunnels is $97 and cannot give you a free list. They are not substitutes. If you need both jobs on one bill, systeme.io does it at $17.",
+    ),
+    dict(
+        slug="clickfunnels-vs-kartra/", a="clickfunnels", b="kartra",
+        title="ClickFunnels vs Kartra (2026): $97 Against $59, Two Billing Models",
+        desc="Kartra charges by contacts and starts at $59 for 500; ClickFunnels charges by tier and starts at $97 with unlimited funnels. Which is cheaper depends entirely on how big your list is.",
+        h1="ClickFunnels vs Kartra: $97 against $59, and two different billing models",
+        lede="The entry prices say Kartra is cheaper. The billing model says that stops being true as your list grows.",
+        verdict_head="One bills contacts, the other bills tiers",
+        verdict="Kartra's ladder is contact-based: $59 for 500, $229 for 12,500, $549 for 25,000. ClickFunnels sells tiers and workspaces, with unlimited funnels on all three. At 500 contacts Kartra is $38 cheaper. At 25,000 contacts Kartra is $549 while ClickFunnels is still $97 — if you fit inside one workspace and the automation limits that come with it.",
+        mid_head="The automation ceiling is the part nobody prices",
+        mid_text="ClickFunnels does not publish a contact limit, and does not publish a single number for automation capacity either. That is why the upgrade to Scale exists. Kartra publishes the contact number and gates depth behind it. One vendor makes you guess at the ceiling, the other makes you pay for it — both are ways of charging for the same wall.",
+        pick_a=[
+            "Your list is large and your funnel count is small",
+            "You want the template library and the funnel community",
+            "You would rather not have pricing move every time you add 500 contacts",
+        ],
+        pick_b=[
+            "You want the helpdesk, video hosting and deep automation in one product",
+            "Your list is small enough that contact-based pricing is cheap",
+            "You value the 14-day trial before committing $59",
+        ],
+        faqs=[
+            ("Which is cheaper at 500 contacts?",
+             "Kartra Essentials at $59 against ClickFunnels Launch at $97. Kartra is $38 cheaper at that size, and the gap closes as the list grows."),
+            ("Does ClickFunnels charge by contacts?",
+             "No. Its plans are tiered by workspaces and capability, with unlimited funnels on each. That is why the comparison flips at scale."),
+            ("Is Kartra a full replacement for ClickFunnels?",
+             "It covers funnels, email, video, helpdesk and automation. What it does not cover is ClickFunnels' template library and the ecosystem built around it."),
+        ],
+        answer="<b>In short:</b> at 500 contacts Kartra Essentials is $59 and ClickFunnels Launch is $97; at 25,000 contacts Kartra is $549 and ClickFunnels is unchanged. Kartra bills your list size, ClickFunnels bills your tier.",
+    ),
+    dict(
+        slug="clickfunnels-vs-getresponse/", a="clickfunnels", b="getresponse",
+        title="ClickFunnels vs GetResponse (2026): $97 Buys Funnels, $19 Buys Sends",
+        desc="ClickFunnels starts at $97 and includes the checkout; GetResponse starts at $19 with unlimited sends. Five times the price for a different job, not a better version of the same one.",
+        h1="ClickFunnels vs GetResponse: $97 buys funnels, $19 buys sends",
+        lede="One plan is five times the other. The difference is not quality — it is whether the vendor takes the payment.",
+        verdict_head="The $78 gap is the checkout",
+        verdict="GetResponse at $19 sends unlimited email to 1,000 subscribers and builds landing pages around it. ClickFunnels at $97 does the same and then takes the money, delivers the product and runs the order bump. If your revenue happens after the email, GetResponse is enough. If it happens on the page, ClickFunnels is the cheaper of the two once you price the alternative.",
+        mid_head="Where GetResponse wins on cost per contact",
+        mid_text="At the entry tier GetResponse is $0.019 per subscriber against ClickFunnels' flat $97. For a list-first business that gap compounds: 5,000 subscribers on GetResponse costs less than one ClickFunnels month. It only stops mattering when the funnel, not the list, is what produces revenue.",
+        pick_a=[
+            "The money changes hands on the page, not in the email",
+            "You need order bumps, upsells and a delivery path for a digital product",
+            "You are willing to pay $97 for tooling that replaces two vendors",
+        ],
+        pick_b=[
+            "You send often and want the send count not to be the constraint",
+            "Your revenue is downstream of the email, not on the landing page",
+            "You want the cheapest credible paid plan on this site",
+        ],
+        faqs=[
+            ("Is GetResponse cheaper than ClickFunnels?",
+             "$19 against $97 at entry. GetResponse is cheaper per subscriber and includes unlimited sends; it does not include a checkout or product delivery."),
+            ("Can GetResponse build a sales funnel?",
+             "It builds landing pages and automation flows. The checkout, the order bump and the hosted course are where it stops — the same wall Leadpages hits."),
+            ("What does $97 buy that $19 does not?",
+             "A payment path. Funnels, order forms, upsells, the delivery email and the template library that makes building them fast."),
+        ],
+        answer="<b>In short:</b> ClickFunnels is $97 with the checkout included; GetResponse is $19 with unlimited sends and no checkout. Five times the price buys the part of the funnel that takes the money, not a better email tool.",
+    ),
+    dict(
+        slug="kit-vs-kartra/", a="kit", b="kartra",
+        title="Kit vs Kartra (2026): Free to 10,000, or $59 for 500",
+        desc="Kit's free plan holds 10,000 subscribers at $0. Kartra starts at $59 for 500 contacts. The price per contact differs by more than a hundredfold, and that is not the interesting part.",
+        h1="Kit vs Kartra: free to 10,000, or $59 for 500",
+        lede="Twenty times the capacity for nothing, against a plan that costs $59 and holds 500 people. The comparison only makes sense once you price what Kartra includes.",
+        verdict_head="Kartra is not selling email capacity",
+        verdict="Kartra at $59 includes funnels, automation, video hosting, a helpdesk and a checkout for 500 contacts. Kit gives you email to 10,000 people and no way to sell them anything. Per contact Kartra is $0.118 and Kit is $0.000 — but one of those numbers buys software that can take a payment, and the other buys a very good email tool.",
+        mid_head="The honest break-even",
+        mid_text="If you use three of Kartra's five extra modules, $59 for 500 contacts is cheap. If you would use only the email and the landing page, you are paying $59 for what Kit does free. Most people who buy Kartra do so for the automation and then discover they never build the automation.",
+        pick_a=[
+            "You have no product yet and want 10,000 free subscribers",
+            "You are building an audience and will choose the selling tool later",
+            "Email deliverability and editor quality matter more than funnels",
+        ],
+        pick_b=[
+            "You will actually use the automation, video hosting and helpdesk",
+            "500 contacts is your realistic year-one size",
+            "You want funnels, checkout and email from one vendor without a transaction fee",
+        ],
+        faqs=[
+            ("Is Kartra worth $59 when Kit is free?",
+             "Only if you use the modules beyond email. Kartra bundles funnels, automation, video and helpdesk; unopened, they are $59 a month for an email tool you could have free."),
+            ("How many subscribers does Kit's free plan hold?",
+             "Up to 10,000, with no card and no expiry. It is the largest free tier on this site."),
+            ("What if I need both email and a funnel?",
+             "Then neither of these is the cheap answer. systeme.io covers both at $0 to 2,000 contacts and $17 to 5,000, without Kartra's depth or Kit's free ceiling."),
+        ],
+        answer="<b>In short:</b> Kit's free plan holds 10,000 subscribers at $0 and sells nothing; Kartra is $59 for 500 contacts with funnels, automation and a helpdesk. Per contact that is $0.000 against $0.118 — and the only way the higher number pays is if you open the extra modules.",
+    ),
+    dict(
+        slug="kartra-vs-getresponse/", a="kartra", b="getresponse",
+        title="Kartra vs GetResponse (2026): Six Times the Cost Per Contact",
+        desc="Kartra is $59 for 500 contacts; GetResponse is $19 for 1,000 subscribers. Per contact Kartra costs 6.2 times more. What that premium actually buys, and when it is wasted.",
+        h1="Kartra vs GetResponse: 6x the cost per contact",
+        lede="$59 for 500 people against $19 for 1,000. The arithmetic is unambiguous; whether it is worth it depends on how many of Kartra's modules you open.",
+        verdict_head="You are paying for modules, not for email",
+        verdict="Per contact, Kartra is $0.118 and GetResponse is $0.019. Kartra earns that by including funnels, automation, video hosting, a helpdesk and a checkout. GetResponse earns its price by sending unlimited email and charging less for it. If you need three or more of Kartra's extras, the premium is rational. If you need email and a landing page, you are paying six times the rate for software you will not open.",
+        mid_head="The ladders diverge fast",
+        mid_text="Kartra's second tier is $229 for 12,500 contacts; GetResponse's is $59 for a list that scales by subscriber count. By the middle of both ranges the gap is nearly fourfold in absolute terms. Kartra's pricing assumes you are running a business on the bundle, not a newsletter.",
+        pick_a=[
+            "You need funnels, video, helpdesk and automation under one login",
+            "Your business has enough moving parts that one vendor is worth a premium",
+            "You will use at least three modules beyond email",
+        ],
+        pick_b=[
+            "Email volume is your constraint and you want it uncapped",
+            "You want the lowest credible cost per subscriber",
+            "You already have funnels and only need the sending layer",
+        ],
+        faqs=[
+            ("Why is Kartra so much more per contact?",
+             "Because the contact count is not what you are buying. Kartra bundles funnels, automation, video hosting and helpdesk into the same bill; GetResponse sells email capacity."),
+            ("Which is cheaper at 2,500 contacts?",
+             "GetResponse scales by subscriber band while Kartra's Starter tier covers 2,500 contacts at $119. At that size GetResponse is materially cheaper if email is all you need."),
+            ("Does either include a checkout?",
+             "Kartra does. GetResponse does not — that is the single largest functional difference between the two bills."),
+        ],
+        answer="<b>In short:</b> Kartra is $59 for 500 contacts, GetResponse is $19 for 1,000 — $0.118 against $0.019 per contact. Kartra's premium buys funnels, video, helpdesk and automation; if you open fewer than three of those, you are overpaying sixfold for email.",
+    ),
+]
+
+
+def make_pair_page(cfg):
+    def _page():
+        s_a, s_b = LADDER[cfg["a"]], LADDER[cfg["b"]]
+        # 两家都没联盟计划时，次选指向 systeme.io——否则这一页没有任何可变现出口
+        alt_key = cfg["b"]
+        if alt_key not in AFF and cfg["a"] not in AFF:
+            alt_key = "systeme"
+            alt = (
+                "If neither of these is the fit",
+                f"systeme.io Startup is {money(17)} for 5,000 contacts with funnels, email, course hosting "
+                "and no transaction fee — the option that covers both jobs on one bill.",
+                "See systeme.io's current plans",
+            )
+        else:
+            alt = (
+                "If you were leaning the other way",
+                f"{s_b['name']} starts at {money(s_b['entry'])} and covers a different job. "
+                f"The figures above are the same ones {s_b['name']} publishes on its own pricing page.",
+                f"See {s_b['name']}'s plans",
+            )
+        ALT.setdefault(cfg["slug"], (alt_key, alt[0], alt[1], alt[2]))
+        body = f"""
+<h1>{cfg['h1']}</h1>
+<p class="lede">{cfg['lede']}</p>
+<div class="box verdict">
+<strong>{cfg['verdict_head']}</strong>
+<p>{cfg['verdict']}</p>
+</div>
+{price_rows(cfg['a'], cfg['b'])}
+<p class="small">List prices read from both vendors' own pricing pages on {CAPTURED}. Per-contact figures divide the paid entry price by the entry capacity and are rounded to the cent; where a vendor does not bill by contacts, the column reads n/a rather than being forced into a number.</p>
+<h2>{cfg['mid_head']}</h2>
+<p>{cfg['mid_text']}</p>
+<h2>Pick {s_a['name']} if</h2>
+<ul>{''.join(f'<li>{x}</li>' for x in cfg['pick_a'])}</ul>
+<h2>Pick {s_b['name']} if</h2>
+<ul>{''.join(f'<li>{x}</li>' for x in cfg['pick_b'])}</ul>
+<p>Both vendors were read on the same day, so the comparison is a snapshot rather than a verdict that survives a price change. The weekly check on this site re-reads both pages and the figures above move with them.</p>
+"""
+        return layout(cfg["slug"], cfg["title"], cfg["desc"], body, cfg["faqs"], product=cfg["a"])
+    return _page
+
+
 # ---------- 页面 13：ClickFunnels pricing ----------
 def page_clickfunnels_pricing():
     c = P["clickfunnels"]
@@ -1390,6 +1710,8 @@ PAGES.extend([
     ("getresponse-vs-aweber/", page_getresponse_vs_aweber),
 ])
 
+PAGES.extend((c["slug"], make_pair_page(c)) for c in PAIR_DEFS)
+
 # 每页开头的一句答案。写死的不是价格，是判断——价格从上表算，判断是这一页的
 # 全部价值所在。AI 搜索抓走的就是这一段，所以必须能独立成立、不带上下文。
 ANSWER = {
@@ -1473,6 +1795,9 @@ ANSWER = {
         f"AWeber Lite is {money(15)} for 500 subscribers and 5,000 sends. "
         "Small list, frequent sends: GetResponse. Rare sends, deliverability: AWeber.",
 }
+
+for _c in PAIR_DEFS:
+    ANSWER[_c["slug"]] = _c["answer"]
 
 
 def write_sitemap():

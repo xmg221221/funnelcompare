@@ -110,7 +110,7 @@
       "category": "Landing page builder",
       "pricing_model": "publishing vs optimization tiers",
       "captured": "2026-12-03",
-      "promo": "Cyber Week: up to 60% off first year on annual plans, ends Dec 6",
+      "promo": "Cyber Week: Publishing and Business 60% off, Grow 40% off, Optimize 50% off, first year on annual billing, ends 6 December 2026 23:59 PT",
       "plans": [
         {
           "name": "Publishing (entry)",
@@ -144,7 +144,7 @@
           ]
         },
         {
-          "name": "Advanced",
+          "name": "Optimize",
           "price_monthly": 199,
           "price_annual_first_year_effective": 98.99,
           "annual_first_year_total": 1187.92,
@@ -152,7 +152,8 @@
           "ab_testing": true
         }
       ],
-      "notable": "Ships an MCP connector for Claude and ChatGPT — the first funnel-adjacent tool we have seen ship one"
+      "notable": "Ships an MCP connector for Claude and ChatGPT — the first funnel-adjacent tool we have seen ship one",
+      "promo_ends_utc": "2026-12-07T07:59:00+00:00"
     },
     "aweber": {
       "name": "AWeber",

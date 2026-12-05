@@ -7,7 +7,7 @@ import json
 import os
 import re
 import shutil
-from datetime import date
+from datetime import date, datetime, timezone
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(BASE, "_pipeline", "data", "plans.json")
@@ -17,6 +17,21 @@ with open(DATA, encoding="utf-8") as f:
     D = json.load(f)
 P = D["products"]
 CAPTURED = D["meta"]["generated"]
+
+# 限时促销：只在截止时刻之前渲染，过期后下一次 render 自动消失
+# 截止时刻按数据里给的 UTC 值；没有就给一个绝不过期的空值
+PROMO_END = "2026-12-07T07:59:00+00:00"  # = 2026-12-06 23:59 PT = 2026-12-07 15:59 北京时间
+
+
+def promo_active():
+    raw = (P.get("leadpages", {}).get("promo_ends_utc") or PROMO_END).replace("Z", "+00:00")
+    try:
+        end = datetime.fromisoformat(raw)
+    except ValueError:
+        return False
+    if end.tzinfo is None:
+        end = end.replace(tzinfo=timezone.utc)
+    return datetime.now(timezone.utc) < end
 
 # 站点绝对地址：域名到手后改成 https://funnelcompare.com 重新生成即可
 SITE = "https://funnelcompare.com"
@@ -75,6 +90,8 @@ td.txt{overflow-wrap:anywhere}
 tr:last-child td{border-bottom:none}
 .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:22px 0}
 .verdict{border-left:3px solid var(--acc)}
+.promo{border-left:3px solid #b45309;background:#fffdf5}
+.promo p{margin:8px 0 0;font-size:15px}
 .verdict strong{display:block;margin-bottom:6px}
 .answer{background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:18px 22px;margin:0 0 26px;font-size:17px}
 .answer b{color:var(--acc)}
@@ -1029,17 +1046,36 @@ def page_leadpages_pricing():
             p["name"], money(base), f"{money(eff)}", f"{money(p['annual_first_year_total'])}",
             f"{off}%", ", ".join(adds),
         ])
+    live = promo_active()
+    if live:
+        promo_html = ('<div class="box promo"><strong>Cyber Week is running — ends Sunday 6 December 2026, 23:59 PT'
+                      ' (Monday 7 December, 15:59 Beijing)</strong>'
+                      "<p>On annual billing: Publishing 60% off, Business 60% off, Grow 40% off, Optimize 50% off. "
+                      'The "Year 1" column below already includes it. The discount applies to the first year only — '
+                      "renewal goes back to the monthly list price in the second column.</p></div>")
+        year1_head = "Year 1 $/month (promo)"
+        promo_note = (" This is a dated offer: it closes 6 December 2026, 23:59 PT, after which the "
+                      "Year 1 columns revert to the standard annual rates.")
+        promo_first_year = "That rate is promotional and time-limited."
+    else:
+        promo_html = ""
+        year1_head = "Year 1 $/month"
+        promo_note = (" The seasonal promotion that was running at capture has ended; the Year 1 columns show "
+                      "standard annual pricing, so treat any lower figure you see in an ad as expired.")
+        promo_first_year = ("The promotion that was running at capture has ended, so check the current figure on "
+                            "Leadpages' own page before you budget for it.")
     body = f"""
 <h1>Leadpages pricing: four tiers, and the one that actually includes testing</h1>
 <p class="lede">{money(pl[0]['price_monthly'])}, {money(pl[1]['price_monthly'])}, {money(pl[2]['price_monthly'])}, {money(pl[3]['price_monthly'])} monthly — and the cheap end does not include the feature Leadpages is bought for.</p>
+{promo_html}
 <div class="box verdict">
 <strong>The tier trap, stated plainly</strong>
-<p>The {money(pl[0]['price_monthly'])} Publishing plan has no split testing and none of the optimisation features Leadpages is bought for. Dynamic text replacement arrives at Grow ({money(pl[2]['price_monthly'])}); the full test suite arrives at Advanced ({money(pl[3]['price_monthly'])}). If testing is why you wanted Leadpages, your real entry price is {money(pl[3]['price_monthly'])}, not {money(pl[0]['price_monthly'])}.</p>
+<p>The {money(pl[0]['price_monthly'])} Publishing plan has no split testing and none of the optimisation features Leadpages is bought for. Dynamic text replacement arrives at Grow ({money(pl[2]['price_monthly'])}); the full test suite arrives at Optimize ({money(pl[3]['price_monthly'])}). If testing is why you wanted Leadpages, your real entry price is {money(pl[3]['price_monthly'])}, not {money(pl[0]['price_monthly'])}.</p>
 </div>
-{table(["Plan", "$/month", "Year 1 $/month", "Year 1 total", "Discount", "What it adds"], rows)}
-<p class="small">List prices and the annual prepay figures were read from Leadpages' own pricing page on {CAPTURED}. "{lp['promo']}" — the discount differs by tier, which is why the percentage column is per row and not one headline number.</p>
+{table(["Plan", "$/month", year1_head, "Year 1 total", "Discount", "What it adds"], rows)}
+<p class="small">List prices and the annual prepay figures were read from Leadpages' own pricing page on {CAPTURED}. "{lp['promo']}" — the discount differs by tier, which is why the percentage column is per row and not one headline number.{promo_note}</p>
 <h2>What the discount actually is</h2>
-<p>Every figure in the "Year 1" columns is a promotional first-year rate billed as one annual payment: {money(pl[0]['annual_first_year_total'])} on Publishing, {money(pl[1]['annual_first_year_total'])} on Business, {money(pl[2]['annual_first_year_total'])} on Grow, {money(pl[3]['annual_first_year_total'])} on Advanced. The promotion covers the first year only. Paying monthly is the only way to avoid committing a full year to a page builder you have not tested yet.</p>
+<p>Every figure in the "Year 1" columns is a first-year rate billed as one annual payment: {money(pl[0]['annual_first_year_total'])} on Publishing, {money(pl[1]['annual_first_year_total'])} on Business, {money(pl[2]['annual_first_year_total'])} on Grow, {money(pl[3]['annual_first_year_total'])} on Optimize. {promo_first_year} Paying monthly is the only way to avoid committing a full year to a page builder you have not tested yet.</p>
 <h2>The ladder is not monotonic</h2>
 <p>Business at {money(pl[1]['price_monthly'])} sits above Publishing but below Grow, and it is not simply a smaller Grow: it adds API access and custom slugs, while Grow adds unlimited pages and traffic. Volume and integration are being sold separately here. Read the "What it adds" column rather than assuming the next tier up contains the one below it.</p>
 <h2>What Leadpages does not include at any price</h2>
@@ -1049,9 +1085,9 @@ def page_leadpages_pricing():
 """
     faqs = [
         ("How much does Leadpages cost?",
-         f"{money(pl[0]['price_monthly'])}/month for Publishing, {money(pl[1]['price_monthly'])} for Business, {money(pl[2]['price_monthly'])} for Grow and {money(pl[3]['price_monthly'])} for Advanced. The annual first-year rates are {money(pl[0]['price_annual_first_year_effective'])}, {money(pl[1]['price_annual_first_year_effective'])}, {money(pl[2]['price_annual_first_year_effective'])} and {money(pl[3]['price_annual_first_year_effective'])} per month."),
+         f"{money(pl[0]['price_monthly'])}/month for Publishing, {money(pl[1]['price_monthly'])} for Business, {money(pl[2]['price_monthly'])} for Grow and {money(pl[3]['price_monthly'])} for Optimize. The annual first-year rates are {money(pl[0]['price_annual_first_year_effective'])}, {money(pl[1]['price_annual_first_year_effective'])}, {money(pl[2]['price_annual_first_year_effective'])} and {money(pl[3]['price_annual_first_year_effective'])} per month."),
         ("Does the cheapest Leadpages plan include A/B testing?",
-         f"No. Publishing is {money(pl[0]['price_monthly'])} and explicitly excludes the optimisation features. Full split testing requires Advanced at {money(pl[3]['price_monthly'])}; Grow adds dynamic text replacement in between."),
+         f"No. Publishing is {money(pl[0]['price_monthly'])} and explicitly excludes the optimisation features. Full split testing requires Optimize at {money(pl[3]['price_monthly'])}; Grow adds dynamic text replacement in between."),
         ("Is Leadpages a funnel builder?",
          "It is a landing page builder. It has no email sending, no course hosting and no order bumps. systeme.io at $17 and ClickFunnels at $97 both include the funnel and the email; Leadpages assumes you already have those."),
     ]
@@ -2097,9 +2133,9 @@ ANSWER = {
         f"annual billing cuts them to {money(81)}, {money(164)} and {money(248)} effective. "
         "The black-Friday figure is a first-year discount, not a renewal price.",
 
-    "leadpages-pricing/": f"<b>In short:</b> Publishing {money(29)}, Business {money(49)}, Grow {money(99)}, Advanced {money(199)} monthly; "
+    "leadpages-pricing/": f"<b>In short:</b> Publishing {money(29)}, Business {money(49)}, Grow {money(99)}, Optimize {money(199)} monthly; "
         f"first-year annual rates are {money(11.58)}–{money(98.99)}. "
-        f"The {money(29)} plan excludes A/B testing — testing starts at Grow and is only complete at Advanced.",
+        f"The {money(29)} plan excludes A/B testing — testing starts at Grow and is only complete at Optimize.",
 
     "method/": f"<b>In short:</b> every price on this site was read from the vendor's own pricing page through a text-rendering fetch on {CAPTURED}, "
         "re-checked weekly by a scheduled job, with promotions stored separately from list prices. "

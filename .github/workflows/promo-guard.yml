@@ -1,0 +1,55 @@
+name: Promo expiry guard
+
+on:
+  schedule:
+    # 每天 08:10 UTC 重渲染一次：限时促销按数据里的 promo_ends_utc 自动过期
+    - cron: "10 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: promo-guard
+  cancel-in-progress: false
+
+jobs:
+  rerender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # render.py 会读 promo_ends_utc，过期后自然不再输出限时标注
+      - name: 重建站点（按当前时间判断促销是否还在有效期）
+        run: python _pipeline/render.py
+
+      - name: 有变化就提交
+        id: commit
+        run: |
+          git config user.name "funnelcompare-bot"
+          git config user.email "bot@funnelcompare.com"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "chore: promo guard re-render $(date -u +%F)"
+            git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "没有改动（促销状态未变）"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 触发 Pages 重建
+        if: steps.commit.outputs.pushed == 'true'
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" \
+            -o /dev/null -w "pages build queued: %{http_code}\n"

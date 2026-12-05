@@ -41,6 +41,8 @@ AFF = {
     "systeme": "https://systeme.io/pricing?sa=sa02879951189952a11dc7a02f8c8f9e7bc2f6a0bf",
     # ClickFunnels affiliate program: 30% recurring on SaaS. aff= is the affiliate id.
     "clickfunnels": "https://www.clickfunnels.com/pricing?aff=3705c3f44fe496076f130da3bfe07a24e194eeed20c18da1a3ad599e4521ca9c",
+    # Leadpages via PartnerStack (approved 2026-12-04). Flat fees: Grow $200, Optimize $400 per sale.
+    "leadpages": "https://try.leadpages.com/dc8ol071qblr",
 }
 
 
@@ -387,7 +389,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 </div></main>
 <footer><div class="wrap">
 funnelcompare tracks what funnel, landing-page and email tools actually cost and what their plans actually limit you to. Prices change without notice — treat every figure here as a snapshot, not a promise.<br><br>
-This site is reader-supported. Links to systeme.io and ClickFunnels are affiliate links: if you subscribe through one, we may earn a commission at no extra cost to you, and each one is labelled on the page before you click it. In the wording ClickFunnels asks for: we are an independent ClickFunnels affiliate, not an employee, and we receive referral payments from ClickFunnels. Every other outbound link goes straight to the vendor's own pricing page, unmonetised. No vendor has paid for placement, ranking or wording, and no ranking on this site is for sale. Prices are read directly from the vendors' own pricing pages and dated on each page.
+This site is reader-supported. Links to systeme.io, ClickFunnels and Leadpages are affiliate links: if you subscribe through one, we may earn a commission at no extra cost to you, and each one is labelled on the page before you click it. In the wording ClickFunnels asks for: we are an independent ClickFunnels affiliate, not an employee, and we receive referral payments from ClickFunnels. Every other outbound link goes straight to the vendor's own pricing page, unmonetised. No vendor has paid for placement, ranking or wording, and no ranking on this site is for sale. Prices are read directly from the vendors' own pricing pages and dated on each page.
 </div></footer>
 </body></html>"""
 
@@ -1078,7 +1080,7 @@ def page_method():
 <h2>Editorial rules this site holds itself to</h2>
 <ul>
 <li>No vendor has paid for placement, ranking or wording, and no ranking is for sale.</li>
-<li>Links to systeme.io and ClickFunnels are affiliate links and are labelled as such before you click. Every other outbound link goes straight to the vendor's page, unmonetised.</li>
+<li>Links to systeme.io, ClickFunnels and Leadpages are affiliate links and are labelled as such before you click. Every other outbound link goes straight to the vendor's page, unmonetised.</li>
 <li>No table is ordered by commission. Where a cheaper or free tool wins on price, it is stated as the winner even when it pays nothing.</li>
 <li>No invented numbers. If a figure could not be read from the vendor, it is absent, not estimated.</li>
 </ul>

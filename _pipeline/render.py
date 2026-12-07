@@ -48,6 +48,7 @@ OFFICIAL = {
     "kit": "https://kit.com/pricing",
     "kartra": "https://kartra.com/pricing/",
     "getresponse": "https://www.getresponse.com/pricing",
+    "brevo": "https://www.brevo.com/pricing/",
 }
 
 # 联盟链接：拿到 affiliate id 后填进这里，填了自动替换推广链接并加 sponsored 标注
@@ -169,6 +170,11 @@ CTA_COPY = {
         "GetResponse Starter is $19 with unlimited monthly sends. AWeber Lite is $15 and stops at 5,000 sends — $4 a month is what not counting sends costs.",
         "See GetResponse's current plans",
     ),
+    "brevo": (
+        "The cheapest paid plan here, and it counts emails",
+        "Brevo Starter is $9 for 5,000 emails a month and 500 contacts. If your list is small and you mail weekly, that is $10 less than the nearest plan that does not count sends — start on the free plan first and see whether 300 emails a day is enough.",
+        "See Brevo's current plans",
+    ),
 }
 
 
@@ -270,6 +276,10 @@ ALT = {
     "getresponse-pricing/": (
         "systeme", "If you want the funnel in the same bill",
         "GetResponse's edge is unlimited sends at $19. systeme.io is $17, also uncapped on sends, and builds the funnel and the checkout GetResponse cannot.",
+        "See systeme.io's current plans"),
+    "brevo-pricing/": (
+        "systeme", "If the email is only half the job",
+        "Brevo sends email, SMS and WhatsApp — it does not build the page that takes the payment or host the course behind it. systeme.io at $17 covers funnels, courses and uncapped email for 5,000 contacts, against Brevo's 500 at $9.",
         "See systeme.io's current plans"),
     "getresponse-alternatives/": (
         "systeme", "If the missing piece is the funnel",
@@ -395,7 +405,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 <body>
 <header><div class="wrap">
 <a class="logo" href="{home}">funnel<span>compare</span></a>
-<nav><a href="{home}">Compare</a><a href="{rel}funnel-builder-pricing/">Pricing</a><a href="{rel}aweber-pricing/">AWeber</a><a href="{rel}kit-pricing/">Kit</a><a href="{rel}systeme-io-pricing/">systeme.io</a></nav>
+<nav><a href="{home}">Compare</a><a href="{rel}funnel-builder-pricing/">Pricing</a><a href="{rel}aweber-pricing/">AWeber</a><a href="{rel}kit-pricing/">Kit</a><a href="{rel}getresponse-pricing/">GetResponse</a><a href="{rel}brevo-pricing/">Brevo</a><a href="{rel}systeme-io-pricing/">systeme.io</a></nav>
 </div></header>
 <main><div class="wrap">
 {body}
@@ -414,6 +424,7 @@ This site is reader-supported. Links to systeme.io, ClickFunnels and Leadpages a
 PNAME = {
     "systeme-io": "systeme.io", "clickfunnels": "ClickFunnels", "leadpages": "Leadpages",
     "aweber": "AWeber", "kit": "Kit", "kartra": "Kartra", "getresponse": "GetResponse",
+    "brevo": "Brevo",
 }
 
 
@@ -1154,6 +1165,8 @@ LADDER = {
                    cap="500 contacts", cap_n=500),
     "getresponse": dict(name="GetResponse", free="Free account", entry=19, mid=59, top=69,
                         cap="1,000 subscribers", cap_n=1000),
+    "brevo": dict(name="Brevo", free="300 emails/day", entry=9, mid=18, top=499,
+                  cap="500 contacts", cap_n=500, captured="2026-12-07"),
 }
 
 
@@ -1654,6 +1667,66 @@ PAIR_DEFS += [
         ],
         answer="<b>In short:</b> Kit is free to 10,000 subscribers and $33 at 1,000 once you pay; GetResponse is $19 at 1,000 with unlimited sends. Between 1,000 and 10,000 subscribers GetResponse can cost less than Kit's paid plan — but $0 still beats both until a limit is reached.",
     ),
+    dict(
+        slug="getresponse-vs-brevo/", a="getresponse", b="brevo",
+        title="GetResponse vs Brevo (2026): $19 Unlimited Sends or $9 for 5,000",
+        desc="GetResponse Starter is $19 for 1,000 subscribers with unlimited monthly sends; Brevo Starter is $9 for 5,000 emails and 500 contacts. Per contact they are a tenth of a cent apart — the send cap decides it.",
+        h1="GetResponse vs Brevo: $19 unlimited sends against $9 for 5,000 emails",
+        lede="Both are all-in-one email platforms with automation, landing pages and a free plan. One charges by list size and stops counting sends; the other charges by sending volume and bundles the contacts.",
+        verdict_head="Per contact they cost the same; per email they do not",
+        verdict="GetResponse Starter is $19 at the 1,000-subscriber bracket with unlimited monthly sends. Brevo Starter is $9 for 5,000 emails and 500 contacts. That works out to $0.019 and $0.018 per contact — a tenth of a cent apart, which is not a reason to switch. The reason is the send ceiling: at 500 contacts, Brevo's 5,000 emails is ten campaigns a month, while GetResponse does not count them at all. Weekly newsletter: Brevo, and $10 cheaper. Twice a week plus automations: you are buying the next Brevo volume step and the gap narrows to nothing.",
+        mid_head="What each one is once the email is sent",
+        mid_text="Brevo bundles SMS and WhatsApp, a CRM and a shared sales inbox into the same account, and adds landing pages and A/B testing at $18. GetResponse adds web push, popups and a deeper automation builder, and prices every plan by subscriber count instead of by volume. If your stack is email plus sales conversations, Brevo covers more of it on one bill. If it is email plus automation depth, GetResponse does — and it is the one of the two that publishes no send cap at all.",
+        pick_a=[
+            "You send more than ten campaigns a month to a small list",
+            "The automation builder is the thing you will actually build in",
+            "You want the free plan that does not count emails against you",
+        ],
+        pick_b=[
+            "Email is one channel and you also want SMS, WhatsApp or a shared inbox",
+            "You want the cheapest paid entry on this site at $9",
+            "Transactional sending through an API belongs in the same account",
+        ],
+        faqs=[
+            ("Is Brevo cheaper than GetResponse?",
+             "At entry, yes: $9 against $19. But Brevo's $9 covers 500 contacts and 5,000 emails a month, while GetResponse's $19 covers 1,000 subscribers and unlimited sends. Per contact they are $0.018 and $0.019."),
+            ("Which is better for a 500-person list?",
+             "Brevo at $9 holds 500 contacts and allows 5,000 emails a month, which is ten sends to that whole list. GetResponse at $19 allows unlimited sends. If you mail weekly, both work and Brevo is $10 cheaper; if you mail daily, Brevo's volume step up is the cost GetResponse does not have."),
+            ("Do both have a free plan?",
+             "Yes. Brevo's free plan allows up to 300 emails a day with no card. GetResponse runs a free account plus a 14-day trial. Neither free tier should be expected to carry a real launch."),
+        ],
+        answer="<b>In short:</b> GetResponse Starter is $19 for 1,000 subscribers with unlimited sends; Brevo Starter is $9 for 500 contacts and 5,000 emails. Same cost per contact, ten campaigns a month at Brevo before the cap bites — which is the only number that decides it.",
+    ),
+    dict(
+        slug="brevo-vs-kit/", a="brevo", b="kit",
+        title="Brevo vs Kit (2026): $9 for 5,000 Emails, or 10,000 Subscribers Free",
+        desc="Kit's free plan holds 10,000 subscribers at $0. Brevo starts at $9 for 5,000 emails and 500 contacts. The free tier wins on capacity; the $9 buys channels Kit does not sell.",
+        h1="Brevo vs Kit: $9 for 5,000 emails, or 10,000 subscribers for nothing",
+        lede="Kit gives the capacity away and charges for the tool. Brevo charges $9 and throws in SMS, a shared inbox and an API for transactional email.",
+        verdict_head="One is a newsletter tool, the other is a small CRM with email attached",
+        verdict="Kit's free plan holds 10,000 subscribers and does not charge monthly for them — twenty times Brevo's bundled 500 contacts, at $0. Brevo's $9 buys 5,000 monthly emails plus the parts Kit does not sell: SMS and WhatsApp campaigns, a sales inbox, transactional sending and a contact database that behaves like a CRM. Per contact Brevo is $0.018 and Kit's free plan is $0.000, so the honest comparison is not the price — it is what happens after the email leaves.",
+        mid_head="Two ladders measuring different things",
+        mid_text="Brevo prices sending volume: adding contacts means buying a bigger email step, not paying per subscriber. Kit prices subscribers: 10,000 free, then $33 for a plan listed at 1,000 subscribers — a paid plan that holds fewer people than the free one, because the free tier is the top of the funnel for the paid product. Neither ladder is a trick. They just make you watch different numbers, and the one you buy is the one you end up optimising for.",
+        pick_a=[
+            "You need SMS, WhatsApp or a shared sales inbox next to the email",
+            "You send transactional mail and want it on the same account and API",
+            "Your list is under 500 and you mail weekly — $9 covers it",
+        ],
+        pick_b=[
+            "The list is the asset and it is already past 500 people",
+            "You want $0 until something is proven",
+            "Newsletter automation and landing pages are the whole workflow",
+        ],
+        faqs=[
+            ("Is Brevo cheaper than Kit?",
+             "Only if you have not paid Kit anything yet. Kit's free plan is $0 to 10,000 subscribers; Brevo's cheapest plan is $9. Once Kit charges, its first paid tier is $33 against Brevo's $9 — the two prices are for different jobs at different list sizes."),
+            ("Does Kit have SMS or WhatsApp?",
+             "No. Kit is email plus landing pages and automation. Brevo sells SMS and WhatsApp campaigns, and adds them on the paid tiers rather than the free plan."),
+            ("Which one should I pick for 2,000 subscribers?",
+             "Kit, on price: 2,000 subscribers is inside its free tier at $0. Brevo's entry plan bundles 500 contacts with 5,000 emails, so 2,000 contacts means a larger volume step — worth paying only if you want the CRM and the extra channels."),
+        ],
+        answer="<b>In short:</b> Kit is free to 10,000 subscribers; Brevo is $9 for 500 contacts and 5,000 emails. Kit wins on capacity per dollar, Brevo wins on channels — SMS, WhatsApp, a sales inbox and transactional sending on the same bill.",
+    ),
 ]
 
 
@@ -1678,6 +1751,21 @@ def make_pair_page(cfg):
                 f"See {s_b['name']}'s plans",
             )
         ALT.setdefault(cfg["slug"], (alt_key, alt[0], alt[1], alt[2]))
+        d_a = s_a.get("captured", CAPTURED)
+        d_b = s_b.get("captured", CAPTURED)
+        same_day = d_a == d_b
+        read_note = (
+            f"List prices read from both vendors' own pricing pages on {d_a}."
+            if same_day
+            else f"List prices read from each vendor's own pricing page: {s_a['name']} on {d_a}, {s_b['name']} on {d_b}."
+        )
+        snapshot = (
+            "Both vendors were read on the same day, so the comparison is a snapshot rather than a verdict "
+            "that survives a price change."
+            if same_day
+            else "The two sets of figures carry the dates above rather than a single date, so treat this as a "
+            "snapshot of two pages read a few days apart instead of one simultaneous read."
+        )
         body = f"""
 <h1>{cfg['h1']}</h1>
 <p class="lede">{cfg['lede']}</p>
@@ -1686,14 +1774,14 @@ def make_pair_page(cfg):
 <p>{cfg['verdict']}</p>
 </div>
 {price_rows(cfg['a'], cfg['b'])}
-<p class="small">List prices read from both vendors' own pricing pages on {CAPTURED}. Per-contact figures divide the paid entry price by the entry capacity and are rounded to the cent; where a vendor does not bill by contacts, the column reads n/a rather than being forced into a number.</p>
+<p class="small">{read_note} Per-contact figures divide the paid entry price by the entry capacity and are rounded to the cent; where a vendor does not bill by contacts, the column reads n/a rather than being forced into a number.</p>
 <h2>{cfg['mid_head']}</h2>
 <p>{cfg['mid_text']}</p>
 <h2>Pick {s_a['name']} if</h2>
 <ul>{''.join(f'<li>{x}</li>' for x in cfg['pick_a'])}</ul>
 <h2>Pick {s_b['name']} if</h2>
 <ul>{''.join(f'<li>{x}</li>' for x in cfg['pick_b'])}</ul>
-<p>Both vendors were read on the same day, so the comparison is a snapshot rather than a verdict that survives a price change. The weekly check on this site re-reads both pages and the figures above move with them.</p>
+<p>{snapshot} The weekly check on this site re-reads both pages and the figures above move with them.</p>
 """
         return layout(cfg["slug"], cfg["title"], cfg["desc"], body, cfg["faqs"], product=cfg["a"])
     return _page
@@ -1884,6 +1972,51 @@ def page_getresponse_pricing():
     return layout("getresponse-pricing/", "GetResponse pricing: $19 for unlimited sends, every tier priced",
                   "GetResponse Starter $19, Marketer $59, Creator $69 with yearly rates and savings — and why unlimited sends change the comparison against AWeber.",
                   body, faqs, product="getresponse")
+
+
+# ---------- 页面 25：Brevo pricing ----------
+def page_brevo_pricing():
+    b = P["brevo"]
+    pl = b["plans"]
+    gr = P["getresponse"]["plans"][0]
+    aw = P["aweber"]["tiers"]["Lite"][0]
+    starter = pl[0]
+    sends_at_entry = starter["emails_per_month"] // starter["contacts"]
+    free_month = b["free_tier"]["daily_email_cap"] * 30
+    rows = [
+        [p["name"], money(p["price_monthly"]), money(p["price_annual_effective"]),
+         money(p["annual_saving"]), p["adds"]]
+        for p in pl
+    ]
+    body = f"""
+<h1>Brevo pricing: {money(starter['price_monthly'])} for {starter['emails_per_month']:,} emails and {starter['contacts']} contacts</h1>
+<p class="lede">Brevo bills sending volume, not subscriber slots. That makes it the cheapest paid plan on this site — and makes the contact number attached to it the thing to check before you sign up.</p>
+<div class="box verdict">
+<strong>The comparison that matters</strong>
+<p>Brevo Starter is {money(starter['price_monthly'])} for {starter['emails_per_month']:,} emails a month with {starter['contacts']} contacts bundled. AWeber Lite is {money(aw['monthly'])} for {aw['subscribers']} subscribers and {aw['sends']:,} sends. GetResponse Starter is {money(gr['price_monthly'])} for 1,000 subscribers and no send cap at all. Brevo is {money(gr['price_monthly']-starter['price_monthly'])} cheaper than GetResponse and {money(aw['monthly']-starter['price_monthly'])} cheaper than AWeber — the gap is not quality, it is the send count: at {starter['contacts']} contacts, {starter['emails_per_month']:,} emails is {sends_at_entry} campaigns a month.</p>
+</div>
+{table(["Plan", "$/month", "$/month billed yearly", "Yearly saving", "What it adds"], rows)}
+<p class="small">Read from Brevo's pricing page on {b['captured']}, USD. Yearly figures are the effective monthly rate at Brevo's stated 10% annual discount. Brevo's configurator pairs the 5,000-email step with {starter['contacts']} contacts; the Professional tier is quoted at {pl[2]['emails_per_month']:,} emails a month with {pl[2]['seats']} seats.</p>
+<h2>Volume pricing inverts the question</h2>
+<p>Every other email tool here prices your list: GetResponse and Kartra bracket by contacts or subscribers, AWeber and Kit by subscriber count. Brevo prices how much you send and bundles a contact allowance into each volume step. So the question stops being "how big is my list" and becomes "how often do I mail it" — a 5,000-person list mailed once a month and a 500-person list mailed ten times a month are the same bill, and only one of them fits inside the {starter['contacts']}-contact allowance.</p>
+<h2>The free plan caps the day, not the month</h2>
+<p>Brevo's free plan allows up to {b['free_tier']['daily_email_cap']} emails a day with no card, which on paper is about {free_month:,} a month if you send every day — more raw volume than the {money(starter['price_monthly'])} plan's {starter['emails_per_month']:,}. What the paid plan buys is not volume: it is the feature set, the sending rhythm of a single campaign rather than a daily drip, and the removal of the free-tier limits. If your list is small enough to mail in one daily batch, the free plan can carry you a long way; the {money(starter['price_monthly'])} is for tooling, not for capacity.</p>
+<h2>Where $499 goes</h2>
+<p>The jump from {money(pl[1]['price_monthly'])} to {money(pl[2]['price_monthly'])} is the largest step on this site and it is not a small-business plan: {pl[2]['emails_per_month']:,} emails, {pl[2]['seats']} seats, phone support and a named deliverability specialist. Nobody arrives there by outgrowing a newsletter — they arrive by running email for a company. Enterprise above it is quoted on request.</p>
+<h2>Brevo against the entry prices here</h2>
+<p>Kit's free tier is {money(0)} for 10,000 subscribers. Brevo is {money(starter['price_monthly'])}. AWeber is {money(aw['monthly'])}, systeme.io {money(17)}, GetResponse {money(gr['price_monthly'])}, Kartra {money(59)}, ClickFunnels {money(97)}. Brevo is the only one of them that answers "how much do I send" instead of "how many people do I have" — which is why it looks cheapest at the bottom and disappears from the conversation at scale.</p>
+"""
+    faqs = [
+        ("How much does Brevo cost?",
+         f"Starter is {money(starter['price_monthly'])}/month or {money(starter['price_annual_effective'])} billed yearly, Standard {money(pl[1]['price_monthly'])} or {money(pl[1]['price_annual_effective'])}, Professional {money(pl[2]['price_monthly'])} or {money(pl[2]['price_annual_effective'])}. The Starter price covers {starter['emails_per_month']:,} emails a month and {starter['contacts']} contacts."),
+        ("Does Brevo have a free plan?",
+         f"Yes, with no card required: up to {b['free_tier']['daily_email_cap']} emails a day once the account is approved for sending. That is a daily cap, so it is not directly comparable to the {starter['emails_per_month']:,}-email monthly cap on the paid plan."),
+        ("Is Brevo cheaper than GetResponse?",
+         f"At entry, yes — {money(starter['price_monthly'])} against {money(gr['price_monthly'])}. But Brevo counts emails ({starter['emails_per_month']:,} a month, {sends_at_entry} campaigns to {starter['contacts']} contacts) while GetResponse counts neither sends nor emails on its paid plans. For a list mailed more than {sends_at_entry} times a month, the {money(gr['price_monthly']-starter['price_monthly'])} saving is the wrong number to look at."),
+    ]
+    return layout("brevo-pricing/", "Brevo pricing: $9 for 5,000 emails and 500 contacts",
+                  "Brevo Starter $9 ($8.08 billed yearly) for 5,000 emails and 500 contacts, Standard $18, Professional $499 for 150,000 emails and 10 seats — plus the free plan's 300-a-day cap.",
+                  body, faqs, product="brevo")
 
 
 # ---------- 页面 20：Kartra vs systeme.io ----------
@@ -2077,6 +2210,7 @@ PAGES.extend([
     ("getresponse-alternatives/", page_getresponse_alternatives),
     ("kartra-vs-systeme-io/", page_kartra_vs_systeme),
     ("getresponse-vs-aweber/", page_getresponse_vs_aweber),
+    ("brevo-pricing/", page_brevo_pricing),
 ])
 
 PAGES.extend((c["slug"], make_pair_page(c)) for c in PAIR_DEFS)
@@ -2167,6 +2301,10 @@ ANSWER = {
     "getresponse-vs-aweber/": f"<b>In short:</b> GetResponse Starter is {money(19)} with unlimited monthly sends; "
         f"AWeber Lite is {money(15)} for 500 subscribers and 5,000 sends. "
         "Small list, frequent sends: GetResponse. Rare sends, deliverability: AWeber.",
+
+    "brevo-pricing/": f"<b>In short:</b> Starter {money(9)} for 5,000 emails and 500 contacts, Standard {money(18)}, "
+        f"Professional {money(499)} for 150,000 emails and 10 seats; the free plan caps at 300 emails a day. "
+        "It is the only plan here priced by sending volume instead of subscriber count.",
 }
 
 for _c in PAIR_DEFS:

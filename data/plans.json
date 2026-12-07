@@ -9,7 +9,8 @@
       "aweber": "https://www.aweber.com/pricing.htm",
       "kit": "https://kit.com/pricing",
       "kartra": "https://kartra.com/pricing/",
-      "getresponse": "https://www.getresponse.com/pricing"
+      "getresponse": "https://www.getresponse.com/pricing",
+      "brevo": "https://www.brevo.com/pricing/"
     }
   },
   "products": {
@@ -361,6 +362,45 @@
         }
       ],
       "notable": "Unlimited monthly email sends are included on Starter at $19. AWeber Lite charges $15 and caps you at 5,000 sends — so the two cheapest email plans here differ on exactly one axis, and it is the one that bites when you mail often."
+    },
+    "brevo": {
+      "name": "Brevo",
+      "category": "Email marketing + CRM",
+      "pricing_model": "email-volume tiers, contacts bundled per volume step",
+      "captured": "2026-12-07",
+      "free_tier": {
+        "available": true,
+        "note": "Free plan, no credit card required. Brevo's own FAQ states up to 300 emails per day once the account is approved for sending.",
+        "daily_email_cap": 300
+      },
+      "plans": [
+        {
+          "name": "Starter",
+          "price_monthly": 9,
+          "price_annual_effective": 8.08,
+          "annual_saving": 11.04,
+          "emails_per_month": 5000,
+          "contacts": 500,
+          "adds": "Email and SMS campaigns, drag-and-drop editor, AI content generator, segmentation, forms, basic reporting, email support"
+        },
+        {
+          "name": "Standard",
+          "price_monthly": 18,
+          "price_annual_effective": 16.17,
+          "annual_saving": 21.96,
+          "adds": "Marketing automation workflows, A/B testing, advanced reporting with click heatmaps, send-time optimisation, web and event tracking, landing pages (1 page)"
+        },
+        {
+          "name": "Professional",
+          "price_monthly": 499,
+          "price_annual_effective": 449.08,
+          "annual_saving": 599.04,
+          "emails_per_month": 150000,
+          "seats": 10,
+          "adds": "WhatsApp, popups and push, contact scoring, ecommerce features, AI segmentation, phone support, deliverability specialist"
+        }
+      ],
+      "positioning": "The cheapest paid email plan tracked here at $9, and the only one that bills email volume instead of subscriber count. Brevo's configurator bundles 500 contacts with the 5,000-email step, so holding more contacts means buying more sending volume rather than paying per head."
     }
   },
   "pending": {}

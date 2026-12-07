@@ -291,7 +291,14 @@ ALT = {
         "systeme", "If the funnel has to take the payment",
         "MailerLite includes pages, sites and digital products but no checkout or course hosting. systeme.io is $17 for 5,000 contacts with funnels, courses and a checkout on one bill.",
         "See systeme.io's current plans"),
-    "getresponse-alternatives/": (
+    "privacy/": (
+        "systeme", "The one link on this page",
+        "The disclosure above covers partners, not products. The cheapest plan this site tracks is systeme.io's free tier — 2,000 contacts, no card, and the reason most readers start there.",
+        "See systeme.io's free plan"),
+    "about/": (
+        "systeme", "Start where the method starts",
+        "Every page here is built on one price file. The cheapest entry point in it is systeme.io's free tier, which stays free at 2,000 contacts and includes funnels — priced here, not sold here.",
+        "See systeme.io's free plan"),    "getresponse-alternatives/": (
         "systeme", "If the missing piece is the funnel",
         "Both Kit and systeme.io beat GetResponse's free account on capacity. systeme.io at $17 is the one that also builds the funnel and hosts the course.",
         "See systeme.io's current plans"),
@@ -427,6 +434,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 <footer><div class="wrap">
 funnelcompare tracks what funnel, landing-page and email tools actually cost and what their plans actually limit you to. Prices change without notice — treat every figure here as a snapshot, not a promise.<br><br>
 This site is reader-supported. Links to systeme.io, ClickFunnels and Leadpages are affiliate links: if you subscribe through one, we may earn a commission at no extra cost to you, and each one is labelled on the page before you click it. In the wording ClickFunnels asks for: we are an independent ClickFunnels affiliate, not an employee, and we receive referral payments from ClickFunnels. Every other outbound link goes straight to the vendor's own pricing page, unmonetised. No vendor has paid for placement, ranking or wording, and no ranking on this site is for sale. Prices are read directly from the vendors' own pricing pages and dated on each page.
+<br><br><a href="{rel}about/">About</a> · <a href="{rel}method/">Method</a> · <a href="{rel}privacy/">Privacy</a> · contact: x189078339111@outlook.com
 </div></footer>
 </body></html>"""
 
@@ -2138,6 +2146,52 @@ def page_mailerlite_pricing():
                   body, faqs, product="mailerlite")
 
 
+# ---------- 页面 29：Privacy ----------
+def page_privacy():
+    body = f"""
+<h1>Privacy policy</h1>
+<p class="lede">This site has no accounts, no forms that store anything and no analytics. What little there is to describe fits on one page.</p>
+<h2>Who runs this site</h2>
+<p>funnelcompare is an independent, one-person publication that compares what funnel, landing-page and email tools cost. Contact for any privacy question, correction or removal request: <b>x189078339111@outlook.com</b>. There is no company behind it, no data broker, and no third party with access to anything described below.</p>
+<h2>What is collected when you read a page</h2>
+<p>Nothing is stored by us. The site is static HTML served by GitHub Pages, which records the requests needed to deliver a page — IP address, user agent, requested URL — in its own operational logs on GitHub's infrastructure, under GitHub's privacy statement rather than ours. We do not receive those logs, run no analytics package, no heatmap, no session recorder and no advertising pixel, and set no cookie of our own. There are no comment sections, no newsletter signup and no contact form; the only way to send us anything is to email the address above, and then we hold your message and address for as long as it takes to reply.</p>
+<h2>Cookies that arrive from other companies</h2>
+<p>Some links on this site are affiliate links — intermediated links to systeme.io, ClickFunnels, Leadpages and, where stated, MailerLite. Clicking one takes you to that vendor's site, and that vendor may set a cookie from their own domain to attribute a later signup to the referral, typically for 30 to 120 days depending on the programme. Those cookies are set by the vendor under the vendor's policy; we cannot read them and never see who clicked. No affiliate cookie is set merely by reading a page here. Vendors' own policies: <a href="https://systeme.io/privacy" rel="nofollow noopener" target="_blank">systeme.io</a>, <a href="https://www.clickfunnels.com/privacy-policy" rel="nofollow noopener" target="_blank">ClickFunnels</a>, <a href="https://www.leadpages.com/privacy" rel="nofollow noopener" target="_blank">Leadpages</a>, <a href="https://www.mailerlite.com/legal/privacy-policy" rel="nofollow noopener" target="_blank">MailerLite</a>.</p>
+<h2>What is not done with your data</h2>
+<p>No profiles are built, nothing is sold, rented or shared, and no email address is added to a list — there is no list. If you email a correction and ask us to delete the correspondence afterwards, say so and it is deleted.</p>
+<h2>Affiliate disclosure, restated</h2>
+<p>Links to systeme.io, ClickFunnels, Leadpages and MailerLite may earn a commission if you subscribe through them, at no extra cost to you; each is labelled at the point of the click. No vendor has paid for placement, ranking or wording, and prices are read from the vendors' own pricing pages and dated on every page. The full method is on <a href="/method/">the method page</a>.</p>
+<h2>Your rights</h2>
+<p>Under the GDPR and similar regimes you may ask what personal data is held about you, ask for it to be corrected or erased, and object to processing. In practice the answer is almost always "an email you sent us, if you sent one". Write to the address above. If you are in the EU and unhappy with the reply, you may complain to your national data protection authority; in the UK, the ICO.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the date below changes with it. <b>Last updated: {CAPTURED}.</b></p>
+"""
+    return layout("privacy/", "Privacy policy — funnelcompare",
+                  "What funnelcompare collects (nothing), which cookies arrive from affiliate partners and how to have any correspondence deleted.",
+                  body, [], product="systeme")
+
+
+# ---------- 页面 30：About ----------
+def page_about():
+    body = f"""
+<h1>About funnelcompare</h1>
+<p class="lede">One person, a pricing spreadsheet and a rule: every number on this site comes from the vendor's own pricing page, dated, and never from a review roundup that copied another roundup.</p>
+<h2>What this site does</h2>
+<p>Funnel and email tools publish prices in ways designed to be hard to compare: subscriber tiers against send volumes, contacts bundled into sending plans, annual rates quoted as effective monthly rates, promotional prices sitting where the standard price should be. funnelcompare rebuilds those price sheets into one shape — monthly cost, what the tier actually allows, and the cost per contact — and then states which vendor is cheaper for which shape of list. The site is organised as a pricing page per vendor, pairwise comparisons, and a handful of answer pages for the questions people actually type ("is Kit free forever", "cheapest email tool that still sends automations").</p>
+<h2>How the prices are gathered</h2>
+<p>Each vendor's pricing page is opened directly, the plan table is read at a fixed reference point (usually the 500 or 1,000 subscriber tier), and the date of reading is stamped on the page. Promotional prices are labelled as promotions with their end date, and the standard price stays visible next to them. Where a vendor's published limits are ambiguous — whether a send allowance is per month or per campaign, whether a contact count includes unsubscribes — the ambiguity is described rather than resolved by guessing. When a vendor changes a price, the page is re-read and the date changes; the changelog lives in the site's public repository.</p>
+<h2>What is not done here</h2>
+<p>No hands-on trials claimed as experience, no "best of" listicles with 40 tools, no score out of five invented from nothing. No vendor has paid for a placement, a ranking, wording, or the removal of a criticism. Rankings are not for sale — the site earns only from affiliate commissions on links that are labelled where they appear, and a commission never moves a tool up a page.</p>
+<h2>Who writes it</h2>
+<p>An independent publisher working on funnel and email tooling, reachable at <b>x189078339111@outlook.com</b> for corrections. Corrections are welcome and are applied with the reading date updated; disagreements about which tool is better for a given list size are usually a sign the page did not describe the trade-off clearly enough, and that is worth an email too.</p>
+<h2>How the site is built</h2>
+<p>Static HTML generated from a single structured price file, so no page can drift from the data behind it, hosted on GitHub Pages. Every affiliate link is marked <code>rel="sponsored nofollow noopener"</code> and labelled in the surrounding text. Privacy: <a href="/privacy/">the privacy policy</a> says nothing is collected, because nothing is.</p>
+"""
+    return layout("about/", "About funnelcompare — who writes it and how prices are gathered",
+                  "How funnelcompare gathers vendor prices, what it refuses to do (paid placement, invented scores) and how to send a correction.",
+                  body, [], product="systeme")
+
+
 # ---------- 页面 20：Kartra vs systeme.io ----------
 def page_kartra_vs_systeme():
     k = P["kartra"]["plans"]
@@ -2331,6 +2385,8 @@ PAGES.extend([
     ("getresponse-vs-aweber/", page_getresponse_vs_aweber),
     ("brevo-pricing/", page_brevo_pricing),
     ("mailerlite-pricing/", page_mailerlite_pricing),
+    ("privacy/", page_privacy),
+    ("about/", page_about),
 ])
 
 PAGES.extend((c["slug"], make_pair_page(c)) for c in PAIR_DEFS)
@@ -2429,6 +2485,11 @@ ANSWER = {
     "mailerlite-pricing/": f"<b>In short:</b> Comfort {money(12)} for 500 subscribers and 5,000 emails, Power {money(25)} for "
         "unlimited sending, free plan at 250 subscribers and 2,500 emails. Comfort's send allowance is ten times your "
         "subscriber tier, and the plan bundles 10 landing pages, 10 sites and 5 digital products.",
+
+    "privacy/": "<b>In short:</b> this site stores nothing. No accounts, no analytics, no pixel and no cookie of its own — only the affiliate partners' "
+        "own cookies, set after you click a labelled link, and only your email if you write to us.",
+    "about/": "<b>In short:</b> one independent publisher, prices read from each vendor's own pricing page and dated, affiliate commissions labelled "
+        "at the click and never able to buy a ranking.",
 }
 
 for _c in PAIR_DEFS:

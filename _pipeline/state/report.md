@@ -1,4 +1,4 @@
-# 定价巡检 · 2026-12-07T14:13:41Z
+# 定价巡检 · 2026-12-07T14:16:47Z
 
 - systeme — 无变化
 - clickfunnels — 无变化
@@ -7,14 +7,12 @@
 - kit — 被反爬拦截（正文只有 307 字节），需人工打开页面看一眼
 - kartra — 无变化
 - getresponse — 无变化
-- brevo — **页面有变更**；新增价格 无；消失价格 无
-- mailerlite — **页面有变更**；新增价格 无；消失价格 无
+- brevo — 页面内容有细微变动，价格点未变，不计变更
+- mailerlite — 无变化
 
-## 需要人工确认
+## 页面有变动但价格点没变（不用处理）
 
-以下厂商定价页与上次存档不同。核对官方页面后，手工改 `_pipeline/data/plans.json`，再让流水线重跑一次即可。
 - brevo → https://www.brevo.com/pricing/
-- mailerlite → https://www.mailerlite.com/pricing
 
 ## 本次没拿干净的
 

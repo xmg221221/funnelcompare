@@ -12,52 +12,42 @@
       "$97",
       "$245"
     ],
-    "checked": "2026-12-04T01:25:08Z",
+    "checked": "2026-12-07T13:41:41Z",
     "source": "https://systeme.io/pricing"
   },
   "clickfunnels": {
     "sha": "d11b6e87daf8e1447636a9e3e7d401ed4df0db7cfba78957e08bdcb54807282a",
     "size": 20773,
     "prices": [],
-    "checked": "2026-12-04T01:25:08Z",
+    "checked": "2026-12-07T13:41:41Z",
     "source": "https://www.clickfunnels.com/pricing"
   },
   "leadpages": {
-    "sha": "fe484ece8c65fdbd0c94d9a6a6afb69d29ab255f9d0a1c1f18bdd8e6140c5b06",
-    "size": 13626,
+    "sha": "5db5595f44f3897c8662a0b2eb78a960104fa4db171097e97be2884934a6d8f3",
+    "size": 12619,
     "prices": [
       "$2.50",
-      "$11.58",
-      "$19.58",
       "$20",
       "$29",
       "$39",
       "$49",
-      "$59",
       "$79",
-      "$98.99",
       "$99",
-      "$138.99",
       "$149",
       "$199",
-      "$234.98",
       "$249",
-      "$319",
       "$399",
-      "$436",
-      "$707.97",
-      "$1,187.92"
+      "$436"
     ],
-    "checked": "2026-12-04T01:25:08Z",
+    "checked": "2026-12-07T13:41:41Z",
     "source": "https://www.leadpages.com/pricing"
   },
   "aweber": {
-    "sha": "d91bf2e2b22cbc5a5c06acf54c7af8e21d4c7a2d10a8f8295f3c4a130f16887c",
-    "size": 6218,
+    "sha": "c7df9d7684cde657e3c744319b845ff64f48beac4413cf5d36acf83d20cc7116",
+    "size": 6176,
     "prices": [
-      "$12.49",
+      "$12.50",
       "$15.00",
-      "$19.99",
       "$20.00",
       "$25.00",
       "$30.00",
@@ -111,12 +101,12 @@
       "$9,200.00",
       "$10,500.00"
     ],
-    "checked": "2026-12-04T01:25:08Z",
+    "checked": "2026-12-07T13:41:41Z",
     "source": "https://www.aweber.com/pricing.htm"
   },
   "kartra": {
-    "sha": "27c0d3c01347fa240416a2c087c420745e21aaf8feacb04175579dc283725d22",
-    "size": 12348,
+    "sha": "822abb43b278d410dfb15fc3d1fa2a65d199cf03b27659b7b66f41b9ec2f573a",
+    "size": 12186,
     "prices": [
       "$1.5",
       "$52",
@@ -128,7 +118,7 @@
       "$429",
       "$549"
     ],
-    "checked": "2026-12-04T01:25:08Z",
+    "checked": "2026-12-07T13:41:41Z",
     "source": "https://kartra.com/pricing/"
   },
   "getresponse": {
@@ -146,7 +136,43 @@
       "$127",
       "$149"
     ],
-    "checked": "2026-12-04T01:25:08Z",
+    "checked": "2026-12-07T13:41:41Z",
     "source": "https://www.getresponse.com/pricing"
+  },
+  "brevo": {
+    "sha": "eb55c02c9bb48d6821ed01ea2313bfff3d8da68a9edfdf2b16d41b7921ac2a6a",
+    "size": 39368,
+    "prices": [
+      "$0.00",
+      "$8",
+      "$8.08",
+      "$9",
+      "$9.00",
+      "$10.80",
+      "$16",
+      "$18",
+      "$27.92",
+      "$58.50",
+      "$449",
+      "$499",
+      "$2,499"
+    ],
+    "checked": "2026-12-07T13:41:41Z",
+    "source": "https://www.brevo.com/pricing/"
+  },
+  "mailerlite": {
+    "sha": "d7e4a3b891cc1a3db7c7d85220be8d3281c0b122a5a38c350ed63600fbb8e135",
+    "size": 100263,
+    "prices": [
+      "$0",
+      "$10.80",
+      "$12",
+      "$22.50",
+      "$25",
+      "$129.60",
+      "$270.00"
+    ],
+    "checked": "2026-12-07T13:41:41Z",
+    "source": "https://www.mailerlite.com/pricing"
   }
 }

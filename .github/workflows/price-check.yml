@@ -68,7 +68,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if python _pipeline/should_notify.py; then
-            gh issue create \
-              --title "定价页有变化：$(date -u +%F)" \
-              --body-file _pipeline/state/report.md
+            open=$(gh issue list --state open --search '定价页有变化 in:title' --json number --jq 'length')
+            if [ "$open" -gt 0 ]; then
+              echo "已有未处理的巡检 issue，本次不重复开。"
+            else
+              gh issue create \
+                --title "定价页有变化：$(date -u +%F)" \
+                --body-file _pipeline/state/report.md
+            fi
           fi

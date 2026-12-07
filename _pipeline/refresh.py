@@ -99,7 +99,7 @@ def main():
             previous = json.load(f)
 
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    current, changed, broken, blocked, unstable = {}, [], [], [], []
+    current, changed, cosmetic, broken, blocked, unstable = {}, [], [], [], [], []
     lines = ["# 定价巡检 · %s" % stamp, ""]
 
     for slug, url in sources.items():
@@ -147,13 +147,20 @@ def main():
                     % (slug, prev_size, size)
                 )
             else:
-                changed.append(slug)
                 added = [p for p in prices if p not in set(old.get("prices", []))]
                 removed = [p for p in old.get("prices", []) if p not in set(prices)]
-                lines.append(
-                    "- %s — **页面有变更**；新增价格 %s；消失价格 %s"
-                    % (slug, ", ".join(added) or "无", ", ".join(removed) or "无")
-                )
+                if not added and not removed:
+                    # 页面结构/文案/广告位变了但价格点一个没动——不值得开 issue
+                    cosmetic.append(slug)
+                    lines.append(
+                        "- %s — 页面内容有细微变动，价格点未变，不计变更" % slug
+                    )
+                else:
+                    changed.append(slug)
+                    lines.append(
+                        "- %s — **价格点有变化**；新增价格 %s；消失价格 %s"
+                        % (slug, ", ".join(added) or "无", ", ".join(removed) or "无")
+                    )
 
     with open(hash_path, "w", encoding="utf-8") as f:
         json.dump(current, f, ensure_ascii=False, indent=2)
@@ -161,10 +168,15 @@ def main():
     if changed:
         lines += ["", "## 需要人工确认", ""]
         lines.append(
-            "以下厂商定价页与上次存档不同。核对官方页面后，手工改 "
+            "以下厂商的定价页里价格点真的变了。核对官方页面后，手工改 "
             "`_pipeline/data/plans.json`，再让流水线重跑一次即可。"
         )
         for slug in changed:
+            lines.append("- %s → %s" % (slug, sources[slug]))
+
+    if cosmetic:
+        lines += ["", "## 页面有变动但价格点没变（不用处理）", ""]
+        for slug in cosmetic:
             lines.append("- %s → %s" % (slug, sources[slug]))
 
     if blocked or broken or unstable:
@@ -183,6 +195,7 @@ def main():
         json.dump(
             {
                 "changed": changed,
+                "cosmetic": cosmetic,
                 "blocked": blocked,
                 "broken": broken,
                 "unstable": unstable,
@@ -192,8 +205,8 @@ def main():
         )
 
     print(
-        "changed=%d blocked=%d broken=%d unstable=%d total=%d"
-        % (len(changed), len(blocked), len(broken), len(unstable), len(sources))
+        "changed=%d cosmetic=%d blocked=%d broken=%d unstable=%d total=%d"
+        % (len(changed), len(cosmetic), len(blocked), len(broken), len(unstable), len(sources))
     )
     return 0
 

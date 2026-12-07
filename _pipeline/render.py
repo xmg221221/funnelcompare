@@ -49,6 +49,7 @@ OFFICIAL = {
     "kartra": "https://kartra.com/pricing/",
     "getresponse": "https://www.getresponse.com/pricing",
     "brevo": "https://www.brevo.com/pricing/",
+    "mailerlite": "https://www.mailerlite.com/pricing",
 }
 
 # 联盟链接：拿到 affiliate id 后填进这里，填了自动替换推广链接并加 sponsored 标注
@@ -175,6 +176,11 @@ CTA_COPY = {
         "Brevo Starter is $9 for 5,000 emails a month and 500 contacts. If your list is small and you mail weekly, that is $10 less than the nearest plan that does not count sends — start on the free plan first and see whether 300 emails a day is enough.",
         "See Brevo's current plans",
     ),
+    "mailerlite": (
+        "The cheapest way to get sites, forms and email on one bill",
+        "MailerLite Comfort is $12 for 500 subscribers and 5,000 emails, with 10 landing pages, 10 sites and 5 digital products included — things the email-only tools here charge extra for. Its free plan stops at 250 subscribers, which is the tightest free tier on this site.",
+        "See MailerLite's current plans",
+    ),
 }
 
 
@@ -280,6 +286,10 @@ ALT = {
     "brevo-pricing/": (
         "systeme", "If the email is only half the job",
         "Brevo sends email, SMS and WhatsApp — it does not build the page that takes the payment or host the course behind it. systeme.io at $17 covers funnels, courses and uncapped email for 5,000 contacts, against Brevo's 500 at $9.",
+        "See systeme.io's current plans"),
+    "mailerlite-pricing/": (
+        "systeme", "If the funnel has to take the payment",
+        "MailerLite includes pages, sites and digital products but no checkout or course hosting. systeme.io is $17 for 5,000 contacts with funnels, courses and a checkout on one bill.",
         "See systeme.io's current plans"),
     "getresponse-alternatives/": (
         "systeme", "If the missing piece is the funnel",
@@ -405,7 +415,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 <body>
 <header><div class="wrap">
 <a class="logo" href="{home}">funnel<span>compare</span></a>
-<nav><a href="{home}">Compare</a><a href="{rel}funnel-builder-pricing/">Pricing</a><a href="{rel}aweber-pricing/">AWeber</a><a href="{rel}kit-pricing/">Kit</a><a href="{rel}getresponse-pricing/">GetResponse</a><a href="{rel}brevo-pricing/">Brevo</a><a href="{rel}systeme-io-pricing/">systeme.io</a></nav>
+<nav><a href="{home}">Compare</a><a href="{rel}funnel-builder-pricing/">Pricing</a><a href="{rel}aweber-pricing/">AWeber</a><a href="{rel}kit-pricing/">Kit</a><a href="{rel}getresponse-pricing/">GetResponse</a><a href="{rel}brevo-pricing/">Brevo</a><a href="{rel}mailerlite-pricing/">MailerLite</a><a href="{rel}systeme-io-pricing/">systeme.io</a></nav>
 </div></header>
 <main><div class="wrap">
 {body}
@@ -425,6 +435,7 @@ PNAME = {
     "systeme-io": "systeme.io", "clickfunnels": "ClickFunnels", "leadpages": "Leadpages",
     "aweber": "AWeber", "kit": "Kit", "kartra": "Kartra", "getresponse": "GetResponse",
     "brevo": "Brevo",
+    "mailerlite": "MailerLite",
 }
 
 
@@ -1167,6 +1178,8 @@ LADDER = {
                         cap="1,000 subscribers", cap_n=1000),
     "brevo": dict(name="Brevo", free="300 emails/day", entry=9, mid=18, top=499,
                   cap="500 contacts", cap_n=500, captured="2026-12-07"),
+    "mailerlite": dict(name="MailerLite", free="250 subscribers", entry=12, mid=25, top="Custom",
+                       cap="500 subscribers", cap_n=500, captured="2026-12-07"),
 }
 
 
@@ -1727,6 +1740,66 @@ PAIR_DEFS += [
         ],
         answer="<b>In short:</b> Kit is free to 10,000 subscribers; Brevo is $9 for 500 contacts and 5,000 emails. Kit wins on capacity per dollar, Brevo wins on channels — SMS, WhatsApp, a sales inbox and transactional sending on the same bill.",
     ),
+    dict(
+        slug="getresponse-vs-mailerlite/", a="getresponse", b="mailerlite",
+        title="GetResponse vs MailerLite (2026): $19 Unlimited or $12 With a Cap",
+        desc="GetResponse Starter is $19 for 1,000 subscribers with unlimited sends. MailerLite Comfort is $12 for 500 subscribers and 5,000 emails, plus 10 landing pages and 10 sites. The cap is ten campaigns a month.",
+        h1="GetResponse vs MailerLite: $19 unlimited against $12 and a ten-campaign cap",
+        lede="One sells unlimited sending and charges by list size. The other charges three dollars more than Brevo and then multiplies your subscriber tier by ten to work out what you may send.",
+        verdict_head="The $7 saving expires in the tenth campaign",
+        verdict="MailerLite Comfort is $12 for 500 subscribers and 5,000 monthly emails, which is ten sends to that whole tier. GetResponse Starter is $19 for 1,000 subscribers and no send cap at all. Per contact MailerLite is dearer — $0.024 against $0.019 — but the $12 also carries 10 landing pages, 10 sites, 5 digital products and 50 automations, where GetResponse's $19 buys email plus one page builder. Weekly newsletter: MailerLite, and $7 cheaper. Twice-weekly sends plus automations: the $7 saving disappears the moment you cross 5,000 emails, and the unlimited plan behind it costs $25 — six dollars more than GetResponse for the same freedom.",
+        mid_head="Where the two stop being substitutes",
+        mid_text="GetResponse is an email platform with a page builder attached: web push, popups, a deeper automation canvas and no send counter, priced by subscriber count. MailerLite is closer to a small publishing platform: sites, landing pages, digital products and bookings sold at $12, with sending treated as a metered resource that renews every billing date. If your funnel needs a checkout or a paid newsletter, MailerLite ships one; if it needs a send budget that never runs out, GetResponse is the cheaper route to that.",
+        pick_a=[
+            "You send more than ten campaigns a month to the same small list",
+            "The automation builder is the thing you will actually build in",
+            "You want 1,000 subscribers at $19 rather than 500 at $12",
+        ],
+        pick_b=[
+            "You need landing pages, a site and a checkout without a second bill",
+            "You send a weekly newsletter and the arithmetic fits in 5,000 emails",
+            "Selling a digital product or paid newsletter is part of the plan",
+        ],
+        faqs=[
+            ("Is MailerLite cheaper than GetResponse?",
+             "At entry the bill is $12 against $19, but the plans are not the same size: 500 subscribers with 5,000 emails against 1,000 subscribers with unlimited sends. Per contact that is $0.024 and $0.019, and the MailerLite allowance runs out after ten campaigns; GetResponse's does not run out."),
+            ("Which one for daily sending to 400 people?",
+             "Neither at entry. 400 contacts mailed 30 times is 12,000 emails, well past MailerLite Comfort's 5,000, so the plan either auto-upgrades or moves to Power at $25. GetResponse at $19 has no send limit at all, which makes it the cheaper daily sender."),
+            ("Do both have a free plan?",
+             "Yes, and they are not equivalent. MailerLite free is 250 subscribers and 2,500 emails; GetResponse runs a free account plus a 14-day trial. Kit's 10,000-subscriber free plan beats both on capacity."),
+        ],
+        answer="<b>In short:</b> GetResponse Starter is $19 for 1,000 subscribers with unlimited sends; MailerLite Comfort is $12 for 500 subscribers, 5,000 emails and a site builder. Ten campaigns a month fit in the $12 — the eleventh is what makes GetResponse cheaper.",
+    ),
+    dict(
+        slug="brevo-vs-mailerlite/", a="brevo", b="mailerlite",
+        title="Brevo vs MailerLite (2026): $9 or $12 for the Same 5,000 Emails",
+        desc="Both entry plans allow 5,000 monthly emails. Brevo charges $9 and includes SMS, WhatsApp and a CRM; MailerLite charges $12 and includes 10 landing pages, 10 sites and 50 automations.",
+        h1="Brevo vs MailerLite: $3 buys the pages, $9 buys the channels",
+        lede="Same sending allowance, three dollars apart. What those three dollars buy, and what the nine buy instead, is the whole comparison.",
+        verdict_head="Both allow 5,000 emails; neither includes the same things",
+        verdict="Brevo Starter is $9 for 500 contacts and 5,000 monthly emails; MailerLite Comfort is $12 for 500 subscribers and the same 5,000. For the extra $3 MailerLite hands over 10 landing pages, 10 websites, 5 digital products, 50 automation workflows and 3 seats — Brevo keeps landing pages behind its $18 Standard tier and charges $18 for automation as well. Brevo's $9 buys what MailerLite does not sell at any price: SMS and WhatsApp campaigns, a shared sales inbox and a transactional API on the same account. Per contact that is $0.018 against $0.024.",
+        mid_head="Two different answers to 'I need a page and an email tool'",
+        mid_text="Brevo answers with two plans: $9 for campaigns, $18 for automation and landing pages. MailerLite answers with one: $12 for campaigns, automation and pages, and $25 if you want sending to stop being metered. Neither is padding — Brevo's channels are real infrastructure that MailerLite has no equivalent for, and MailerLite's page builder is real software that Brevo charges double for. The question is which of those two things sits inside your funnel, because buying both means buying Kartra or ClickFunnels money.",
+        pick_a=[
+            "SMS, WhatsApp or a shared sales inbox is part of the workflow",
+            "You send transactional mail and want it on the same API",
+            "You mail weekly and $9 is the number that matters",
+        ],
+        pick_b=[
+            "You need the landing page and the website in the same bill at $12",
+            "You want 50 automation workflows without stepping up to $18",
+            "You sell a digital product or a paid newsletter",
+        ],
+        faqs=[
+            ("Is Brevo or MailerLite cheaper?",
+             "Brevo, on the bill: $9 against $12 for the same 5,000 monthly emails, and $0.018 against $0.024 per contact. MailerLite is cheaper on what the bill includes — landing pages and automation are $18 at Brevo and $12 at MailerLite."),
+            ("Which one for a paid newsletter?",
+             "MailerLite. Recurring subscriptions and paid newsletters are part of its digital products feature, available on Comfort and unlimited on Power. Brevo has no paid-newsletter product; it sells email and SMS sending."),
+            ("Which one sends more email?",
+             "Both stop at 5,000 a month at entry. MailerLite scales it as ten times your subscriber tier and offers unlimited sending at $25; Brevo sells larger fixed volumes and quotes 150,000 emails with 10 seats at $499. For a small list neither cap is generous, and MailerLite's $25 Power plan is the cheaper way to uncap it."),
+        ],
+        answer="<b>In short:</b> Brevo Starter is $9 and MailerLite Comfort $12 for the same 5,000 monthly emails at 500 contacts. Brevo adds SMS, WhatsApp and a CRM; MailerLite adds 10 landing pages, 10 sites and 50 automations — which Brevo only matches at $18.",
+    ),
 ]
 
 
@@ -2019,6 +2092,52 @@ def page_brevo_pricing():
                   body, faqs, product="brevo")
 
 
+# ---------- 页面 28：MailerLite pricing ----------
+def page_mailerlite_pricing():
+    m = P["mailerlite"]
+    comfort, power, ent = m["plans"]
+    fr = m["free_tier"]
+    gr = P["getresponse"]["plans"][0]
+    br = P["brevo"]["plans"][0]
+    sends = comfort["emails_per_month"] // comfort["subscribers"]
+    rows = [
+        [p["name"], money(p["price_monthly"]), money(p["price_annual_effective"]),
+         money(p["annual_saving"]), p["adds"]]
+        for p in m["plans"]
+    ]
+    body = f"""
+<h1>MailerLite pricing: {money(comfort['price_monthly'])} for {comfort['subscribers']} subscribers, with the pages included</h1>
+<p class="lede">MailerLite charges by subscriber tier and gives away the surrounding furniture — landing pages, websites, digital products — on the entry plan. That is the part worth pricing, because the email-only tools here sell it separately.</p>
+<div class="box verdict">
+<strong>The comparison that matters</strong>
+<p>MailerLite Comfort is {money(comfort['price_monthly'])} (or {money(comfort['price_annual_effective'])} billed yearly) for {comfort['subscribers']} subscribers and {comfort['emails_per_month']:,} monthly emails, with 10 landing pages, 10 sites and 5 digital products in the same bill. Brevo Starter is {money(br['price_monthly'])} for the same {br['emails_per_month']:,} emails and {br['contacts']} contacts, but no landing pages until its {money(P['brevo']['plans'][1]['price_monthly'])} tier. GetResponse Starter is {money(gr['price_monthly'])} for 1,000 subscribers and unlimited sends. So {money(comfort['price_monthly'])} sits between a cheaper email pipe and a cheaper unlimited-send plan — and the {money(comfort['price_monthly']-br['price_monthly'])} difference to Brevo is what the pages cost.</p>
+</div>
+{table(["Plan", "$/month at 500 subscribers", "$/month billed yearly", "Yearly saving", "What it adds"], rows)}
+<p class="small">Read from MailerLite's pricing page on {m['captured']}, USD, at the {m['bracket']}. Yearly figures are the effective monthly rate at MailerLite's stated 10% annual discount ({money(comfort['price_annual_effective']*12)} billed yearly on Comfort, {money(power['price_annual_effective']*12)} on Power). Enterprise is quoted on subscriber count and add-ons.</p>
+<h2>The send allowance is a multiple, not a number</h2>
+<p>Every paid plan except Power multiplies your subscriber tier by ten: the {comfort['subscribers']}-subscriber tier gets {comfort['emails_per_month']:,} emails a month whether you hold 320 people or {comfort['subscribers']}. MailerLite states the multiplier applies to the top of the tier, not your exact count. That makes the entry plan cheapest per email when the list is full — {sends} campaigns to {comfort['subscribers']} people — and least efficient when it is half empty, where the same {money(comfort['price_monthly'])} buys the same allowance for fewer recipients. Over the limit the account is moved to the next tier and charged the difference pro rata; MailerLite says it notifies you before, not after.</p>
+<h2>Free is 250 subscribers, the smallest tier on this site</h2>
+<p>The free plan stops at {fr['subscribers']} subscribers and {fr['emails_per_month']:,} monthly emails, with one landing page, one site, three forms and two seats. Cross either limit and campaigns, automations and new imports pause until you are back under it or upgrade — nothing is deleted, but nothing sends either. Compare that with Kit's 10,000 subscribers at $0 and Brevo's 300 emails a day: MailerLite's free tier is a trial with a longer clock, not a place to run a list.</p>
+<h2>Power is the unlimited-send plan, at $25</h2>
+<p>Power is the only MailerLite plan that stops counting sends: unlimited monthly emails up to 200,000 subscribers under a fair-use policy, plus unlimited automations, forms, sites, digital products and seats. On a {comfort['subscribers']}-person list it is {money(power['price_monthly']-gr['price_monthly'])} more than GetResponse's unlimited-send plan, which starts at 1,000 subscribers for {money(gr['price_monthly'])}. MailerLite's case at {money(power['price_monthly'])} is the pile of furniture — sites, products, seats — rather than the sending.</p>
+<h2>The limits that pause instead of bill</h2>
+<p>Feature limits behave differently from subscriber limits: exceed your automations, sites or landing pages and you cannot publish more until you upgrade or deactivate something, with no charge and no deletion. Subscriber and email overages on a paid plan auto-upgrade you at a prorated charge. Nonprofits get 30% off paid plans, and only one discount applies at a time — the annual 10% and the nonprofit discount do not stack. Neither limitation is hidden: both rules are in the pricing page's own FAQ, which is more than most of the tools on this site offer.</p>
+<h2>MailerLite against the entry prices here</h2>
+<p>Kit's free tier is {money(0)} for 10,000 subscribers. Brevo is {money(br['price_monthly'])} for 500 contacts and 5,000 emails. AWeber is {money(P['aweber']['tiers']['Lite'][0]['monthly'])}. MailerLite is {money(comfort['price_monthly'])}. systeme.io {money(17)}. GetResponse {money(gr['price_monthly'])}. Kartra {money(59)}. ClickFunnels {money(97)}. MailerLite is the only one under $19 that hands over a website builder, a landing page builder and digital product selling in the same bill — and the only one whose free tier is smaller than its own paid entry tier by a factor of two.</p>
+"""
+    faqs = [
+        ("How much does MailerLite cost?",
+         f"At the {comfort['subscribers']}-subscriber tier: Comfort {money(comfort['price_monthly'])}/month or {money(comfort['price_annual_effective'])} billed yearly, Power {money(power['price_monthly'])} or {money(power['price_annual_effective'])} for unlimited sending. Below 250 subscribers the free plan applies, and Enterprise above 200,000 is quoted on request."),
+        ("Does MailerLite have a free plan?",
+         f"Yes: {fr['subscribers']} subscribers and {fr['emails_per_month']:,} emails a month, no card required. Going over pauses sending and new imports until you upgrade or trim the list; nothing is deleted."),
+        ("Is MailerLite cheaper than Brevo?",
+         f"On the bill, no — {money(comfort['price_monthly'])} against {money(br['price_monthly'])} for the same {comfort['emails_per_month']:,} monthly emails. On what the bill includes, yes: MailerLite adds 10 landing pages, 10 sites, 5 digital products and 50 automations, which Brevo only reaches at {money(P['brevo']['plans'][1]['price_monthly'])}."),
+    ]
+    return layout("mailerlite-pricing/", "MailerLite pricing: $12 for 500 subscribers with pages included",
+                  "MailerLite Comfort $12 ($10.80 billed yearly) for 500 subscribers and 5,000 emails, Power $25 for unlimited sending, free plan at 250 subscribers — and the 10x send multiplier explained.",
+                  body, faqs, product="mailerlite")
+
+
 # ---------- 页面 20：Kartra vs systeme.io ----------
 def page_kartra_vs_systeme():
     k = P["kartra"]["plans"]
@@ -2211,6 +2330,7 @@ PAGES.extend([
     ("kartra-vs-systeme-io/", page_kartra_vs_systeme),
     ("getresponse-vs-aweber/", page_getresponse_vs_aweber),
     ("brevo-pricing/", page_brevo_pricing),
+    ("mailerlite-pricing/", page_mailerlite_pricing),
 ])
 
 PAGES.extend((c["slug"], make_pair_page(c)) for c in PAIR_DEFS)
@@ -2305,6 +2425,10 @@ ANSWER = {
     "brevo-pricing/": f"<b>In short:</b> Starter {money(9)} for 5,000 emails and 500 contacts, Standard {money(18)}, "
         f"Professional {money(499)} for 150,000 emails and 10 seats; the free plan caps at 300 emails a day. "
         "It is the only plan here priced by sending volume instead of subscriber count.",
+
+    "mailerlite-pricing/": f"<b>In short:</b> Comfort {money(12)} for 500 subscribers and 5,000 emails, Power {money(25)} for "
+        "unlimited sending, free plan at 250 subscribers and 2,500 emails. Comfort's send allowance is ten times your "
+        "subscriber tier, and the plan bundles 10 landing pages, 10 sites and 5 digital products.",
 }
 
 for _c in PAIR_DEFS:

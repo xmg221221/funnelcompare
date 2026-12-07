@@ -10,7 +10,8 @@
       "kit": "https://kit.com/pricing",
       "kartra": "https://kartra.com/pricing/",
       "getresponse": "https://www.getresponse.com/pricing",
-      "brevo": "https://www.brevo.com/pricing/"
+      "brevo": "https://www.brevo.com/pricing/",
+      "mailerlite": "https://www.mailerlite.com/pricing"
     }
   },
   "products": {
@@ -401,6 +402,49 @@
         }
       ],
       "positioning": "The cheapest paid email plan tracked here at $9, and the only one that bills email volume instead of subscriber count. Brevo's configurator bundles 500 contacts with the 5,000-email step, so holding more contacts means buying more sending volume rather than paying per head."
+    },
+    "mailerlite": {
+      "name": "MailerLite",
+      "category": "Email marketing + sites",
+      "pricing_model": "subscriber tiers, sending allowance = 10x the tier on Comfort, unlimited on Power",
+      "captured": "2026-12-07",
+      "bracket": "500 subscribers (the tier the pricing page opens on)",
+      "free_tier": {
+        "available": true,
+        "note": "Free plan: 250 subscribers, 2,500 monthly emails, 3 automations, 1 landing page, 1 site, 3 forms, 2 seats, no credit card.",
+        "subscribers": 250,
+        "emails_per_month": 2500
+      },
+      "plans": [
+        {
+          "name": "Comfort",
+          "price_monthly": 12,
+          "price_annual_effective": 10.8,
+          "annual_saving": 14.4,
+          "subscribers": 500,
+          "emails_per_month": 5000,
+          "adds": "50 automations, 10 landing pages, 10 sites, 5 digital products, 3 seats, 24/7 email support, all editors and A/B testing"
+        },
+        {
+          "name": "Power",
+          "price_monthly": 25,
+          "price_annual_effective": 22.5,
+          "annual_saving": 30.0,
+          "subscribers": 500,
+          "emails_per_month": "unlimited",
+          "adds": "Unlimited monthly emails up to 200,000 subscribers (fair use), unlimited automations, forms, sites, digital products and seats, multiple automation triggers, 24/7 live chat, partner discounts"
+        },
+        {
+          "name": "Enterprise",
+          "price_monthly": "Custom",
+          "price_annual_effective": "Custom",
+          "annual_saving": "—",
+          "subscribers": "200,000+",
+          "adds": "Custom sending volume, dedicated IP, onboarding and training, deliverability support, account audit"
+        }
+      ],
+      "send_rule": "Comfort allows 10x the top of your subscriber tier in monthly emails (the 500 tier gets 5,000 whether you hold 320 or 500 people). Power is unlimited up to 200,000 subscribers under a fair-use policy.",
+      "positioning": "The only plan here that bundles sites, landing pages and digital products into the email bill at the entry price, and the only free tier of the tracked tools that stops at 250 subscribers."
     }
   },
   "pending": {}

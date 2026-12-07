@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      all:
+        description: "提交 sitemap 里全部页面（默认只提交本次改动的页面）"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,4 +26,4 @@ jobs:
       - name: Submit sitemap URLs to Bing URL Submission API
         env:
           BING_API_KEY: ${{ secrets.BING_API_KEY }}
-        run: python _pipeline/bing_submit.py
+        run: python _pipeline/bing_submit.py ${{ inputs.all && '--all' || '' }}

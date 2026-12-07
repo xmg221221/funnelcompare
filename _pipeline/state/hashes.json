@@ -12,14 +12,14 @@
       "$97",
       "$245"
     ],
-    "checked": "2026-12-07T13:41:41Z",
+    "checked": "2026-12-07T14:13:41Z",
     "source": "https://systeme.io/pricing"
   },
   "clickfunnels": {
     "sha": "d11b6e87daf8e1447636a9e3e7d401ed4df0db7cfba78957e08bdcb54807282a",
     "size": 20773,
     "prices": [],
-    "checked": "2026-12-07T13:41:41Z",
+    "checked": "2026-12-07T14:13:41Z",
     "source": "https://www.clickfunnels.com/pricing"
   },
   "leadpages": {
@@ -39,7 +39,7 @@
       "$399",
       "$436"
     ],
-    "checked": "2026-12-07T13:41:41Z",
+    "checked": "2026-12-07T14:13:41Z",
     "source": "https://www.leadpages.com/pricing"
   },
   "aweber": {
@@ -101,7 +101,7 @@
       "$9,200.00",
       "$10,500.00"
     ],
-    "checked": "2026-12-07T13:41:41Z",
+    "checked": "2026-12-07T14:13:41Z",
     "source": "https://www.aweber.com/pricing.htm"
   },
   "kartra": {
@@ -118,7 +118,7 @@
       "$429",
       "$549"
     ],
-    "checked": "2026-12-07T13:41:41Z",
+    "checked": "2026-12-07T14:13:41Z",
     "source": "https://kartra.com/pricing/"
   },
   "getresponse": {
@@ -136,18 +136,18 @@
       "$127",
       "$149"
     ],
-    "checked": "2026-12-07T13:41:41Z",
+    "checked": "2026-12-07T14:13:41Z",
     "source": "https://www.getresponse.com/pricing"
   },
   "brevo": {
-    "sha": "eb55c02c9bb48d6821ed01ea2313bfff3d8da68a9edfdf2b16d41b7921ac2a6a",
-    "size": 39368,
+    "sha": "3060eed874332ed3bef6439e358f7d90105990b048ed699a8e68cdb2a20b4821",
+    "size": 39323,
     "prices": [
       "$0.00",
       "$8",
       "$8.08",
-      "$9",
       "$9.00",
+      "$9",
       "$10.80",
       "$16",
       "$18",
@@ -157,12 +157,12 @@
       "$499",
       "$2,499"
     ],
-    "checked": "2026-12-07T13:41:41Z",
+    "checked": "2026-12-07T14:13:41Z",
     "source": "https://www.brevo.com/pricing/"
   },
   "mailerlite": {
-    "sha": "d7e4a3b891cc1a3db7c7d85220be8d3281c0b122a5a38c350ed63600fbb8e135",
-    "size": 100263,
+    "sha": "bfc2e9373fbcfdb1f9a3bc596e66debfb2e49cf39d63e2b024491c300c489d29",
+    "size": 100308,
     "prices": [
       "$0",
       "$10.80",
@@ -172,7 +172,7 @@
       "$129.60",
       "$270.00"
     ],
-    "checked": "2026-12-07T13:41:41Z",
+    "checked": "2026-12-07T14:13:41Z",
     "source": "https://www.mailerlite.com/pricing"
   }
 }

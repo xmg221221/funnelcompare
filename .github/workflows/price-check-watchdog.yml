@@ -11,6 +11,11 @@ on:
   schedule:
     - cron: "0 12 * * *"   # 每天 12:00 UTC = 北京 20:00，晚于周一那次的 06:00 UTC
   workflow_dispatch:
+    inputs:
+      force:
+        description: "无条件补触发一次价格巡检（验证用）"
+        type: boolean
+        default: false
 
 permissions:
   actions: write
@@ -27,6 +32,11 @@ jobs:
         run: |
           set -euo pipefail
           repo="${{ github.repository }}"
+          if [ "${{ inputs.force }}" = "true" ]; then
+            echo "force=true，直接补触发一次。"
+            gh workflow run price-check.yml --repo "$repo"
+            exit 0
+          fi
           runs=$(gh api "repos/$repo/actions/workflows/price-check.yml/runs?per_page=20" \
                    --jq '[.workflow_runs[] | {at: .created_at, status: .status, conclusion: .conclusion}]')
           echo "$runs" | jq -c '.[]'

@@ -1,0 +1,89 @@
+name: Price check watchdog
+
+# 为什么要有它：GitHub 的低频 cron（周一 06:00 UTC）会整次丢掉——2026-12-07 那一周就没触发。
+# 这个 watchdog 每天做两件事：
+#   1) 看看价格巡检最近 7 天有没有成功跑过，没有就补触发一次；
+#   2) 看看 Kit 的定价最后一次人工核对是哪天，超过 30 天就开个 issue 提醒。
+#      （Kit 用反爬挡掉了 Actions 的机房 IP，CI 抓不到，只能靠人眼，所以要有到期提醒。）
+# 跑在云端，不依赖本机开没开机。
+
+on:
+  schedule:
+    - cron: "0 12 * * *"   # 每天 12:00 UTC = 北京 20:00，晚于周一那次的 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+  issues: write
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ensure the weekly price check ran in the last 7 days
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          repo="${{ github.repository }}"
+          runs=$(gh api "repos/$repo/actions/workflows/price-check.yml/runs?per_page=20" \
+                   --jq '[.workflow_runs[] | {at: .created_at, status: .status, conclusion: .conclusion}]')
+          echo "$runs" | jq -c '.[]'
+
+          inflight=$(echo "$runs" | jq '[.[] | select(.status != "completed")] | length')
+          if [ "$inflight" -gt 0 ]; then
+            echo "价格巡检正在跑，本次不动。"
+            exit 0
+          fi
+
+          last_ok=$(echo "$runs" | jq -r '[.[] | select(.conclusion == "success") | .at] | first // empty')
+          if [ -n "$last_ok" ]; then
+            age_days=$(( ( $(date -u +%s) - $(date -u -d "$last_ok" +%s) ) / 86400 ))
+            echo "最近一次成功：$last_ok（${age_days} 天前）"
+            if [ "$age_days" -lt 7 ]; then
+              echo "还在 7 天窗口内，跳过。"
+              exit 0
+            fi
+          else
+            echo "从没有成功记录。"
+          fi
+
+          echo "补触发 Weekly price check。"
+          gh workflow run price-check.yml --repo "$repo"
+
+      - uses: actions/checkout@v4
+
+      - name: Remind when Kit pricing has not been verified by hand for 30 days
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          captured=$(python -c "import json;print(json.load(open('_pipeline/data/plans.json',encoding='utf-8'))['products']['kit'].get('captured',''))")
+          echo "kit captured=$captured"
+          if [ -z "$captured" ]; then
+            echo "没有 captured 字段，跳过。"
+            exit 0
+          fi
+          age_days=$(( ( $(date -u +%s) - $(date -u -d "$captured" +%s) ) / 86400 ))
+          echo "Kit 定价最后一次人工核对在 ${age_days} 天前。"
+          if [ "$age_days" -lt 30 ]; then
+            echo "还在 30 天窗口内，跳过。"
+            exit 0
+          fi
+          existing=$(gh issue list --repo "${{ github.repository }}" --state open \
+                       --search 'Kit 定价需要人工核对 in:title' --json number --jq 'length')
+          if [ "$existing" -gt 0 ]; then
+            echo "已有一个待处理的提醒 issue，不重复开。"
+            exit 0
+          fi
+          body=$(printf '%s\n' \
+            "Kit 用反爬挡住了 GitHub Actions 的机房 IP，CI 抓不到它的定价页（连续多次只拿到 300 多字节的挑战页）。" "" \
+            "上次人工核对：$captured（${age_days} 天前）。" "" \
+            "核对步骤：" \
+            "1. 打开 https://kit.com/pricing ，记下 Creator / Pro 的月价与年价；" \
+            "2. 与 _pipeline/data/plans.json 里 products.kit.plans 对比；" \
+            "3. 有变化就改数据并重渲染推送；没变化只把 captured 改成今天；" \
+            "4. 关掉这个 issue。")
+          gh issue create --repo "${{ github.repository }}" \
+            --title "Kit 定价需要人工核对（上次核对：$captured）" --body "$body"

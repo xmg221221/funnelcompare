@@ -291,6 +291,10 @@ ALT = {
         "systeme", "If the funnel has to take the payment",
         "MailerLite includes pages, sites and digital products but no checkout or course hosting. systeme.io is $17 for 5,000 contacts with funnels, courses and a checkout on one bill.",
         "See systeme.io's current plans"),
+    "kit-free-plan/": (
+        "systeme", "If the list has to do something automatically",
+        "systeme.io's free plan includes automations and a funnel builder at 2,000 contacts. It holds a fifth of Kit's list and does the one thing Kit's free tier will not.",
+        "See systeme.io's free plan"),
     "privacy/": (
         "systeme", "The one link on this page",
         "The disclosure above covers partners, not products. The cheapest plan this site tracks is systeme.io's free tier — 2,000 contacts, no card, and the reason most readers start there.",
@@ -503,7 +507,7 @@ def page_home():
 {table(
     ["Tool", "Free plan", "Entry paid", "Mid", "Top"],
     [
-        ["Kit", f"{P['kit']['plans'][0]['subscribers_up_to']:,} subscribers", money(33), money(66), money(66)],
+        ["Kit", f"{P['kit']['plans'][0]['subscribers_up_to']:,} subscribers", money(39), money(79), money(79)],
         ["AWeber", "Free account + trial", money(15), money(35), money(150)],
         ["systeme.io", "2,000 contacts", money(17), money(47), money(97)],
         ["ClickFunnels", "Trial only", money(97), money(197), money(297)],
@@ -871,7 +875,7 @@ def page_kit_pricing():
          "Pick Kit if the thing you sell is delivered by email or a download link. Pick a funnel builder if you need multi-step checkout flows or course hosting — Kit does neither, and a funnel builder's email features are usually thinner than Kit's."),
     ]
     return layout("kit-pricing/", "Kit pricing: the 10,000-subscriber free plan, explained",
-                  "Kit (formerly ConvertKit) pricing read from its own page — Free up to 10,000 subscribers, Creator at $33, Pro at $66. Why the free tier is bigger than the paid entry tier.",
+                  "Kit (formerly ConvertKit) pricing read from its own page — Free up to 10,000 subscribers, Creator at $39, Pro at $79. Why the free tier is bigger than the paid entry tier.",
                   body, faqs, product="kit")
 
 
@@ -951,7 +955,7 @@ def page_free_plans():
         ("Do these free plans expire?",
          "Neither does. Both are permanent tiers rather than trials, and neither requires a credit card at signup. Contrast ClickFunnels and Leadpages, which offer trials but no permanent free plan."),
         ("What happens when I outgrow the free plan?",
-         f"On systeme.io the next step is Startup at {money(17)}/month. On Kit it is Creator at {money(33)}/month. Both roughly double what the free tier gives you, in different currencies: contacts on one, features on the other."),
+         f"On systeme.io the next step is Startup at {money(17)}/month. On Kit it is Creator at {money(39)}/month. Both roughly double what the free tier gives you, in different currencies: contacts on one, features on the other."),
     ]
     return layout("free-email-marketing-plans/", "Free email marketing plans compared: 10,000 vs 2,000 subscribers",
                   "Kit's free plan covers 10,000 subscribers; systeme.io's covers 2,000 contacts plus funnels, a course and a blog. What each free tier actually limits.",
@@ -1178,8 +1182,8 @@ LADDER = {
                       cap="25 pages", cap_n=0),
     "aweber": dict(name="AWeber", free="Free account", entry=15, mid=35, top=150,
                    cap="500 subscribers", cap_n=500),
-    "kit": dict(name="Kit", free="10,000 subscribers", entry=33, mid=66, top=66,
-                cap="1,000 subscribers", cap_n=1000),
+    "kit": dict(name="Kit", free="10,000 subscribers", entry=39, mid=79, top=79,
+                cap="1,000 subscribers", cap_n=1000, captured="2026-12-07"),
     "kartra": dict(name="Kartra", free="14-day trial", entry=59, mid=229, top=549,
                    cap="500 contacts", cap_n=500),
     "getresponse": dict(name="GetResponse", free="Free account", entry=19, mid=59, top=69,
@@ -1213,7 +1217,7 @@ PAIR_DEFS = [
         verdict_head="The question is whether you have something to sell",
         verdict="Kit's free plan holds 10,000 subscribers and sells nothing. systeme.io's free plan holds 2,000 contacts, 3 funnels, 1 course and 500 students. If you are collecting an audience first, Kit's ceiling is five times higher. If you are selling now, systeme.io's free plan can take the payment and Kit's cannot, at any price.",
         mid_head="Why the free tiers are not comparable",
-        mid_text="Kit counts subscribers, systeme.io counts contacts — same unit, different ceiling. But the paid plans invert the logic: Kit charges $33 for a plan priced around 1,000 subscribers, so the paid entry is smaller than the free one. systeme.io's paid entry, $17, buys 5,000 contacts and returns features the free tier withholds. One ladder rewards capacity, the other rewards volume.",
+        mid_text="Kit counts subscribers, systeme.io counts contacts — same unit, different ceiling. But the paid plans invert the logic: Kit charges $39 for a plan priced around 1,000 subscribers, so the paid entry is smaller than the free one. systeme.io's paid entry, $17, buys 5,000 contacts and returns features the free tier withholds. One ladder rewards capacity, the other rewards volume.",
         pick_a=[
             "You need a checkout, an order bump or a course on day one",
             "You want email and the funnel on one bill with no transaction fee",
@@ -1228,7 +1232,7 @@ PAIR_DEFS = [
             ("Is Kit's free plan really 10,000 subscribers?",
              "Yes, and it does not expire. Those 10,000 addresses can receive email but cannot buy anything — Kit has no checkout, no course hosting and no order bumps."),
             ("Which is cheaper once you pay?",
-             "systeme.io at $17 is cheaper than Kit's $33, and it includes funnels and a course. Kit's $33 buys more email tooling and a fraction of the capacity."),
+             "systeme.io at $17 is cheaper than Kit's $39, and it includes funnels and a course. Kit's $39 buys more email tooling and a fraction of the capacity."),
             ("Can I run both free plans at once?",
              "You can, and some people do — Kit for the list, systeme.io for the offer. It costs nothing until you outgrow one of them, at which point you are paying two vendors for one job."),
         ],
@@ -1607,7 +1611,7 @@ PAIR_DEFS += [
         verdict_head="Kit's free tier is twenty times AWeber's paid entry",
         verdict="Kit's free plan holds 10,000 subscribers at $0. AWeber's entry plan costs $15 for 500. That is not a pricing difference, it is a different theory of the market: Kit gives away capacity to capture the long tail, AWeber charges from the first subscriber and invests in deliverability instead. Anyone under 10,000 subscribers should start on Kit and ask whether they need AWeber's tooling at all.",
         mid_head="The ladder inverts once you pay",
-        mid_text="Kit's paid plan starts at $33 for 1,000 subscribers — smaller than its own free tier, because free covers 10,000. AWeber's $15 covers 500 and $35 covers 2,500. At 2,500 subscribers AWeber is $35 and Kit is free. The only way AWeber wins the arithmetic is on features, not capacity.",
+        mid_text="Kit's paid plan starts at $39 for 1,000 subscribers — smaller than its own free tier, because free covers 10,000. AWeber's $15 covers 500 and $35 covers 2,500. At 2,500 subscribers AWeber is $35 and Kit is free. The only way AWeber wins the arithmetic is on features, not capacity.",
         pick_a=[
             "Deliverability and a decade of sender reputation are what you are buying",
             "You want a published send cap and a plan that scales in clean steps to 15,000",
@@ -1620,7 +1624,7 @@ PAIR_DEFS += [
         ],
         faqs=[
             ("Which is cheaper, AWeber or Kit?",
-             "Kit, by a wide margin. Its free plan covers 10,000 subscribers; AWeber's cheapest plan is $15 for 500. Kit's first paid tier is $33 at 1,000 subscribers."),
+             "Kit, by a wide margin. Its free plan covers 10,000 subscribers; AWeber's cheapest plan is $15 for 500. Kit's first paid tier is $39 at 1,000 subscribers."),
             ("Do either of them build sales funnels?",
              "No. Both host landing pages and send email. Neither has a checkout, an order bump or course hosting."),
             ("Which has better deliverability?",
@@ -1665,7 +1669,7 @@ PAIR_DEFS += [
         h1="Kit vs GetResponse: 10,000 free against $19 unlimited",
         lede="One gives away ten times the capacity and charges more once you pay. The other charges from the start and never counts your sends.",
         verdict_head="Free is not the same as cheapest",
-        verdict="Kit's free plan covers 10,000 subscribers at $0; its first paid tier is $33 at 1,000. GetResponse is $19 at 1,000 with no send cap. So between 1,000 and 10,000 subscribers there is a band where GetResponse costs less than Kit's paid plan while Kit's free plan still works. Which one is cheaper depends entirely on whether you send more than Kit's free tier allows.",
+        verdict="Kit's free plan covers 10,000 subscribers at $0; its first paid tier is $39 at 1,000. GetResponse is $19 at 1,000 with no send cap. So between 1,000 and 10,000 subscribers there is a band where GetResponse costs less than Kit's paid plan while Kit's free plan still works. Which one is cheaper depends entirely on whether you send more than Kit's free tier allows.",
         mid_head="The send cap is the number Kit does not publish",
         mid_text="GetResponse publishes unlimited monthly sends on paid plans. Kit's free tier is capacity-generous and its sending limits are the part to check before you migrate a list. For a weekly newsletter, either works. For daily sequences to 8,000 people, the tool with the published cap is the safer bet.",
         pick_a=[
@@ -1675,18 +1679,18 @@ PAIR_DEFS += [
         ],
         pick_b=[
             "You send often and want the cap removed rather than raised",
-            "You want a paid plan at $19 rather than $33 for the same 1,000 subscribers",
+            "You want a paid plan at $19 rather than $39 for the same 1,000 subscribers",
             "You need a page builder in the same bill",
         ],
         faqs=[
             ("Which is cheaper at 1,000 subscribers?",
-             "GetResponse at $19, against Kit's $33 paid tier. Kit's free plan still covers 1,000 subscribers at $0, so the honest answer is that free beats both until you hit a limit."),
+             "GetResponse at $19, against Kit's $39 paid tier. Kit's free plan still covers 1,000 subscribers at $0, so the honest answer is that free beats both until you hit a limit."),
             ("Does Kit have unlimited sends?",
              "Its free tier is generous on subscribers; sending limits are the figure to verify on your own plan before moving a large list. GetResponse publishes unlimited monthly sends explicitly."),
             ("Do either build a sales funnel?",
              "Neither. Both are email tools with landing pages. There is no checkout, order bump or course hosting on either pricing page."),
         ],
-        answer="<b>In short:</b> Kit is free to 10,000 subscribers and $33 at 1,000 once you pay; GetResponse is $19 at 1,000 with unlimited sends. Between 1,000 and 10,000 subscribers GetResponse can cost less than Kit's paid plan — but $0 still beats both until a limit is reached.",
+        answer="<b>In short:</b> Kit is free to 10,000 subscribers and $39 at 1,000 once you pay; GetResponse is $19 at 1,000 with unlimited sends. Between 1,000 and 10,000 subscribers GetResponse can cost less than Kit's paid plan — but $0 still beats both until a limit is reached.",
     ),
     dict(
         slug="getresponse-vs-brevo/", a="getresponse", b="brevo",
@@ -1727,7 +1731,7 @@ PAIR_DEFS += [
         verdict_head="One is a newsletter tool, the other is a small CRM with email attached",
         verdict="Kit's free plan holds 10,000 subscribers and does not charge monthly for them — twenty times Brevo's bundled 500 contacts, at $0. Brevo's $9 buys 5,000 monthly emails plus the parts Kit does not sell: SMS and WhatsApp campaigns, a sales inbox, transactional sending and a contact database that behaves like a CRM. Per contact Brevo is $0.018 and Kit's free plan is $0.000, so the honest comparison is not the price — it is what happens after the email leaves.",
         mid_head="Two ladders measuring different things",
-        mid_text="Brevo prices sending volume: adding contacts means buying a bigger email step, not paying per subscriber. Kit prices subscribers: 10,000 free, then $33 for a plan listed at 1,000 subscribers — a paid plan that holds fewer people than the free one, because the free tier is the top of the funnel for the paid product. Neither ladder is a trick. They just make you watch different numbers, and the one you buy is the one you end up optimising for.",
+        mid_text="Brevo prices sending volume: adding contacts means buying a bigger email step, not paying per subscriber. Kit prices subscribers: 10,000 free, then $39 for a plan listed at 1,000 subscribers — a paid plan that holds fewer people than the free one, because the free tier is the top of the funnel for the paid product. Neither ladder is a trick. They just make you watch different numbers, and the one you buy is the one you end up optimising for.",
         pick_a=[
             "You need SMS, WhatsApp or a shared sales inbox next to the email",
             "You send transactional mail and want it on the same account and API",
@@ -1740,7 +1744,7 @@ PAIR_DEFS += [
         ],
         faqs=[
             ("Is Brevo cheaper than Kit?",
-             "Only if you have not paid Kit anything yet. Kit's free plan is $0 to 10,000 subscribers; Brevo's cheapest plan is $9. Once Kit charges, its first paid tier is $33 against Brevo's $9 — the two prices are for different jobs at different list sizes."),
+             "Only if you have not paid Kit anything yet. Kit's free plan is $0 to 10,000 subscribers; Brevo's cheapest plan is $9. Once Kit charges, its first paid tier is $39 against Brevo's $9 — the two prices are for different jobs at different list sizes."),
             ("Does Kit have SMS or WhatsApp?",
              "No. Kit is email plus landing pages and automation. Brevo sells SMS and WhatsApp campaigns, and adds them on the paid tiers rather than the free plan."),
             ("Which one should I pick for 2,000 subscribers?",
@@ -2146,7 +2150,62 @@ def page_mailerlite_pricing():
                   body, faqs, product="mailerlite")
 
 
-# ---------- 页面 29：Privacy ----------
+# ---------- 页面 31：Kit free plan ----------
+def page_kit_free_plan():
+    kf = P["kit"]["plans"][0]
+    creator, pro = P["kit"]["plans"][1], P["kit"]["plans"][2]
+    sf = P["systeme-io"]["plans"][0]
+    ml = P["mailerlite"]["free_tier"]
+    br = P["brevo"]["free_tier"]
+    aw = P["aweber"]["tiers"]["Lite"][0]
+    gr = P["getresponse"]["plans"][0]
+    yearly = creator["price_annual"] / 12
+    body = f"""
+<h1>Kit's free plan: {kf['subscribers_up_to']:,} subscribers, and the two things it withholds entirely</h1>
+<p class="lede">Kit (formerly ConvertKit) gives away more list capacity than any competitor on this site and charges nothing for it. It also removed the two features that make an email list do work, and neither of them comes back until you pay.</p>
+<div class="box verdict">
+<strong>The short version</strong>
+<p>{money(0)} a month, up to {kf['subscribers_up_to']:,} subscribers, no card, no expiry: unlimited broadcasts, unlimited landing pages and forms, tagging, and the ability to sell digital products. Not included at any subscriber count: <b>visual automations and email sequences</b>. Both are Creator features, and Creator is {money(creator['price_monthly'])} a month. So the question is never "is Kit free" — it is "can you run your list without an automated sequence", and for most newsletters the answer is yes, right up until the moment a welcome email matters.</p>
+</div>
+<h2>What $0 actually includes</h2>
+<p>From Kit's own plan page ({P['kit']['captured']}): up to {kf['subscribers_up_to']:,} subscribers with no time limit and no credit card; unlimited email broadcasts; unlimited landing pages and opt-in forms; audience tagging and segmentation; digital product and subscription selling. New accounts also get a 14-day run at the paid feature set, which is how most people discover what the automations do before deciding they want them.</p>
+<p>That is a real product, not a crippled trial. A weekly newsletter to 8,000 people costs {money(0)} here and {money(P['getresponse']['plans'][0]['price_monthly'])} on GetResponse's cheapest plan sized for a list like that. Which is why the free tier is Kit's entire acquisition strategy.</p>
+<h2>What it does not include, and why that is the whole decision</h2>
+<p>Kit's pricing page draws the line at Creator with a list: unlimited visual automations, unlimited email sequences, integrations, SMS marketing, A/B tests on subject lines, polls, RSS campaigns, removal of Kit branding and 24/7 support. On the free plan you get broadcasts and pages, and you get them with Kit's branding attached.</p>
+<p>Practically that means three walls, and they arrive in this order. First, the welcome sequence: the automation that sends a PDF when someone subscribes, which is the one thing most creators actually need. Second, integrations: the free plan does not connect to Stripe, Shopify or the rest of the stack, so selling happens through Kit's own checkout or not at all. Third, the branding footer, which stays until you pay. Kit used to include one automation and one sequence on the free tier; as of the current plan page it does not, so older reviews describing a "free automation" are out of date.</p>
+<h2>{kf['subscribers_up_to']:,} against the other free tiers</h2>
+{table(["Tool", "Free plan allowance", "Automations on free", "Catch"],
+       [["Kit", f"{kf['subscribers_up_to']:,} subscribers", "Zero", "Branding stays; no integrations"],
+        ["systeme.io", f"{sf['contacts']:,} contacts, {sf['funnels']} funnels, {sf['courses']} course", "Included", "Fewer subscribers; simpler email engine"],
+        ["MailerLite", f"{ml['subscribers']} subscribers, {ml['emails_per_month']:,} emails a month", "3 workflows", "List size is tiny"],
+        ["Brevo", f"{br['daily_email_cap']} emails a day", "Not on free", "Daily cap, not a list cap"],
+        ["AWeber", "Free account, no published cap", "Limited", "Pricing page routes free signups into the trial"],
+        ["GetResponse", "Free account", "Basic", "GetResponse branding on every email"]])}
+<p>The pattern: Kit trades features for capacity, MailerLite trades capacity for features, systeme.io splits the difference and throws in a funnel builder. If your bottleneck is list size, Kit wins on capacity outright. If your bottleneck is "the list must do something automatically", Kit's free tier is not a tool yet.</p>
+<h2>When the free plan stops being enough</h2>
+<p>Three triggers, and each one costs the same {money(creator['price_monthly'])}: you want an automated welcome sequence, you want the list wired into another app, or you want Kit's branding off your emails. The subscriber count never triggers a bill below {kf['subscribers_up_to']:,} — that is the unusual part of this pricing. Ten thousand people can sit on a free Kit account indefinitely, and the upgrade is bought for a feature, not for headroom.</p>
+<h2>The {money(creator['price_monthly'])} question</h2>
+<p>At 1,000 subscribers, Creator is {money(creator['price_monthly'])} a month or {money(creator['price_annual'])} a year — {money(yearly)} a month effective, a 17% saving for paying up front. Pro is {money(pro['price_monthly'])} or {money(pro['price_annual'])} and adds engagement scoring, unlimited users, Subscriber Signals and priority support. Against the rest of this market at the same list size: Brevo {money(P['brevo']['plans'][0]['price_monthly'])}, MailerLite {money(P['mailerlite']['plans'][0]['price_monthly'])}, AWeber {money(aw['monthly'])}, GetResponse {money(gr['price_monthly'])}. Kit is the most expensive of the five and the only one whose entry price buys creator-specific tooling rather than more contacts — which is either the point or the problem, depending on what you are building.</p>
+<h2>If you will not pay {money(creator['price_monthly'])}</h2>
+<p>Two honest routes. Stay on Kit free as a broadcast-only newsletter — it will carry 10,000 readers and a landing page indefinitely, and put your automation somewhere else (systeme.io free includes automations, at {sf['contacts']:,} contacts). Or migrate before the list is big: moving 8,000 subscribers between platforms is a day of work and a deliverability risk, so the decision is cheaper to make at 400 subscribers than at 4,000.</p>
+<p>Related: <a href="/kit-pricing/">Kit's full price ladder</a>, <a href="/free-email-marketing-plans/">every free email plan compared</a>, <a href="/systeme-io-free-plan/">what systeme.io's free plan does differently</a>, <a href="/kit-vs-getresponse/">Kit vs GetResponse</a>.</p>
+"""
+    faqs = [
+        ("Is Kit really free?",
+         f"Yes — up to {kf['subscribers_up_to']:,} subscribers at {money(0)}, no credit card and no expiry. Broadcasts, landing pages, forms, tagging and digital product sales are included. Visual automations and email sequences are not."),
+        ("What is the catch with Kit's free plan?",
+         "Two features that matter are withheld entirely: automations and email sequences, both of which start on the Creator plan at $39 a month. The free plan also keeps Kit's branding on your emails and does not include integrations, SMS or subject-line A/B tests."),
+        ("Kit free or MailerLite free?",
+         f"Different trades. Kit free is {kf['subscribers_up_to']:,} subscribers with no automations; MailerLite free is {ml['subscribers']} subscribers and {ml['emails_per_month']:,} emails a month with three automation workflows. Trust Kit for capacity, MailerLite for features at a tiny list size."),
+        ("When does Kit start charging me?",
+         f"When you upgrade, not when the list grows. Below {kf['subscribers_up_to']:,} subscribers nothing triggers a payment; the bill arrives the day you want an automation, an integration or the branding removed, at {money(creator['price_monthly'])} a month."),
+    ]
+    return layout("kit-free-plan/", "Kit's free plan: 10,000 subscribers, no automations",
+                  "Kit (ConvertKit) is free up to 10,000 subscribers with unlimited broadcasts, forms and landing pages — but visual automations, email sequences and integrations start at $39/month. What the free tier really includes.",
+                  body, faqs, product="kit")
+
+
+
 def page_privacy():
     body = f"""
 <h1>Privacy policy</h1>
@@ -2385,6 +2444,7 @@ PAGES.extend([
     ("getresponse-vs-aweber/", page_getresponse_vs_aweber),
     ("brevo-pricing/", page_brevo_pricing),
     ("mailerlite-pricing/", page_mailerlite_pricing),
+    ("kit-free-plan/", page_kit_free_plan),
     ("privacy/", page_privacy),
     ("about/", page_about),
 ])
@@ -2423,7 +2483,7 @@ ANSWER = {
         "The gap is feature depth, not contact count — and the per-subscriber cost falls as you climb both ladders.",
 
     "kit-pricing/": f"<b>In short:</b> free covers 10,000 subscribers at {money(0)}, more than most paid plans here; "
-        f"Creator is {money(33)} and Pro {money(66)}, both quoted at 1,000 subscribers. "
+        f"Creator is {money(39)} and Pro {money(79)}, both quoted at 1,000 subscribers. "
         "If email is the whole job, this is the cheapest start on the site.",
 
     "cheapest-email-marketing-tool/": f"<b>In short:</b> cheapest by sticker is Kit's free tier to 10,000 subscribers; "
@@ -2485,6 +2545,10 @@ ANSWER = {
     "mailerlite-pricing/": f"<b>In short:</b> Comfort {money(12)} for 500 subscribers and 5,000 emails, Power {money(25)} for "
         "unlimited sending, free plan at 250 subscribers and 2,500 emails. Comfort's send allowance is ten times your "
         "subscriber tier, and the plan bundles 10 landing pages, 10 sites and 5 digital products.",
+
+    "kit-free-plan/": f"<b>In short:</b> Kit is free up to {P['kit']['plans'][0]['subscribers_up_to']:,} subscribers — unlimited broadcasts, "
+        "forms and landing pages, tagging, digital products — but visual automations and email sequences are not on the free plan at all. "
+        "The upgrade is bought for that feature, not for more subscribers: Creator is $39/month.",
 
     "privacy/": "<b>In short:</b> this site stores nothing. No accounts, no analytics, no pixel and no cookie of its own — only the affiliate partners' "
         "own cookies, set after you click a labelled link, and only your email if you write to us.",

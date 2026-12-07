@@ -271,7 +271,7 @@
       "name": "Kit (formerly ConvertKit)",
       "category": "Email marketing for creators",
       "pricing_model": "subscriber tiers, three plans",
-      "captured": "2026-12-03",
+      "captured": "2026-12-07",
       "plans": [
         {
           "name": "Free",
@@ -281,7 +281,7 @@
         },
         {
           "name": "Creator",
-          "price_monthly": 33,
+          "price_monthly": 39,
           "price_annual": 390,
           "annual_saving": 78,
           "subscribers": 1000,
@@ -289,13 +289,16 @@
         },
         {
           "name": "Pro",
-          "price_monthly": 66,
+          "price_monthly": 79,
           "price_annual": 790,
           "subscribers": 1000,
-          "trial_days": 14
+          "trial_days": 14,
+          "annual_saving": 158
         }
       ],
-      "notable": "Kit gives away up to 10,000 subscribers on the free plan — ten times systeme.io's 2,000 — while charging $33/month for the 1,000-subscriber Creator plan. That inversion is worth understanding before you compare headline prices."
+      "notable": "Kit gives away up to 10,000 subscribers on the free plan — ten times systeme.io's 2,000 — while charging $39/month for the 1,000-subscriber Creator plan and withholding automations and sequences entirely on the free tier. That inversion is worth understanding before you compare headline prices.",
+      "annual_note": "Annual billing saves 17%: $390 a year on Creator ($32.50/month effective) and $790 on Pro ($65.83/month effective).",
+      "free_limits": "Free includes unlimited broadcasts, landing pages, opt-in forms, tagging and segmentation, digital product and subscription selling, and up to 10,000 subscribers. It does not include visual automations, email sequences, the MCP, integrations, SMS, A/B subject-line tests, poll surveys or removal of Kit branding — all of those start on Creator."
     },
     "kartra": {
       "name": "Kartra",

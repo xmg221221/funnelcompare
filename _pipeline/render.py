@@ -438,7 +438,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 <footer><div class="wrap">
 funnelcompare tracks what funnel, landing-page and email tools actually cost and what their plans actually limit you to. Prices change without notice — treat every figure here as a snapshot, not a promise.<br><br>
 This site is reader-supported. Links to systeme.io, ClickFunnels and Leadpages are affiliate links: if you subscribe through one, we may earn a commission at no extra cost to you, and each one is labelled on the page before you click it. In the wording ClickFunnels asks for: we are an independent ClickFunnels affiliate, not an employee, and we receive referral payments from ClickFunnels. Every other outbound link goes straight to the vendor's own pricing page, unmonetised. No vendor has paid for placement, ranking or wording, and no ranking on this site is for sale. Prices are read directly from the vendors' own pricing pages and dated on each page.
-<br><br><a href="{rel}about/">About</a> · <a href="{rel}method/">Method</a> · <a href="{rel}privacy/">Privacy</a> · contact: x189078339111@outlook.com
+<br><br><a href="{rel}about/">About</a> · <a href="{rel}method/">Method</a> · <a href="{rel}privacy/">Privacy</a> · contact: hello@funnelcompare.com
 </div></footer>
 </body></html>"""
 
@@ -2211,7 +2211,7 @@ def page_privacy():
 <h1>Privacy policy</h1>
 <p class="lede">This site has no accounts, no forms that store anything and no analytics. What little there is to describe fits on one page.</p>
 <h2>Who runs this site</h2>
-<p>funnelcompare is an independent, one-person publication that compares what funnel, landing-page and email tools cost. Contact for any privacy question, correction or removal request: <b>x189078339111@outlook.com</b>. There is no company behind it, no data broker, and no third party with access to anything described below.</p>
+<p>funnelcompare is an independent, one-person publication that compares what funnel, landing-page and email tools cost. Contact for any privacy question, correction or removal request: <b>hello@funnelcompare.com</b>. There is no company behind it, no data broker, and no third party with access to anything described below.</p>
 <h2>What is collected when you read a page</h2>
 <p>Nothing is stored by us. The site is static HTML served by GitHub Pages, which records the requests needed to deliver a page — IP address, user agent, requested URL — in its own operational logs on GitHub's infrastructure, under GitHub's privacy statement rather than ours. We do not receive those logs, run no analytics package, no heatmap, no session recorder and no advertising pixel, and set no cookie of our own. There are no comment sections, no newsletter signup and no contact form; the only way to send us anything is to email the address above, and then we hold your message and address for as long as it takes to reply.</p>
 <h2>Cookies that arrive from other companies</h2>
@@ -2242,7 +2242,7 @@ def page_about():
 <h2>What is not done here</h2>
 <p>No hands-on trials claimed as experience, no "best of" listicles with 40 tools, no score out of five invented from nothing. No vendor has paid for a placement, a ranking, wording, or the removal of a criticism. Rankings are not for sale — the site earns only from affiliate commissions on links that are labelled where they appear, and a commission never moves a tool up a page.</p>
 <h2>Who writes it</h2>
-<p>An independent publisher working on funnel and email tooling, reachable at <b>x189078339111@outlook.com</b> for corrections. Corrections are welcome and are applied with the reading date updated; disagreements about which tool is better for a given list size are usually a sign the page did not describe the trade-off clearly enough, and that is worth an email too.</p>
+<p>An independent publisher working on funnel and email tooling, reachable at <b>hello@funnelcompare.com</b> for corrections. Corrections are welcome and are applied with the reading date updated; disagreements about which tool is better for a given list size are usually a sign the page did not describe the trade-off clearly enough, and that is worth an email too.</p>
 <h2>How the site is built</h2>
 <p>Static HTML generated from a single structured price file, so no page can drift from the data behind it, hosted on GitHub Pages. Every affiliate link is marked <code>rel="sponsored nofollow noopener"</code> and labelled in the surrounding text. Privacy: <a href="/privacy/">the privacy policy</a> says nothing is collected, because nothing is.</p>
 """

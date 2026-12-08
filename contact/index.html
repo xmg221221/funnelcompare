@@ -76,13 +76,20 @@ a{color:var(--acc)}
 <label>Your name<input name="name" autocomplete="name"></label>
 <label>Your email<input name="email" type="email" autocomplete="email" required></label>
 <label>What is it about?<textarea name="message" rows="6" required placeholder="Page URL and what looks wrong, if it is a correction."></textarea></label>
-<button type="submit">Open the email</button>
-<p class="small">The button opens your mail app with this already written in; press send there and it reaches <a href="mailto:hello@funnelcompare.com">hello@funnelcompare.com</a>. Nothing is posted to a server, nothing is added to a list, and a person reads it, usually within a couple of days.</p>
+<button type="submit">Send message</button>
+<p class="small">The message goes to <a href="mailto:hello@funnelcompare.com">hello@funnelcompare.com</a> and a reply comes back to the address you type. It is posted to a small server I run (Aliyun Function Compute, Hangzhou) and delivered by email — no account, no tracking, and the text is not kept anywhere else. A person reads it, usually within a couple of days.</p>
 </form>
-<div id="ok" class="box" hidden><strong>Draft ready.</strong><p>Your mail app should have opened with the message filled in. If nothing happened, email <a href="mailto:hello@funnelcompare.com">hello@funnelcompare.com</a> directly.</p></div>
+<div id="ok" class="box" hidden><strong>Sent.</strong><p>Your message is in the inbox at hello@funnelcompare.com. If nothing arrives back within a few days, email that address directly — the form is the faster route, not the only one.</p></div>
+<div id="err" class="box" hidden><strong>That did not go through.</strong><p>The send failed, usually a network or browser block. Try once more, or email <a href="mailto:hello@funnelcompare.com">hello@funnelcompare.com</a> directly.</p></div>
 <h2>Only want to hear when a price moves?</h2>
-<p>No newsletter, no drip sequence, no weekly "content" — an email only when a vendor on this site changes a plan price or a limit that a page here states. Send one line, nothing else needed: <a class="cta2" href="mailto:hello@funnelcompare.com?subject=Subscribe%20to%20price%20change%20notes&body=Add%20me%20to%20the%20price-change%20notes." rel="nofollow">Subscribe to price-change notes</a></p>
-<p class="small">This opens your mail app with the request written in. You are added by hand, and unsubscribing is replying once with "stop".</p>
+<p>No newsletter, no drip sequence, no weekly "content" — an email only when a vendor on this site changes a plan price or a limit that a page here states. One address, nothing else needed.</p>
+<form id="sub" class="cform" novalidate>
+<label>Your email<input name="email" type="email" autocomplete="email" required></label>
+<button type="submit">Subscribe to price-change notes</button>
+<p class="small">Your address is stored in a contact list (Resend) and used only for price-change notes. Unsubscribing is replying once with "stop", and nothing else is sent in between.</p>
+</form>
+<div id="subok" class="box" hidden><strong>Added.</strong><p>You are on the list for price-change notes only. Reply "stop" to any note to come off it.</p></div>
+<div id="suberr" class="box" hidden><strong>That did not go through.</strong><p>The send failed, usually a network or browser block. Try again, or email <a href="mailto:hello@funnelcompare.com">hello@funnelcompare.com</a> with the word "subscribe".</p></div>
 
 <style>
 .cform{display:grid;gap:14px;max-width:560px;margin:22px 0 0}
@@ -97,17 +104,35 @@ a{color:var(--acc)}
 
 <script>
 (function(){
-  var f=document.getElementById('cf');
-  f.addEventListener('submit', function(e){
-    e.preventDefault();
-    var n=f.name.value.trim(), m=f.message.value.trim();
-    var mail=f.email.value.trim();
-    if(!m){ f.classList.add('bad'); return; }
-    var body=n+(mail?' <'+mail+'>':'')+'\n\n'+m;
-    location.href='mailto:hello@funnelcompare.com?subject='+encodeURIComponent('funnelcompare contact form')
-      +'&body='+encodeURIComponent(body);
-    document.getElementById('ok').hidden=false;
-  });
+  var EP='https://funnelc-contact-hkbxjdotve.cn-hangzhou.fcapp.run/contact';
+  function send(payload){
+    return fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.json().then(function(j){return !!(r.ok&&j&&j.ok);}).catch(function(){return false;});})
+      .catch(function(){return false;});
+  }
+  function wire(formId,okId,errId,kind){
+    var f=document.getElementById(formId); if(!f){return;}
+    var ok=document.getElementById(okId), err=document.getElementById(errId);
+    var btn=f.querySelector('button[type=submit]');
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var mail=((f.querySelector('[name="email"]')||{}).value||'').trim();
+      var nm=f.querySelector('[name="name"]');
+      var msg=f.querySelector('[name="message"]');
+      var payload={kind:kind,email:mail,name:(nm?nm.value.trim():'')};
+      if(msg){payload.message=msg.value.trim();}
+      if(!mail){f.classList.add('bad');return;}
+      if(kind==='contact'&&!payload.message){f.classList.add('bad');return;}
+      f.classList.remove('bad'); if(err){err.hidden=true;}
+      btn.disabled=true; var label=btn.textContent; btn.textContent='Sending...';
+      send(payload).then(function(good){
+        btn.disabled=false; btn.textContent=label;
+        if(good){f.hidden=true; ok.hidden=false;} else if(err){err.hidden=false;}
+      });
+    });
+  }
+  wire('cf','ok','err','contact');
+  wire('sub','subok','suberr','subscribe');
 })();
 </script>
 

@@ -36,6 +36,25 @@ def promo_active():
 # 站点绝对地址：域名到手后改成 https://funnelcompare.com 重新生成即可
 SITE = "https://funnelcompare.com"
 
+# 作者接单的三个服务（Fiverr），页脚与 about 页共用同一份文案，避免两处说法不一致
+SERVICES = (
+    '<br><br>Commissioned work, written under the same rule as this site: '
+    '<a href="https://www.fiverr.com/funnelcompare/research-and-compare-saas-pricing-plans-with-a-sourced-table" rel="noopener">a sourced SaaS pricing comparison</a>, '
+    '<a href="https://www.fiverr.com/funnelcompare/clean-deduplicate-and-format-your-messy-spreadsheet" rel="noopener">spreadsheet cleanup</a> or '
+    '<a href="https://www.fiverr.com/funnelcompare/deliver-a-competitor-research-brief-with-verified-sources" rel="noopener">a competitor research brief</a>'
+    " — every figure in one of them carries the page it came from and the date it was read."
+)
+
+ABOUT_SERVICES = """<h2>Commissioned work</h2>
+<p>Three things on this site are done for a fee as well as for free: turning a set of published price sheets into one comparable table, cleaning an export that has stopped being usable, and assembling a competitor brief where every claim still carries a link. They run through Fiverr, so the scope, the price and the delivery date are fixed before work starts and a cancellation is refunded under Fiverr's own terms.</p>
+<ul>
+<li><a href="https://www.fiverr.com/funnelcompare/research-and-compare-saas-pricing-plans-with-a-sourced-table" rel="noopener">Sourced SaaS pricing comparison</a> — 40 or more plans turned into one table: monthly cost, what each tier actually allows, cost per contact, and the vendor page each cell came from. From $30.</li>
+<li><a href="https://www.fiverr.com/funnelcompare/clean-deduplicate-and-format-your-messy-spreadsheet" rel="noopener">Spreadsheet cleanup and de-duplication</a> — duplicates removed, formats unified, broken columns repaired, plus a changelog of every change so the result can be audited. From $15.</li>
+<li><a href="https://www.fiverr.com/funnelcompare/deliver-a-competitor-research-brief-with-verified-sources" rel="noopener">Competitor research brief</a> — positioning, pricing, channels and weaknesses for three to eight competitors, every claim linked and dated, with "not published" written wherever the data does not exist rather than an estimate. From $40.</li>
+</ul>
+<p>These are private commissions, not part of the affiliate programme: no vendor pays for them and they are not ranked anywhere on this site.</p>
+"""
+
 # Google Search Console 的 HTML 标记验证码：粘贴 content 的值即可，留空则不加 meta
 GOOGLE_VERIFY = ""
 
@@ -442,7 +461,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 <footer><div class="wrap">
 funnelcompare tracks what funnel, landing-page and email tools actually cost and what their plans actually limit you to. Prices change without notice — treat every figure here as a snapshot, not a promise.<br><br>
 This site is reader-supported. Links to systeme.io, ClickFunnels and Leadpages are affiliate links: if you subscribe through one, we may earn a commission at no extra cost to you, and each one is labelled on the page before you click it. In the wording ClickFunnels asks for: we are an independent ClickFunnels affiliate, not an employee, and we receive referral payments from ClickFunnels. Every other outbound link goes straight to the vendor's own pricing page, unmonetised. No vendor has paid for placement, ranking or wording, and no ranking on this site is for sale. Prices are read directly from the vendors' own pricing pages and dated on each page.
-<br><br><a href="{rel}about/">About</a> · <a href="{rel}method/">Method</a> · <a href="{rel}privacy/">Privacy</a> · contact: hello@funnelcompare.com
+<br><br><a href="{rel}about/">About</a> · <a href="{rel}method/">Method</a> · <a href="{rel}privacy/">Privacy</a> · contact: hello@funnelcompare.com{SERVICES}
 </div></footer>
 </body></html>"""
 
@@ -2247,7 +2266,7 @@ def page_about():
 <p>No hands-on trials claimed as experience, no "best of" listicles with 40 tools, no score out of five invented from nothing. No vendor has paid for a placement, a ranking, wording, or the removal of a criticism. Rankings are not for sale — the site earns only from affiliate commissions on links that are labelled where they appear, and a commission never moves a tool up a page.</p>
 <h2>Who writes it</h2>
 <p>An independent publisher working on funnel and email tooling, reachable at <b>hello@funnelcompare.com</b> for corrections. Corrections are welcome and are applied with the reading date updated; disagreements about which tool is better for a given list size are usually a sign the page did not describe the trade-off clearly enough, and that is worth an email too.</p>
-<h2>How the site is built</h2>
+{ABOUT_SERVICES}<h2>How the site is built</h2>
 <p>Static HTML generated from a single structured price file, so no page can drift from the data behind it, hosted on GitHub Pages. Every affiliate link is marked <code>rel="sponsored nofollow noopener"</code> and labelled in the surrounding text. Privacy: <a href="/privacy/">the privacy policy</a> says nothing is collected, because nothing is.</p>
 """
     return layout("about/", "About funnelcompare — who writes it and how prices are gathered",

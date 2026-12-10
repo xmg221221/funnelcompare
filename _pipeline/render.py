@@ -39,6 +39,9 @@ SITE = "https://funnelcompare.com"
 # Google Search Console 的 HTML 标记验证码：粘贴 content 的值即可，留空则不加 meta
 GOOGLE_VERIFY = ""
 
+# impact.com 站点归属验证码（Omnisend 联盟后台生成），留空则不加 meta
+IMPACT_VERIFY = "599b5455-407e-4b3f-958f-38c471ebc58b"
+
 # 各工具的官方定价页。尚未拿到联盟账号的厂商，外链直连官网
 OFFICIAL = {
     "systeme": "https://systeme.io/pricing",
@@ -405,6 +408,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
     if lead:
         body = body.replace("</h1>", f'</h1>\n<p class="answer">{lead}</p>', 1)
     gv = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
+    iv = f'<meta name="impact-site-verification" value="{IMPACT_VERIFY}">\n' if IMPACT_VERIFY else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -419,7 +423,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 <meta property="og:url" content="{canonical_base}/{slug}">
 <meta property="og:site_name" content="funnelcompare">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
-{gv}<style>{CSS}</style>
+{gv}{iv}<style>{CSS}</style>
 {page_jsonld(slug, title, desc)}
 {faq_jsonld(faqs, slug)}
 </head>

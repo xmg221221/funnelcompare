@@ -52,7 +52,7 @@ ABOUT_SERVICES = """<h2>Commissioned work</h2>
 <li><a href="https://www.fiverr.com/funnelcompare/clean-deduplicate-and-format-your-messy-spreadsheet" rel="noopener">Spreadsheet cleanup and de-duplication</a> — duplicates removed, formats unified, broken columns repaired, plus a changelog of every change so the result can be audited. From $15.</li>
 <li><a href="https://www.fiverr.com/funnelcompare/deliver-a-competitor-research-brief-with-verified-sources" rel="noopener">Competitor research brief</a> — positioning, pricing, channels and weaknesses for three to eight competitors, every claim linked and dated, with "not published" written wherever the data does not exist rather than an estimate. From $40.</li>
 </ul>
-<p>These are private commissions, not part of the affiliate programme: no vendor pays for them and they are not ranked anywhere on this site.</p>
+<p>These are private commissions, not part of the affiliate programme: no vendor pays for them and they are not ranked anywhere on this site. <a href="/services/">Scope, tiers and ordering</a> are on one page.</p>
 """
 
 # Google Search Console 的 HTML 标记验证码：粘贴 content 的值即可，留空则不加 meta
@@ -140,6 +140,11 @@ details[open] summary::before{content:"– "}
 details p{margin:10px 0 0;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:13px;color:var(--mute)}
 a{color:var(--acc)}
+.gig{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:20px 0}
+.gig h3{margin:0 0 4px;font-size:19px;letter-spacing:-.01em}
+.gig .price{font-weight:700;color:var(--acc);white-space:nowrap}
+.gig ul{margin:12px 0 16px}
+.gig .small{margin:10px 0 0}
 """
 
 
@@ -429,7 +434,7 @@ def page_jsonld(slug, title, desc):
     )
 
 
-def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="systeme"):
+def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="systeme", cta=True):
     faqs = faqs or []
     rel = "" if not slug else "../"
     home = rel or "."
@@ -460,11 +465,11 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 <body>
 <header><div class="wrap">
 <a class="logo" href="{home}">funnel<span>compare</span></a>
-<nav><a href="{home}">Compare</a><a href="{rel}funnel-builder-pricing/">Pricing</a><a href="{rel}aweber-pricing/">AWeber</a><a href="{rel}kit-pricing/">Kit</a><a href="{rel}getresponse-pricing/">GetResponse</a><a href="{rel}brevo-pricing/">Brevo</a><a href="{rel}mailerlite-pricing/">MailerLite</a><a href="{rel}systeme-io-pricing/">systeme.io</a></nav>
+<nav><a href="{home}">Compare</a><a href="{rel}funnel-builder-pricing/">Pricing</a><a href="{rel}aweber-pricing/">AWeber</a><a href="{rel}kit-pricing/">Kit</a><a href="{rel}getresponse-pricing/">GetResponse</a><a href="{rel}brevo-pricing/">Brevo</a><a href="{rel}mailerlite-pricing/">MailerLite</a><a href="{rel}systeme-io-pricing/">systeme.io</a><a href="{rel}services/">Hire</a></nav>
 </div></header>
 <main><div class="wrap">
 {body}
-{cta_block(product)}
+{cta_block(product) if cta else ''}
 {alt_cta(slug)}
 {faq_block(faqs)}
 <div class="meta">Every price on this page was read directly from the vendor's own pricing page on {CAPTURED} and re-checked against the plan limits they publish. Where a vendor was running a promotion, the standard price is listed first and the promotional price is labelled separately.</div>
@@ -472,7 +477,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 <footer><div class="wrap">
 funnelcompare tracks what funnel, landing-page and email tools actually cost and what their plans actually limit you to. Prices change without notice — treat every figure here as a snapshot, not a promise.<br><br>
 This site is reader-supported. Links to systeme.io, ClickFunnels, Leadpages, italki and MailerLite are affiliate links: if you subscribe through one, we may earn a commission at no extra cost to you, and each one is labelled on the page before you click it. In the wording ClickFunnels asks for: we are an independent ClickFunnels affiliate, not an employee, and we receive referral payments from ClickFunnels. Every other outbound link goes straight to the vendor's own pricing page, unmonetised. No vendor has paid for placement, ranking or wording, and no ranking on this site is for sale. Prices are read directly from the vendors' own pricing pages and dated on each page.
-<br><br><a href="{rel}about/">About</a> · <a href="{rel}method/">Method</a> · <a href="{rel}privacy/">Privacy</a> · <a href="{rel}contact/">Contact</a> · email: hello@funnelcompare.com{SERVICES}
+<br><br><a href="{rel}services/">Hire</a> · <a href="{rel}about/">About</a> · <a href="{rel}method/">Method</a> · <a href="{rel}privacy/">Privacy</a> · <a href="{rel}contact/">Contact</a> · email: hello@funnelcompare.com{SERVICES}
 </div></footer>
 </body></html>"""
 
@@ -2370,6 +2375,81 @@ def page_about():
                   body, [], product="systeme")
 
 
+# ---------- 页面：可委托的三件事（Fiverr 接单入口） ----------
+# 这一页是唯一一处"可以直接付钱给我"的地方，所以它必须和全站口径完全一致：
+# 价格写在 Gig 上不写死在这里（币种随买家地区显示），文案只承诺站内已经在做的事
+# ——每个数字带来源页和阅读日期，查不到就写"未公开"，不估算。
+def page_services():
+    gig_a = "https://www.fiverr.com/funnelcompare/research-and-compare-saas-pricing-plans-with-a-sourced-table"
+    gig_b = "https://www.fiverr.com/funnelcompare/clean-deduplicate-and-format-your-messy-spreadsheet"
+    gig_c = "https://www.fiverr.com/funnelcompare/deliver-a-competitor-research-brief-with-verified-sources"
+    faqs = [
+        ("Can you start from a file or a list I send?",
+         "Yes — that is the normal case. Send the list of tools to compare, or the spreadsheet to clean, and the work starts from your file rather than from a template. Files stay private and are not reused on the site."),
+        ("What happens when a vendor does not publish the number I need?",
+         "It is written as not published, with a link to the page where it should have been. No estimate and no figure borrowed from a roundup. That is the rule the site is built on and the same rule applies to paid work."),
+        ("Why order through Fiverr instead of paying you directly?",
+         "Because Fiverr holds the money until you accept the delivery, fixes the price and the date before work starts, and has a dispute path. A direct payment gives you none of those three, and this is a stranger's work you are buying."),
+        ("Is anything on this site paid for by a vendor?",
+         "No. These three jobs are private commissions: no vendor pays for them, none of them is mentioned in exchange for money, and nothing here changes a ranking on the price pages."),
+    ]
+    body = f"""
+<h1>Commissioned work: three jobs this site is built to do</h1>
+<p class="lede">The rule that makes the price pages here usable — every figure carries the page it came from and the date it was read — is what these three jobs sell. The price and the delivery date are fixed before work starts.</p>
+<div class="box verdict">
+<strong>Start with the one that matches what you already have</strong>
+<p>A list of tools and no time to read twenty pricing pages: the comparison. A file that stopped being usable: the cleanup. A market you are about to enter: the brief. Each one is priced from $30, $15 and $40 on Fiverr, and each Gig page states its tiers, delivery date and revision count before you pay.</p>
+</div>
+<div class="gig">
+<h3>1. Sourced SaaS pricing comparison — <span class="price">from $30</span></h3>
+<p>You name the tools or the category; you get one table where every vendor sits in the same shape: monthly cost, what each tier actually allows, seats included, overage rate, and the pricing page each cell came from with the date it was read. Five tools on the entry tier, twelve on the middle one, twenty plus a written brief at the top.</p>
+<ul>
+<li>One set of columns for every vendor — no "contact us" left standing in for a price</li>
+<li>A link and a reading date behind every number</li>
+<li>"Not published" written wherever a vendor hides the figure, never an estimate</li>
+<li>A short read at the end: which plan wins for which shape of account, and where the upgrade cliff is</li>
+</ul>
+<a class="cta2" href="{gig_a}" rel="noopener" target="_blank">See the tiers and order the comparison</a>
+</div>
+<div class="gig">
+<h3>2. Spreadsheet cleanup and de-duplication — <span class="price">from $15</span></h3>
+<p>You send a file that has stopped being usable; you get it back clean, with a list of exactly what changed. 500 rows on the entry tier, larger jobs quoted before anything starts.</p>
+<ul>
+<li>A problem list first — duplicates, three date formats at once, stray whitespace, numbers stored as text, orphan rows — and you confirm what to fix before a cell is touched</li>
+<li>Exact duplicates removed against the key column you name; near-duplicates listed for your approval instead of deleted quietly</li>
+<li>Three files back: the untouched original, the cleaned version, and a changelog numbered by rule and rows affected</li>
+<li>Google Sheets or Excel, delivered as .xlsx or .csv</li>
+</ul>
+<a class="cta2" href="{gig_b}" rel="noopener" target="_blank">See the tiers and order the cleanup</a>
+</div>
+<div class="gig">
+<h3>3. Competitor research brief with verified sources — <span class="price">from $40</span></h3>
+<p>Three to eight competitors, and a brief where every claim opens. Positioning, pricing, channels, and the weak spot each one is defending.</p>
+<ul>
+<li>Per competitor: what they sell, who they sell it to, what each tier costs, where they advertise, what they refuse to publish</li>
+<li>Every statement linked and dated — no "industry sources" line that cannot be opened</li>
+<li>Absent data written as absent, with the page that should have carried it</li>
+<li>A document you can hand to someone who will check it, which is the only test that matters</li>
+</ul>
+<a class="cta2" href="{gig_c}" rel="noopener" target="_blank">See the tiers and order the brief</a>
+</div>
+<h2>How the order actually runs</h2>
+<ul>
+<li><b>Pick the tier on the Gig page.</b> Each tier states how many tools or rows, the delivery date and the revisions included, before payment.</li>
+<li><b>Send the list or the file with the order.</b> If the scope is unclear, message first — a wrong tier costs a cancellation.</li>
+<li><b>Fiverr holds the money until you accept.</b> The price and the date are fixed at that point, and a cancellation is refunded under Fiverr's own terms, not mine.</li>
+<li><b>Revisions run inside the tier you bought</b>, then the work is yours; nothing is published on this site.</li>
+</ul>
+<h2>What is not for sale here</h2>
+<p>No hands-on "I tested it for a month" claims, no best-of listicles, no score invented out of nothing, no promise that a page will rank or that a tool will be cheaper next quarter. Everything delivered is the kind of thing this site already publishes for free — the paid version is the same work done against your list, on your deadline, with the sources attached.</p>
+<h2>Where the free version of this already exists</h2>
+<p>Most of what people ask for is already on the site at no cost: <a href="/funnel-builder-pricing/">the funnel builder table</a>, <a href="/mailerlite-pricing/">MailerLite's real tiers</a>, <a href="/cheapest-email-marketing-tool/">the cheapest email tool</a>, and <a href="/method/">how every figure is gathered</a>. Buy the commissioned version only when the list is yours, not mine, or when the deadline is.</p>
+"""
+    return layout("services/", "Commissioned work — sourced pricing comparison, spreadsheet cleanup, competitor brief",
+                  "Three jobs available for a fee: a sourced SaaS pricing table from $30, spreadsheet cleanup from $15, a competitor brief with verified sources from $40. Scope and date fixed before work starts.",
+                  body, faqs, product="systeme", cta=False)
+
+
 # ---------- 页面 20：Kartra vs systeme.io ----------
 def page_kartra_vs_systeme():
     k = P["kartra"]["plans"]
@@ -2725,6 +2805,7 @@ PAGES.extend([
     ("privacy/", page_privacy),
     ("about/", page_about),
     ("contact/", page_contact),
+    ("services/", page_services),
 ])
 
 PAGES.extend((c["slug"], make_pair_page(c)) for c in PAIR_DEFS)
@@ -2843,6 +2924,7 @@ ANSWER = {
     "about/": "<b>In short:</b> one independent publisher, prices read from each vendor's own pricing page and dated, affiliate commissions labelled "
         "at the click and never able to buy a ranking.",
     "contact/": "<b>In short:</b> one form, one inbox, read by the person who writes the pages — a correction, a price that moved, or a tool worth adding goes straight there.",
+    "services/": "<b>In short:</b> three jobs can be commissioned through Fiverr: a sourced SaaS pricing comparison from $30, a spreadsheet cleanup from $15, and a competitor brief with verified sources from $40. The price, the scope and the date are fixed before work starts, and payment is held until you accept delivery.",
 }
 
 for _c in PAIR_DEFS:

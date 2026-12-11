@@ -1,9 +1,11 @@
 name: Price check watchdog
 
-# 为什么要有它：GitHub 的低频 cron（周一 06:00 UTC）会整次丢掉——2026-12-07 那一周就没触发。
-# 这个 watchdog 每天做两件事：
+# 为什么要有它：GitHub 的低频 cron（周一 06:00 UTC、每天 08:10 UTC）会整次丢掉——
+# 2026-12-07 那一周的巡检、2026-12-10 的促销重渲染都没有触发。
+# 这个 watchdog 每天做三件事：
 #   1) 看看价格巡检最近 7 天有没有成功跑过，没有就补触发一次；
-#   2) 看看 Kit 的定价最后一次人工核对是哪天，超过 30 天就开个 issue 提醒。
+#   2) 看看促销重渲染最近 30 小时有没有成功跑过，没有就补触发一次；
+#   3) 看看 Kit 的定价最后一次人工核对是哪天，超过 30 天就开个 issue 提醒。
 #      （Kit 用反爬挡掉了 Actions 的机房 IP，CI 抓不到，只能靠人眼，所以要有到期提醒。）
 # 跑在云端，不依赖本机开没开机。
 
@@ -61,6 +63,37 @@ jobs:
 
           echo "补触发 Weekly price check。"
           gh workflow run price-check.yml --repo "$repo"
+
+      - name: Ensure the daily promo re-render ran in the last 30 hours
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          repo="${{ github.repository }}"
+          runs=$(gh api "repos/$repo/actions/workflows/promo-guard.yml/runs?per_page=10" \
+                   --jq '[.workflow_runs[] | {at: .created_at, status: .status, conclusion: .conclusion}]')
+          echo "$runs" | jq -c '.[]'
+
+          inflight=$(echo "$runs" | jq '[.[] | select(.status != "completed")] | length')
+          if [ "$inflight" -gt 0 ]; then
+            echo "促销重渲染正在跑，本次不动。"
+            exit 0
+          fi
+
+          last_ok=$(echo "$runs" | jq -r '[.[] | select(.conclusion == "success") | .at] | first // empty')
+          if [ -n "$last_ok" ]; then
+            age_h=$(( ( $(date -u +%s) - $(date -u -d "$last_ok" +%s) ) / 3600 ))
+            echo "最近一次成功：$last_ok（${age_h} 小时前）"
+            if [ "$age_h" -lt 30 ]; then
+              echo "还在 30 小时窗口内，跳过。"
+              exit 0
+            fi
+          else
+            echo "从没有成功记录。"
+          fi
+
+          echo "补触发 Promo expiry guard。"
+          gh workflow run promo-guard.yml --repo "$repo"
 
       - uses: actions/checkout@v4
 

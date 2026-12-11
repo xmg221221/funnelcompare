@@ -58,7 +58,7 @@ ABOUT_SERVICES = """<h2>Commissioned work</h2>
 # Google Search Console 的 HTML 标记验证码：粘贴 content 的值即可，留空则不加 meta
 GOOGLE_VERIFY = ""
 
-# impact.com 站点归属验证码（Omnisend 联盟后台生成），留空则不加 meta
+# Impact.com 发布者后台的站点归属验证码（meta name='impact-site-verification'），留空则不加 meta
 IMPACT_VERIFY = "599b5455-407e-4b3f-958f-38c471ebc58b"
 
 # 各工具的官方定价页。尚未拿到联盟账号的厂商，外链直连官网
@@ -72,6 +72,7 @@ OFFICIAL = {
     "getresponse": "https://www.getresponse.com/pricing",
     "brevo": "https://www.brevo.com/pricing/",
     "mailerlite": "https://www.mailerlite.com/pricing",
+    "italki": "https://www.italki.com/en/teachers/english",
 }
 
 # 联盟链接：拿到 affiliate id 后填进这里，填了自动替换推广链接并加 sponsored 标注
@@ -82,6 +83,8 @@ AFF = {
     "clickfunnels": "https://www.clickfunnels.com/pricing?aff=3705c3f44fe496076f130da3bfe07a24e194eeed20c18da1a3ad599e4521ca9c",
     # Leadpages via PartnerStack (approved 2026-12-04). Flat fees: Grow $200, Optimize $400 per sale.
     "leadpages": "https://try.leadpages.com/dc8ol071qblr",
+    # italki in-house affiliate program (approved 2026-12-08). $10+ per new student, 30-day cookie.
+    "italki": "https://www.italki.com/affshare?ref=af34731855",
 }
 
 
@@ -202,6 +205,11 @@ CTA_COPY = {
         "The cheapest way to get sites, forms and email on one bill",
         "MailerLite Comfort is $12 for 500 subscribers and 5,000 emails, with 10 landing pages, 10 sites and 5 digital products included — things the email-only tools here charge extra for. Its free plan stops at 250 subscribers, which is the tightest free tier on this site.",
         "See MailerLite's current plans",
+    ),
+    "italki": (
+        "If you are going to try teachers, use the trial slots first",
+        "italki lets a new account take up to three discounted trial lessons with different teachers, and the trial price is set lower by the teacher rather than by italki. A first purchase made through a partner link also returns $10 in italki Credits to the new student, credited within 48 hours — so the first paid lesson is the one to use the link on.",
+        "Open italki and compare teacher prices",
     ),
 }
 
@@ -460,8 +468,8 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 </div></main>
 <footer><div class="wrap">
 funnelcompare tracks what funnel, landing-page and email tools actually cost and what their plans actually limit you to. Prices change without notice — treat every figure here as a snapshot, not a promise.<br><br>
-This site is reader-supported. Links to systeme.io, ClickFunnels and Leadpages are affiliate links: if you subscribe through one, we may earn a commission at no extra cost to you, and each one is labelled on the page before you click it. In the wording ClickFunnels asks for: we are an independent ClickFunnels affiliate, not an employee, and we receive referral payments from ClickFunnels. Every other outbound link goes straight to the vendor's own pricing page, unmonetised. No vendor has paid for placement, ranking or wording, and no ranking on this site is for sale. Prices are read directly from the vendors' own pricing pages and dated on each page.
-<br><br><a href="{rel}about/">About</a> · <a href="{rel}method/">Method</a> · <a href="{rel}privacy/">Privacy</a> · contact: hello@funnelcompare.com{SERVICES}
+This site is reader-supported. Links to systeme.io, ClickFunnels, Leadpages and italki are affiliate links: if you subscribe through one, we may earn a commission at no extra cost to you, and each one is labelled on the page before you click it. In the wording ClickFunnels asks for: we are an independent ClickFunnels affiliate, not an employee, and we receive referral payments from ClickFunnels. Every other outbound link goes straight to the vendor's own pricing page, unmonetised. No vendor has paid for placement, ranking or wording, and no ranking on this site is for sale. Prices are read directly from the vendors' own pricing pages and dated on each page.
+<br><br><a href="{rel}about/">About</a> · <a href="{rel}method/">Method</a> · <a href="{rel}privacy/">Privacy</a> · <a href="{rel}contact/">Contact</a> · email: hello@funnelcompare.com{SERVICES}
 </div></footer>
 </body></html>"""
 
@@ -549,6 +557,8 @@ def page_home():
 <li><a href="/kartra-pricing/">Kartra pricing</a> — {money(P['kartra']['plans'][0]['price_monthly'])} for {P['kartra']['plans'][0]['contacts']} contacts, four tiers to {money(P['kartra']['plans'][3]['price_monthly'])}</li>
 <li><a href="/getresponse-pricing/">GetResponse pricing</a> — {money(P['getresponse']['plans'][0]['price_monthly'])} with unlimited sends</li>
 <li><a href="/funnel-builder-pricing/">The full pricing table across every tool</a></li>
+<li><a href="/funnel-tool-cost-per-1000-contacts/">What 1,000 contacts actually costs</a> — $0 to $119 across seven tools, normalised to one list size</li>
+<li><a href="/systeme-io-review/">systeme.io review</a> — what the $17 plan is and the three places it stops</li>
 </ul>
 <h2>Head to head</h2>
 <ul>
@@ -568,6 +578,8 @@ def page_home():
 <li><a href="/systeme-io-pricing/">systeme.io pricing, plan by plan</a></li>
 <li><a href="/systeme-io-free-plan/">What systeme.io's free plan actually gives you</a></li>
 </ul>
+<h2>Outside the funnel stack</h2>
+<p>One page here prices something that is not a funnel tool, kept to the same rule: figures read from the seller's own pages, nothing estimated. <a href="/italki-pricing/">italki pricing</a> — lessons from $4, an optional $5.99 monthly Plus plan, and a Platform Service Fee on credit purchases that starts on December 20, 2026.</p>
 """
     faqs = [
         ("Which tool has the largest free plan?",
@@ -2232,17 +2244,19 @@ def page_kit_free_plan():
 def page_privacy():
     body = f"""
 <h1>Privacy policy</h1>
-<p class="lede">This site has no accounts, no forms that store anything and no analytics. What little there is to describe fits on one page.</p>
+<p class="lede">This site has no accounts and no analytics. The only thing that ever leaves your browser is a message you choose to send from the contact page, and what it contains is described below.</p>
 <h2>Who runs this site</h2>
 <p>funnelcompare is an independent, one-person publication that compares what funnel, landing-page and email tools cost. Contact for any privacy question, correction or removal request: <b>hello@funnelcompare.com</b>. There is no company behind it, no data broker, and no third party with access to anything described below.</p>
 <h2>What is collected when you read a page</h2>
-<p>Nothing is stored by us. The site is static HTML served by GitHub Pages, which records the requests needed to deliver a page — IP address, user agent, requested URL — in its own operational logs on GitHub's infrastructure, under GitHub's privacy statement rather than ours. We do not receive those logs, run no analytics package, no heatmap, no session recorder and no advertising pixel, and set no cookie of our own. There are no comment sections, no newsletter signup and no contact form; the only way to send us anything is to email the address above, and then we hold your message and address for as long as it takes to reply.</p>
+<p>Nothing is stored by us. The site is static HTML served by GitHub Pages, which records the requests needed to deliver a page — IP address, user agent, requested URL — in its own operational logs on GitHub's infrastructure, under GitHub's privacy statement rather than ours. We do not receive those logs, run no analytics package, no heatmap, no session recorder and no advertising pixel, and set no cookie of our own. There are no comment sections, no newsletter, no heatmap and no cookie of our own. Two things can send data to a server we control, and only when you press the button: the <a href="/contact/">contact form</a>, which posts your name, address and message to a small function (Aliyun Function Compute, Hangzhou region) that emails it to hello@funnelcompare.com, and the price-change subscribe form, which stores the address you type in a contact list held by Resend (resend.com) and nothing else. Those two are the whole of it; both are described in full below.</p>
+<h2>What the contact page sends</h2>
+<p>Submitting the contact form sends the three fields you filled in — name, email address, message — to <code>funnelc-contact-hkbxjdotve.cn-hangzhou.fcapp.run</code>, a function run on our own Aliyun account. The function does not log the request body, keeps nothing, and passes the text to Resend's API for one email to hello@funnelcompare.com, with your address set as the reply-to. Delivery metadata (IP address, timestamps, delivery status) is held by Aliyun and Resend under their own privacy terms for a limited period. Submitting the subscribe form sends only your email address, which Resend stores as a contact in the list used for price-change notes; opening any such note and replying "stop" removes it. Neither form sets a cookie, uses a third-party tracker, or is shared with a vendor.</p>
 <h2>Cookies that arrive from other companies</h2>
-<p>Some links on this site are affiliate links — intermediated links to systeme.io, ClickFunnels, Leadpages and, where stated, MailerLite. Clicking one takes you to that vendor's site, and that vendor may set a cookie from their own domain to attribute a later signup to the referral, typically for 30 to 120 days depending on the programme. Those cookies are set by the vendor under the vendor's policy; we cannot read them and never see who clicked. No affiliate cookie is set merely by reading a page here. Vendors' own policies: <a href="https://systeme.io/privacy" rel="nofollow noopener" target="_blank">systeme.io</a>, <a href="https://www.clickfunnels.com/privacy-policy" rel="nofollow noopener" target="_blank">ClickFunnels</a>, <a href="https://www.leadpages.com/privacy" rel="nofollow noopener" target="_blank">Leadpages</a>, <a href="https://www.mailerlite.com/legal/privacy-policy" rel="nofollow noopener" target="_blank">MailerLite</a>.</p>
+<p>Some links on this site are affiliate links — intermediated links to systeme.io, ClickFunnels, Leadpages and, on the italki pricing page only, italki. Clicking one takes you to that vendor's site, and that vendor may set a cookie from their own domain to attribute a later signup to the referral, typically for 30 to 120 days depending on the programme. Those cookies are set by the vendor under the vendor's policy; we cannot read them and never see who clicked. No affiliate cookie is set merely by reading a page here. Vendors' own policies: <a href="https://systeme.io/privacy" rel="nofollow noopener" target="_blank">systeme.io</a>, <a href="https://www.clickfunnels.com/privacy-policy" rel="nofollow noopener" target="_blank">ClickFunnels</a>, <a href="https://www.leadpages.com/privacy" rel="nofollow noopener" target="_blank">Leadpages</a>, <a href="https://www.mailerlite.com/legal/privacy-policy" rel="nofollow noopener" target="_blank">MailerLite</a>.</p>
 <h2>What is not done with your data</h2>
-<p>No profiles are built, nothing is sold, rented or shared, and no email address is added to a list — there is no list. If you email a correction and ask us to delete the correspondence afterwards, say so and it is deleted.</p>
+<p>No profiles are built, nothing is sold, rented or shared, and no address reaches a list unless you typed it into the subscribe form yourself — in which case it sits in the Resend contact list used for price-change notes and nothing else. If you email a correction and ask us to delete the correspondence afterwards, say so and it is deleted, subscribe list included.</p>
 <h2>Affiliate disclosure, restated</h2>
-<p>Links to systeme.io, ClickFunnels, Leadpages and MailerLite may earn a commission if you subscribe through them, at no extra cost to you; each is labelled at the point of the click. No vendor has paid for placement, ranking or wording, and prices are read from the vendors' own pricing pages and dated on every page. The full method is on <a href="/method/">the method page</a>.</p>
+<p>Links to systeme.io, ClickFunnels, Leadpages and italki may earn a commission if you subscribe through them, at no extra cost to you; each is labelled at the point of the click. No vendor has paid for placement, ranking or wording, and prices are read from the vendors' own pricing pages and dated on every page. The full method is on <a href="/method/">the method page</a>.</p>
 <h2>Your rights</h2>
 <p>Under the GDPR and similar regimes you may ask what personal data is held about you, ask for it to be corrected or erased, and object to processing. In practice the answer is almost always "an email you sent us, if you sent one". Write to the address above. If you are in the EU and unhappy with the reply, you may complain to your national data protection authority; in the UK, the ICO.</p>
 <h2>Changes</h2>
@@ -2254,6 +2268,85 @@ def page_privacy():
 
 
 # ---------- 页面 30：About ----------
+CONTACT_JS = """
+<script>
+(function(){
+  var EP='https://funnelc-contact-hkbxjdotve.cn-hangzhou.fcapp.run/contact';
+  function send(payload){
+    return fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.json().then(function(j){return !!(r.ok&&j&&j.ok);}).catch(function(){return false;});})
+      .catch(function(){return false;});
+  }
+  function wire(formId,okId,errId,kind){
+    var f=document.getElementById(formId); if(!f){return;}
+    var ok=document.getElementById(okId), err=document.getElementById(errId);
+    var btn=f.querySelector('button[type=submit]');
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var mail=((f.querySelector('[name="email"]')||{}).value||'').trim();
+      var nm=f.querySelector('[name="name"]');
+      var msg=f.querySelector('[name="message"]');
+      var payload={kind:kind,email:mail,name:(nm?nm.value.trim():'')};
+      if(msg){payload.message=msg.value.trim();}
+      if(!mail){f.classList.add('bad');return;}
+      if(kind==='contact'&&!payload.message){f.classList.add('bad');return;}
+      f.classList.remove('bad'); if(err){err.hidden=true;}
+      btn.disabled=true; var label=btn.textContent; btn.textContent='Sending...';
+      send(payload).then(function(good){
+        btn.disabled=false; btn.textContent=label;
+        if(good){f.hidden=true; ok.hidden=false;} else if(err){err.hidden=false;}
+      });
+    });
+  }
+  wire('cf','ok','err','contact');
+  wire('sub','subok','suberr','subscribe');
+})();
+</script>
+"""
+
+CONTACT_CSS = """
+<style>
+.cform{display:grid;gap:14px;max-width:560px;margin:22px 0 0}
+.cform label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.cform input,.cform textarea{border:1px solid #cfd6e0;border-radius:8px;padding:11px 12px;font:inherit;font-size:15px;background:#fff}
+.cform input:focus,.cform textarea:focus{outline:2px solid #0b6b53;outline-offset:1px}
+.cform button{justify-self:start;background:#0b6b53;color:#fff;border:0;border-radius:8px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer}
+.cform button:disabled{opacity:.6;cursor:default}
+.cform.bad input,.cform.bad textarea{border-color:#b3261e}
+</style>
+"""
+
+
+def page_contact():
+    body = f"""
+<h1>Contact funnelcompare</h1>
+<p class="lede">A price that moved, a limit that is described wrong, a tool worth adding — this reaches the person who writes the pages, not a support queue.</p>
+<form id="cf" class="cform" novalidate>
+<label>Your name<input name="name" autocomplete="name"></label>
+<label>Your email<input name="email" type="email" autocomplete="email" required></label>
+<label>What is it about?<textarea name="message" rows="6" required placeholder="Page URL and what looks wrong, if it is a correction."></textarea></label>
+<button type="submit">Send message</button>
+<p class="small">The message goes to <a href="mailto:hello@funnelcompare.com">hello@funnelcompare.com</a> and a reply comes back to the address you type. It is posted to a small server I run (Aliyun Function Compute, Hangzhou) and delivered by email — no account, no tracking, and the text is not kept anywhere else. A person reads it, usually within a couple of days.</p>
+</form>
+<div id="ok" class="box" hidden><strong>Sent.</strong><p>Your message is in the inbox at hello@funnelcompare.com. If nothing arrives back within a few days, email that address directly — the form is the faster route, not the only one.</p></div>
+<div id="err" class="box" hidden><strong>That did not go through.</strong><p>The send failed, usually a network or browser block. Try once more, or email <a href="mailto:hello@funnelcompare.com">hello@funnelcompare.com</a> directly.</p></div>
+<h2>Only want to hear when a price moves?</h2>
+<p>No newsletter, no drip sequence, no weekly "content" — an email only when a vendor on this site changes a plan price or a limit that a page here states. One address, nothing else needed.</p>
+<form id="sub" class="cform" novalidate>
+<label>Your email<input name="email" type="email" autocomplete="email" required></label>
+<button type="submit">Subscribe to price-change notes</button>
+<p class="small">Your address is stored in a contact list (Resend) and used only for price-change notes. Unsubscribing is replying once with "stop", and nothing else is sent in between.</p>
+</form>
+<div id="subok" class="box" hidden><strong>Added.</strong><p>You are on the list for price-change notes only. Reply "stop" to any note to come off it.</p></div>
+<div id="suberr" class="box" hidden><strong>That did not go through.</strong><p>The send failed, usually a network or browser block. Try again, or email <a href="mailto:hello@funnelcompare.com">hello@funnelcompare.com</a> with the word "subscribe".</p></div>
+{CONTACT_CSS}
+{CONTACT_JS}
+"""
+    return layout("contact/", "Contact funnelcompare — corrections and price changes",
+                  "Send a correction, a price change or a tool suggestion to the person who writes funnelcompare.",
+                  body, [], product="systeme")
+
+
 def page_about():
     body = f"""
 <h1>About funnelcompare</h1>
@@ -2447,9 +2540,164 @@ def page_getresponse_vs_aweber():
                   body, faqs, product="getresponse")
 
 
+# ---------- 页面 50：italki pricing ----------
+def page_italki_pricing():
+    body = """
+<h1>italki pricing: lessons from $4, an optional $5.99 Plus, and a service fee arriving on December 20</h1>
+<p class="lede">italki does not publish a price list. Every teacher sets their own rate, the platform sells prepaid credits to pay them with, and the only fixed price on the site belongs to a subscription you do not need in order to book a lesson. Here is what each part of that bill actually is.</p>
+<div class="box verdict">
+<strong>Three facts that decide most of the bill</strong>
+<p>There is no subscription for lessons: you buy italki Credits and spend them lesson by lesson, so a month in which you book nothing costs nothing. Community Tutors start at $4 a lesson and Professional Teachers at $8, and italki itself describes most lessons as landing between $4 and $40. A new account can take up to three discounted trial lessons with different teachers before paying list price — and from December 20, 2026, italki's payment policy adds a Platform Service Fee on credit purchases, shown at checkout.</p>
+</div>
+<h2>Why there is no price list</h2>
+<p>italki is a marketplace, not a school. Each teacher publishes their own hourly and half-hourly rates, and the platform takes no platform fee from the learner on top of that rate — the lesson price you see is the lesson price you pay. What varies is the seller: a Community Tutor offering conversation practice is not the same product as a Professional Teacher with a teaching qualification, who uploads credentials before being listed, and the price gap between those two columns is bigger than the gap between most competing platforms.</p>
+""" + table(["Who you are booking", "Typical price per lesson", "What that buys"], [
+        ["Community Tutor", "from $4", "Conversation practice with a native or near-native speaker; no formal teaching credential required"],
+        ["Professional Teacher", "from $8", "A teacher with verified qualifications and a structured plan, including exam and business language"],
+        ["Upper end of the market", "up to $60+", "Experienced or specialist teachers, longer sessions, less common languages"],
+    ]) + """
+<p class="small">Ranges read from italki's own pages on """ + CAPTURED + """ and cross-checked against italki's November 2026 comparison posts, which describe most lessons as $4–$40 and the certified-teacher floor as $8. Any individual teacher can sit outside these bands; the listing is the price that applies to you.</p>
+<h2>Credits are dollars with a different name</h2>
+<p>You do not pay a teacher directly. You top up italki Credits — a prepaid balance denominated in US dollars, sold in the usual $10/$20/$50/$100 steps — and the lesson spends from that balance. Three consequences follow, and they matter more than the sticker price:</p>
+<ul>
+<li><b>Nothing auto-renews.</b> No credits are taken from you in a month you do not book, which is the entire difference between italki and a subscription app.</li>
+<li><b>The balance survives a break.</b> Credits expire only when an account goes more than twelve months without a login, and expired credits can be reactivated; a lapse in study does not confiscate what you paid.</li>
+<li><b>Refunds come back as credits, not cash.</b> If a teacher cancels or does not show, italki returns the amount to your wallet rather than your card; cancellation by the student is free up to 24 hours before the lesson.</li>
+</ul>
+<h2>The December 20 change is the one to check before you prepay</h2>
+<p>From December 20, 2026, italki's payment policy provides for a Platform Service Fee charged on credit purchases, displayed at checkout. This is the first learner-side fee on the platform in the period we track, and it changes the arithmetic of topping up in bulk: a large prepaid balance now carries a cost that a small top-up does not, and the fee is visible only at the payment step. If you are testing whether italki suits you, buy the smallest credit pack that covers a trial and a lesson, and look at the checkout total before committing to a year of lessons.</p>
+<h2>Trial lessons: up to three, discounted rather than free</h2>
+<p>Every teacher may offer a trial at a lower price than their standard rate, and a new account can use up to three of them with different teachers. They are not free, and the discount is set by the teacher rather than by italki, so the trial price varies as much as the lesson price does. The point of the three slots is comparison: two or three trials at different price points is the only honest way to find out whether the cheap end of the marketplace is good enough for what you are learning.</p>
+<div class="box">
+<strong>The one bonus worth knowing about</strong>
+<p>A new student who makes their first purchase through a partner link gets $10 in italki Credits back, credited within 48 hours — italki's own referee bonus, stated in its affiliate guidelines, not something a reviewer invents. Purchases made with gift cards or coupons do not count toward that first purchase, and an account can receive the referee bonus only once.</p>
+</div>
+<h2>italki Plus is a separate product, and lessons work without it</h2>
+<p>Plus costs $5.99 a month, or $59.99 a year — about $4.99 a month effective — after a 30-day free trial, and it buys study tooling wrapped around the lessons you already pay for: lesson summaries with error corrections, flashcards, an AI role-play built on your last lesson, progress tracking and a free language test. It does not include lessons, it does not discount them, and booking works identically without it. The free trial converts to a paid plan unless cancelled, and italki does not refund a period already paid for, so the trial is worth taking only if the AI summaries are something you would actually open between lessons.</p>
+<h2>What a month costs against a subscription app</h2>
+<p>The comparison that gets made most often is against app subscriptions, and it is not a like-for-like one. Busuu Premium is $12.49 a month or $72.99 a year; italki has no monthly fee at all, and four 60-minute lessons at the certified-teacher floor of $8 come to $32 — more than the app, and for a different thing: an hour of a person correcting you, four times, versus a course you work through alone. At the $40 end, four lessons are $160 a month, which is the price of a small class, and the honest question at that point is whether you are booking lessons to speak or to collect material.</p>
+<h2>How to keep the bill down without pretending the price is lower</h2>
+<ul>
+<li>Use the trial slots first. Three discounted trials at different price points answer more than any review does.</li>
+<li>Many teachers sell 5- and 10-lesson packages at a lower per-lesson rate; the discount is the teacher's, not a platform promotion, so it does not show up until you open their profile.</li>
+<li>Conversation practice does not need a certified teacher. The $4–$8 gap per lesson is the largest single lever on a monthly bill.</li>
+<li>Top up in small amounts until the service fee and your actual booking rhythm are both known, rather than prepaying a year in one payment.</li>
+</ul>
+"""
+    faqs = [
+        ("How much does italki cost?",
+         "Lessons start at $4 with Community Tutors and $8 with Professional Teachers; italki describes most lessons as $4–$40, and specialist teachers can sit above that. There is no monthly subscription for lessons — you buy credits and spend them per booking."),
+        ("Does italki have a subscription?",
+         "Not for lessons. italki Plus is an optional add-on at $5.99 a month or $59.99 a year with a 30-day free trial, covering AI lesson summaries, flashcards, error corrections and progress tracking. Booking lessons works exactly the same without it."),
+        ("How many trial lessons can I take?",
+         "Up to three, with different teachers, on a new account. They are discounted rather than free, and the teacher sets the trial price, so it varies from listing to listing."),
+        ("Do italki credits expire?",
+         "Only after twelve months without logging in, and expired credits can be reactivated. Refunds for a cancelled or missed lesson return to your credit balance rather than your card."),
+        ("Is there a fee to buy credits?",
+         "From December 20, 2026, italki's payment policy provides for a Platform Service Fee on credit purchases, shown at checkout. Lessons themselves carry no learner-side platform fee on top of the teacher's rate."),
+    ]
+    return layout("italki-pricing/",
+                  "italki pricing: lessons from $4, Plus at $5.99, and the December 20 service fee",
+                  "italki has no price list: Community Tutors from $4, Professional Teachers from $8, most lessons $4-$40, optional Plus at $5.99/month, and a Platform Service Fee on credit purchases from December 20, 2026.",
+                  body, faqs, product="italki")
+
+
+# ---------- 页面 51：systeme.io review ----------
+def page_systeme_review():
+    s = P["systeme-io"]
+    rows = [[p["name"], money(p["price_monthly"]) + ("/mo" if p["price_monthly"] else ""),
+             f"{p.get('contacts','')}", f"{p.get('funnels','')}", f"{p.get('courses','')}"]
+            for p in s["plans"]]
+    body = f"""
+<h1>systeme.io review: what the $17 plan is, and the three places it stops</h1>
+<p class="lede">A four-plan ladder where the only axis that moves is how many contacts you hold. That is unusually honest pricing for this category, and it is also where the limits hide.</p>
+<div class="box verdict">
+<strong>The verdict in one paragraph</strong>
+<p>If you need a sales funnel, an email list and a course inside one bill, nothing on this site is cheaper: Startup is {money(17)} for 5,000 contacts with unlimited sends and 0% transaction fees. If you only need email, Kit's free tier goes to {P['kit']['plans'][0]['subscribers_up_to']:,} subscribers and systeme.io is the wrong purchase. The three places it stops are the free tier's funnel and automation caps, the 2,000-contact gate in front of the first paid plan, and a builder that is functional rather than inventive.</p>
+</div>
+{table(["Plan", "Monthly", "Contacts", "Funnels", "Courses"], rows)}
+<h2>What actually changes between the plans</h2>
+<p>Contacts, funnels, courses and sub-accounts. Not sends, not automation rules, not transaction fees — those are the same on every tier including free. Most vendors invert this: they make the entry plan cheap and then charge you per email or take a cut of every sale, so the bill grows with your success rather than with your list size. systeme.io's bill grows only with the list.</p>
+<h2>Where the free plan stops, in numbers</h2>
+<p>Free is a real tier, not a trial: {s['plans'][0]['contacts']:,} contacts, {s['plans'][0]['funnels']} funnels, {s['plans'][0]['courses']} course, {s['plans'][0]['students']:,} students, one automation rule, one email campaign. The first two are the ones that bite. A funnel set usually means an opt-in page, a sales page and a thank-you page — three is one funnel, not three campaigns. And a single automation rule means one sequence, so a welcome series plus a purchase follow-up is already past the limit.</p>
+<h2>Where it genuinely wins</h2>
+<ul>
+<li><b>One bill.</b> Funnel builder, email sender, course hosting and a lightweight affiliate area in the same account, against ClickFunnels at {money(97)} plus a separate sender, or Kartra at {money(59)} for 500 contacts.</li>
+<li><b>No per-email charge and no transaction fee.</b> At the volumes this site is built for — a few thousand contacts, a few sends a week — those two fees are what quietly make cheaper-looking tools cost more.</li>
+<li><b>The price ladder is legible.</b> Four plans, four prices, one variable. You can predict next year's bill from next year's list size, which is more than most of these vendors allow.</li>
+</ul>
+<h2>Where it stops</h2>
+<p>The builder is the weak part, and it is worth saying plainly: templates are bare, the editor does what you tell it and little else, and pages look like what they are — assembled from blocks. If design is the product, Leadpages at {money(29)} or ClickFunnels at {money(97)} buys a better-looking page. What systeme.io sells is the plumbing behind the page.</p>
+<h2>Who should pay the {money(17)}</h2>
+<p>You should, if you need a second funnel, or a second course, or more than 2,000 contacts, and you would otherwise be paying two vendors. You should not, if the entire job is an email list — Kit free covers 10,000 subscribers — or if you already own a page builder you like. The decision is not "is systeme.io good", it is "do I want these four things on one invoice".</p>
+"""
+    faqs = [
+        ("Is systeme.io really $17 a month?",
+         f"Startup is {money(17)} a month for 5,000 contacts, unlimited email sends, 0% transaction fees and no per-email charge. Annual billing is cheaper per month; the figure quoted here is the monthly list price read from systeme.io's own pricing page on " + CAPTURED + "."),
+        ("What is the catch with the free plan?",
+         f"{s['plans'][0]['contacts']:,} contacts, but only {s['plans'][0]['funnels']} funnels, {s['plans'][0]['courses']} course and one automation rule. One funnel plus one sequence fits; a real launch usually does not."),
+        ("Does systeme.io charge a percentage of my sales?",
+         "No. 0% transaction fees on every plan, free included — which is the single biggest difference against ClickFunnels-style pricing and the reason the comparison is not only about the monthly sticker."),
+        ("Is systeme.io better than Kit for email?",
+         f"No. Kit's free plan carries {P['kit']['plans'][0]['subscribers_up_to']:,} subscribers and better deliverability tooling; systeme.io is the pick only when the funnel and the course matter too."),
+    ]
+    return layout("systeme-io-review/",
+                  "systeme.io review: what $17 buys and where it stops",
+                  "An honest systeme.io review: the four plans, what unlimited sends and 0% transaction fees are worth, the free tier's funnel and automation caps, and when a different tool is the better buy.",
+                  body, faqs, product="systeme")
+
+
+# ---------- 页面 52：1,000 联系人的真实成本 ----------
+def page_cost_per_1000():
+    body = f"""
+<h1>What 1,000 contacts actually costs across funnel and email tools</h1>
+<p class="lede">Every vendor quotes a different number of contacts at a different price, so the sticker never compares. Normalise them to one list size — 1,000 — and the spread runs from nothing to {money(119)} a month.</p>
+<div class="box verdict">
+<strong>The answer, at 1,000 contacts</strong>
+<p>Kit is {money(0)} — its free tier runs to {P['kit']['plans'][0]['subscribers_up_to']:,} subscribers. systeme.io is {money(17)}, and its Startup tier goes to 5,000. GetResponse is {money(19)} for exactly 1,000. Leadpages is {money(29)} and does not meter contacts at all because it does not send email. ClickFunnels is {money(97)} per workspace and Kartra is {money(119)} for 2,500. The same 1,000 people cost between nothing and a hundred and nineteen dollars, and what separates them is which of the four jobs you are buying.</p>
+</div>
+{table(["Tool", "Tier you would need", "Monthly", "Contacts allowed", "What else that tier does"], [
+        ["Kit", "Free", money(0), f"{P['kit']['plans'][0]['subscribers_up_to']:,}", "Unlimited broadcasts, forms, landing pages, tagging, digital products"],
+        ["systeme.io", "Startup", money(17), f"{P['systeme-io']['plans'][1]['contacts']:,}", "10 funnels, courses, unlimited sends, 0% transaction fees"],
+        ["GetResponse", "Starter", money(19), "1,000", "Unlimited monthly sends, landing pages, one list"],
+        ["Leadpages", "Publishing", money(29), "not metered", "Landing pages only — no list hosting, no sending"],
+        ["ClickFunnels", "Launch", money(97), "not the axis", "One workspace, funnels and checkout; contacts come from your sender"],
+        ["Kartra", "Starter", money(119), f"{P['kartra']['plans'][1]['contacts']:,}", "Funnels, email, video hosting, helpdesk in one account"],
+    ])}
+<p class="small">Figures read from each vendor's own pricing page on {CAPTURED}. AWeber, MailerLite and Brevo start below this line — AWeber Lite and MailerLite Comfort are 500-contact tiers, and Brevo Starter is priced on emails rather than contacts — so their 1,000-contact bill depends on the next tier, which changes without notice. They are excluded here rather than guessed.</p>
+<h2>Cost per contact, computed</h2>
+<p>Dividing the monthly price by the contacts the tier allows, at the point where you hold exactly 1,000:</p>
+<ul>
+<li>Kit — {money(0)} for 1,000, because the free tier holds {P['kit']['plans'][0]['subscribers_up_to']:,}.</li>
+<li>systeme.io — {money(17)} spread over 5,000 allowed contacts is {money(17/1000)} per contact, and you are only using a fifth of the tier.</li>
+<li>GetResponse — {money(19)} for exactly 1,000 is {money(19/1000)} per contact.</li>
+<li>ClickFunnels — {money(97)} against 1,000 is {money(97/1000)}, and it sends nothing.</li>
+<li>Kartra — {money(119)} over 2,500 allowed is {money(119/2500)} per contact, the highest on this list.</li>
+</ul>
+<p>That ranking is not the ranking of quality. It is the ranking of how much of the tier you are buying. Kartra's {money(119)} buys funnels, email, video hosting and a helpdesk; ClickFunnels' {money(97)} buys a funnel and a checkout. At 1,000 contacts you are paying for the bundle, not the list.</p>
+<h2>The three tools that start below 1,000</h2>
+<p>AWeber Lite is {money(15)} for 500 subscribers and 5,000 sends; MailerLite Comfort is {money(12)} for 500 subscribers and 5,000 emails; Brevo Starter is {money(9)} for 500 contacts and 5,000 emails a month. All three are cheaper than anything in the table above at their own tier — and all three move to a higher tier at 1,000, so the honest statement is "cheaper at 500, and the 1,000 price is a different plan". Brevo is the one to watch: it prices on sending volume, so 1,000 contacts sending one campaign a week is a different bill from 1,000 contacts sending once a month.</p>
+<h2>What this means if your list is small</h2>
+<p>Under 500 contacts, the price difference between the cheapest and the most expensive option here is about {money(110)} a month, and almost none of it is contact storage — it is funnels, courses, video and checkouts. Buy the one whose second feature you will actually use within a month. If the answer is "email only", Kit free at {P['kit']['plans'][0]['subscribers_up_to']:,} subscribers ends the question. If the answer is "funnel plus course plus email", systeme.io Startup at {money(17)} ends it at a fifth of Kartra's entry price.</p>
+"""
+    faqs = [
+        ("What is the cheapest way to hold 1,000 contacts?",
+         f"Kit's free plan, at {money(0)} — it covers up to {P['kit']['plans'][0]['subscribers_up_to']:,} subscribers. The cheapest paid plan that also builds funnels is systeme.io Startup at {money(17)} for 5,000 contacts."),
+        ("Why is ClickFunnels so much more expensive at the same list size?",
+         "Because the comparison is not like for like: ClickFunnels sells funnels and checkout and expects you to bring an email sender. Its price does not include sending, so at 1,000 contacts the real bill is the plan plus whatever you pay to send to those 1,000 people."),
+        ("Does Leadpages hold my contact list?",
+         "No. Leadpages builds and hosts pages; the list and the sending live in whatever email tool you connect. That is why its row says contacts are not metered — it never stores them."),
+        ("Is cost per contact the right way to choose?",
+         "Only as a tie-breaker between tools that do the same job. At 1,000 contacts most of the bill is the bundle around the list — funnels, courses, video, checkout — so compare what each tier includes before comparing the division."),
+    ]
+    return layout("funnel-tool-cost-per-1000-contacts/",
+                  "What 1,000 contacts costs across funnel and email tools",
+                  "The same 1,000 contacts cost $0 to $119 a month depending on the tool and tier. A normalised table of Kit, systeme.io, GetResponse, Leadpages, ClickFunnels and Kartra at 1,000 contacts, with cost per contact computed.",
+                  body, faqs, product="systeme")
+
+
 PAGES.extend([
-    ("aweber-pricing/", page_aweber_pricing),
-    ("kit-pricing/", page_kit_pricing),
+    ("aweber-pricing/", page_aweber_pricing),    ("kit-pricing/", page_kit_pricing),
     ("cheapest-email-marketing-tool/", page_cheapest_email),
     ("free-email-marketing-plans/", page_free_plans),
     ("systeme-io-alternatives/", page_systeme_alternatives),
@@ -2467,9 +2715,13 @@ PAGES.extend([
     ("getresponse-vs-aweber/", page_getresponse_vs_aweber),
     ("brevo-pricing/", page_brevo_pricing),
     ("mailerlite-pricing/", page_mailerlite_pricing),
+    ("italki-pricing/", page_italki_pricing),
+    ("systeme-io-review/", page_systeme_review),
+    ("funnel-tool-cost-per-1000-contacts/", page_cost_per_1000),
     ("kit-free-plan/", page_kit_free_plan),
     ("privacy/", page_privacy),
     ("about/", page_about),
+    ("contact/", page_contact),
 ])
 
 PAGES.extend((c["slug"], make_pair_page(c)) for c in PAIR_DEFS)
@@ -2569,6 +2821,16 @@ ANSWER = {
         "unlimited sending, free plan at 250 subscribers and 2,500 emails. Comfort's send allowance is ten times your "
         "subscriber tier, and the plan bundles 10 landing pages, 10 sites and 5 digital products.",
 
+    "italki-pricing/": "<b>In short:</b> there is no lesson subscription — Community Tutors start at $4, Professional Teachers at $8, "
+        "most lessons land between $4 and $40, and Plus at $5.99 a month is optional. From December 20, 2026 a Platform Service Fee "
+        "is added to credit purchases at checkout.",
+
+    "systeme-io-review/": "<b>In short:</b> Startup is $17 for 5,000 contacts with unlimited sends and 0% transaction fees — the cheapest way to own a funnel, a list and a course on one bill. "
+        "It stops at the free tier's 3 funnels and 1 automation rule, at 2,000 contacts, and at a plain builder.",
+
+    "funnel-tool-cost-per-1000-contacts/": "<b>In short:</b> at 1,000 contacts Kit is $0, systeme.io $17 (5,000 allowed), GetResponse $19 (exactly 1,000), "
+        "Leadpages $29 (no list), ClickFunnels $97 (no sending) and Kartra $119 (2,500). The spread is the bundle, not the storage.",
+
     "kit-free-plan/": f"<b>In short:</b> Kit is free up to {P['kit']['plans'][0]['subscribers_up_to']:,} subscribers — unlimited broadcasts, "
         "forms and landing pages, tagging, digital products — but visual automations and email sequences are not on the free plan at all. "
         "The upgrade is bought for that feature, not for more subscribers: Creator is $39/month.",
@@ -2577,6 +2839,7 @@ ANSWER = {
         "own cookies, set after you click a labelled link, and only your email if you write to us.",
     "about/": "<b>In short:</b> one independent publisher, prices read from each vendor's own pricing page and dated, affiliate commissions labelled "
         "at the click and never able to buy a ranking.",
+    "contact/": "<b>In short:</b> one form, one inbox, read by the person who writes the pages — a correction, a price that moved, or a tool worth adding goes straight there.",
 }
 
 for _c in PAIR_DEFS:

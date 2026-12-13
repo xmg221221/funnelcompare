@@ -461,6 +461,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 {gv}{iv}<style>{CSS}</style>
 {page_jsonld(slug, title, desc)}
 {faq_jsonld(faqs, slug)}
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c6892b7e-19c4-4ac0-9026-251c0b63ded7"></script>
 </head>
 <body>
 <header><div class="wrap">
@@ -2350,11 +2351,15 @@ def page_kit_free_plan():
 def page_privacy():
     body = f"""
 <h1>Privacy policy</h1>
-<p class="lede">This site has no accounts and no analytics. The only thing that ever leaves your browser is a message you choose to send from the contact page, and what it contains is described below.</p>
+<p class="lede">This site has no accounts and sets no cookie of its own. What it does collect is an aggregate page count, described below, plus anything you choose to send from the contact page.</p>
 <h2>Who runs this site</h2>
 <p>funnelcompare is an independent, one-person publication that compares what funnel, landing-page and email tools cost. Contact for any privacy question, correction or removal request: <b>hello@funnelcompare.com</b>. There is no company behind it, no data broker, and no third party with access to anything described below.</p>
 <h2>What is collected when you read a page</h2>
-<p>Nothing is stored by us. The site is static HTML served by GitHub Pages, which records the requests needed to deliver a page — IP address, user agent, requested URL — in its own operational logs on GitHub's infrastructure, under GitHub's privacy statement rather than ours. We do not receive those logs, run no analytics package, no heatmap, no session recorder and no advertising pixel, and set no cookie of our own. There are no comment sections, no newsletter, no heatmap and no cookie of our own. Two things can send data to a server we control, and only when you press the button: the <a href="/contact/">contact form</a>, which posts your name, address and message to a small function (Aliyun Function Compute, Hangzhou region) that emails it to hello@funnelcompare.com, and the price-change subscribe form, which stores the address you type in a contact list held by Resend (resend.com) and nothing else. Those two are the whole of it; both are described in full below.</p>
+<p>Nothing is stored by us beyond aggregate page counts. The site is static HTML served by GitHub Pages, which records the requests needed to deliver a page — IP address, user agent, requested URL — in its own operational logs on GitHub's infrastructure, under GitHub's privacy statement rather than ours. We do not receive those logs. What we do run is one cookieless analytics script, described next.</p>
+<h2>The one analytics script on this site</h2>
+<p>Every page loads <a href="https://umami.is/" rel="nofollow noopener" target="_blank">Umami Cloud</a>, hosted in the United States. It writes nothing to your device — no cookie, no local storage — and returns only aggregates: page path, referring site, a coarse device and country signal, and a hash that rotates daily so a visit cannot be linked to a person or to yesterday's visit. No profile is built, nothing is sold, and no advertising or session-recording service is involved. The purpose is narrow: to see which comparisons actually get read, so pages nobody opens can be rewritten or removed instead of quietly accumulating.</p>
+<h2>What the forms send</h2>
+<p>Two things can send data to a server we control, and only when you press the button: the <a href="/contact/">contact form</a>, which posts your name, address and message to a small function (Aliyun Function Compute, Hangzhou region) that emails it to hello@funnelcompare.com, and the price-change subscribe form, which stores the address you type in a contact list held by Resend (resend.com) and nothing else. Those two are the whole of it; both are described in full below.</p>
 <h2>What the contact page sends</h2>
 <p>Submitting the contact form sends the three fields you filled in — name, email address, message — to <code>funnelc-contact-hkbxjdotve.cn-hangzhou.fcapp.run</code>, a function run on our own Aliyun account. The function does not log the request body, keeps nothing, and passes the text to Resend's API for one email to hello@funnelcompare.com, with your address set as the reply-to. Delivery metadata (IP address, timestamps, delivery status) is held by Aliyun and Resend under their own privacy terms for a limited period. Submitting the subscribe form sends only your email address, which Resend stores as a contact in the list used for price-change notes; opening any such note and replying "stop" removes it. Neither form sets a cookie, uses a third-party tracker, or is shared with a vendor.</p>
 <h2>Cookies that arrive from other companies</h2>

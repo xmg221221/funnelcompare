@@ -1190,6 +1190,9 @@ def page_method():
 <p>Kit's pricing page sits behind a Cloudflare challenge and is blocked on most runs. Its figures here were captured on {CAPTURED} and are the least fresh on the site; they are worth re-checking by hand each quarter rather than trusting indefinitely.</p>
 <h2>Where the numbers do not line up</h2>
 <p>Vendors count different things. systeme.io and Kartra count contacts, Kit and GetResponse count subscribers, AWeber counts subscribers and caps sends, Leadpages counts pages. A contact and a subscriber are close but not identical once you have unsubscribes and non-openers. The per-contact column divides the entry price by the entry capacity so the comparison is at least arithmetic rather than vibes, and where a vendor does not bill by contact the column reads n/a instead of a number that would imply otherwise.</p>
+<h2>The six columns every price on this site carries</h2>
+<p>Each row behind a table here records six things: the exact plan, the monthly price, the billing basis (contacts, sending volume or seats), what that tier withholds, the vendor page it was read from, and the date it was read. A price missing any of the six is not published. That is why some cells say a figure is not published rather than showing one — <a href="/aweber-pricing/">AWeber's page</a> routes free signups into a 14-day trial instead of stating a free-tier send cap, so no cap appears anywhere on this site.</p>
+<p>The withheld column does most of the work. Kit's free plan carries 10,000 subscribers and still withholds visual automations and email sequences until you pay, while systeme.io's 2,000-contact free plan keeps the sending. Read side by side, the one that looks most generous on capacity is the one that withholds the feature most buyers are actually buying. The full free-tier comparison sits at <a href="/free-email-marketing-plans/">free plans compared</a>.</p>
 <h2>Editorial rules this site holds itself to</h2>
 <ul>
 <li>No vendor has paid for placement, ranking or wording, and no ranking is for sale.</li>
@@ -1205,6 +1208,8 @@ def page_method():
          f"A scheduled job re-reads every vendor's pricing page every Monday and rewrites the site when something changed. The capture date on each page is the last time that vendor's page was actually read, currently {CAPTURED}."),
         ("Why are there no star ratings or scores?",
          "Because a score is an editorial preference wearing a number. The figures, the limits and the date are here instead, so you can apply your own weighting to a price you can check."),
+        ("Why does a cell sometimes say a figure is not published?",
+         "Because the vendor page does not state it. AWeber advertises a free account but its pricing page routes free signups into a 14-day trial rather than publishing a free-tier send limit, so this site prints no limit for it. An absent number is a fact about the page; an estimated one is a fact about the estimator."),
         ("How does this site make money?",
          "Affiliate commissions from systeme.io and ClickFunnels when a reader subscribes through a labelled link. No vendor pays for a position, and the comparisons where those two lose are published all the same."),
     ]

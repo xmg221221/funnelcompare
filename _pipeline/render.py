@@ -1857,6 +1857,99 @@ PAIR_DEFS += [
     ),
 ]
 
+PAIR_DEFS += [
+    dict(
+        slug="mailerlite-vs-aweber/", a="mailerlite", b="aweber",
+        title="MailerLite vs AWeber (2026): $12 against $15 for the Same 500 Subscribers",
+        desc="MailerLite Comfort is $12 and AWeber Lite is $15, both for 500 subscribers and 5,000 sends. The three dollars buy websites, landing pages and digital products at MailerLite, and sender history plus human support at AWeber.",
+        h1="MailerLite vs AWeber: $3 apart at 500 subscribers, 5,000 sends each",
+        lede="Both entry plans hold 500 subscribers and stop at 5,000 sends a month. One charges $12, the other $15, and neither is buying the same thing with the difference.",
+        verdict_head="Three dollars, and a bundle on one side only",
+        verdict="MailerLite Comfort is $12 for 500 subscribers and 5,000 monthly emails; AWeber Lite is $15 for 500 subscribers and 5,000 sends — the same send ceiling, ten campaigns to a 500-person list. The $3 buys 10 landing pages, 10 websites, 5 digital products, 50 automation workflows and 3 seats at MailerLite. AWeber's extra money buys none of that; it buys a sender that has been delivering mail since before most of these tools existed, and a support team you can reach. Per contact the entry plans are $0.024 and $0.030, so the cheaper plan is also the one that includes the page builder.",
+        mid_head="AWeber's second tier is the weaker step",
+        mid_text="AWeber Plus is $30 for the same 500 subscribers and 6,000 sends — $15 more for 1,000 extra emails and no change in list size. MailerLite's step up, Power at $25, removes the send ceiling entirely and lifts the limits on pages, sites and automation. If your list is the thing that grows, both ladders charge for it; if your sending is the thing that grows, only MailerLite's $25 answers it, and it answers it for less than AWeber's $30.",
+        pick_a=[
+            "You want the landing page, the website and the email on one $12 bill",
+            "You mail your list about ten times a month and 5,000 emails covers it",
+            "Annual billing matters: Comfort drops to an effective $10.80 a month",
+        ],
+        pick_b=[
+            "Deliverability history is the thing you are buying, not page tools",
+            "You want a human support line and a 14-day trial before committing",
+            "Your list stays under 500 and your sending is simple",
+        ],
+        faqs=[
+            ("Is MailerLite or AWeber cheaper?",
+             "MailerLite, at $12 against $15 for the same 500 subscribers and the same 5,000 sends. On annual billing the gap widens: MailerLite Comfort is an effective $10.80 a month, AWeber Lite is $150 paid yearly, which is $12.50 a month."),
+            ("Do both have a free plan?",
+             "MailerLite does: 250 subscribers, 2,500 emails, 3 automations, 1 landing page. AWeber advertises a free account and a 14-day trial but does not publish a free tier's send limits, so this site does not print a number for it."),
+            ("Which one sends more email at entry?",
+             "Identically: 5,000 a month each. MailerLite scales the allowance as ten times your subscriber tier, AWeber prices the allowance separately, which is why Plus charges $15 more for 1,000 more sends."),
+        ],
+        answer="<b>In short:</b> MailerLite Comfort is $12 and AWeber Lite $15 for the same 500 subscribers and 5,000 sends. The $3 buys landing pages, websites, digital products and 50 automations at MailerLite; AWeber's case is sender history and support, not price.",
+    ),
+    dict(
+        slug="mailerlite-vs-kit/", a="mailerlite", b="kit",
+        title="MailerLite vs Kit (2026): 250 Free Subscribers or 10,000",
+        desc="Kit's free plan holds 10,000 subscribers and MailerLite's holds 250. Paid, the logic inverts: MailerLite Comfort is $12 for 500 subscribers, Kit Creator is $39 for 1,000 — $0.024 against $0.039 per contact.",
+        h1="MailerLite vs Kit: the free tier and the paid tier point in opposite directions",
+        lede="On the free plans Kit wins by a factor of forty. On the first paid plans MailerLite is a third of the price per contact. Both facts are true, which is why this comparison cannot be settled by a price column.",
+        verdict_head="Kit wins the free tier outright; MailerLite wins the paid entry",
+        verdict="Kit's free plan carries 10,000 subscribers with unlimited broadcasts; MailerLite's free plan carries 250 subscribers and 2,500 emails. There is no contest there, and no reason to pay either vendor while your list fits in Kit. The moment you need what the free tier withholds — visual automations and sequences at Kit — the price structure flips: Creator is $39 for 1,000 subscribers, while MailerLite Comfort is $12 for 500, and Power is $25 with the send ceiling removed. Per contact that is $0.039 at Kit and $0.024 at MailerLite. What Kit sells at $39 is a creator-first publishing tool; what MailerLite sells at $12 is email plus the pages, sites and digital products around it.",
+        mid_head="The 10,000-subscriber free tier is doing the selling",
+        mid_text="Kit's free plan is the widest giveaway on this site, and it is the reason a newsletter with 3,000 readers costs nothing at Kit and would cost real money anywhere else. The catch is structural rather than temporary: the free tier cannot run an automation, so anything that depends on a sequence — a welcome series, a launch drip, a cart-abandon path — is a paid feature. MailerLite's free tier is small enough that almost anyone outgrows it in months, but the paid plan it leads to is cheaper per contact than Kit's and includes page-building software Kit does not sell.",
+        pick_a=[
+            "You need landing pages, a site or digital products inside the email bill",
+            "You want automation without stepping into a $39 plan",
+            "You are past 250 subscribers and would rather pay $12 than $39",
+        ],
+        pick_b=[
+            "Your list is under 10,000 and you mainly send broadcasts",
+            "You are publishing a newsletter and the writing is the product",
+            "You can live without visual automations for now",
+        ],
+        faqs=[
+            ("Is Kit's free plan really bigger than MailerLite's?",
+             "Yes — 10,000 subscribers against 250, and Kit's broadcasts are unlimited while MailerLite's free plan stops at 2,500 emails a month. Both need no card."),
+            ("Which is cheaper once I pay?",
+             "MailerLite, per contact: $12 for 500 subscribers is $0.024, $39 for 1,000 at Kit is $0.039. The sticker looks closer than the arithmetic because the two entry plans hold different numbers of people."),
+            ("Why would anyone pay $39 for Kit?",
+             "For the automation and sequence features the free plan does not include, and for a publishing tool built around a newsletter rather than around a funnel. The price is not for subscriber capacity — the free plan already gives more of that."),
+        ],
+        answer="<b>In short:</b> Kit is free to 10,000 subscribers and MailerLite to 250, so start at Kit. Once you need automation, MailerLite Comfort at $12 for 500 is $0.024 per contact against Kit Creator's $39 for 1,000 at $0.039.",
+    ),
+    dict(
+        slug="brevo-vs-aweber/", a="brevo", b="aweber",
+        title="Brevo vs AWeber (2026): $9 and $15 for 5,000 Emails at 500 Contacts",
+        desc="Brevo Starter is $9 for 500 contacts and 5,000 emails; AWeber Lite is $15 for 500 subscribers and 5,000 sends. Six dollars buys SMS, WhatsApp and a CRM at Brevo, or sender history and human support at AWeber.",
+        h1="Brevo vs AWeber: $6 separates two 5,000-email plans",
+        lede="Same contact count, same monthly sending allowance, six dollars apart. What each vendor does with the rest of the account is the only thing that separates them.",
+        verdict_head="One sells channels, the other sells a track record",
+        verdict="Brevo Starter is $9 for 500 contacts and 5,000 monthly emails, and it throws in SMS and WhatsApp credits, a shared sales inbox and a transactional API on the same account. AWeber Lite is $15 for 500 subscribers and 5,000 sends, and it sells none of that — what it sells is a sender that has been in the deliverability business far longer and a support team you can talk to. Per contact the entry plans are $0.018 and $0.030. Neither allowance is generous: 5,000 emails to 500 people is ten campaigns, and both vendors charge more the moment you exceed it, though they charge on different axes — Brevo on volume, AWeber on tier.",
+        mid_head="The second tier tells you which ladder is honest",
+        mid_text="Brevo's Standard is $18 and adds automation, landing pages and a bigger send allowance. AWeber's Plus is $30 for the same 500 subscribers and 6,000 sends — $15 for one thousand extra emails, which is the least generous step on this site. If your sending grows, Brevo's ladder is the one that responds to it; if your list grows, both vendors charge, and AWeber's tier table is the shorter and steeper of the two.",
+        pick_a=[
+            "You want SMS or WhatsApp in the same bill as the email",
+            "Automation and landing pages at $18 matter more than sender history",
+            "You are sending transactional mail and want one API for it",
+        ],
+        pick_b=[
+            "Deliverability reputation is worth paying $6 a month for",
+            "You want a human support line and a 14-day trial",
+            "Your workflow is email only and you do not want a CRM attached",
+        ],
+        faqs=[
+            ("Is Brevo cheaper than AWeber?",
+             "Yes, at every published entry point: $9 against $15 for 500 contacts and 5,000 emails, and $18 against $30 for the next step. Per contact that is $0.018 against $0.030."),
+            ("Do both have a free plan?",
+             "Brevo does, capped at 300 emails a day once the account is approved for sending. AWeber advertises a free account and a 14-day trial but does not publish a free tier's send limits, so no number is printed here for it."),
+            ("Which one if my list passes 500?",
+             "Both move you to a higher tier and both prices rise with the list, so the $6 gap stays roughly proportional rather than disappearing. Brevo's advantage is that its next plan also adds automation and pages, while AWeber's next plan adds sends only."),
+        ],
+        answer="<b>In short:</b> Brevo Starter is $9 and AWeber Lite $15 for 500 contacts and 5,000 emails. Brevo adds SMS, WhatsApp, a CRM and cheaper automation at $18; AWeber's $6 premium buys sender history and human support, not features.",
+    ),
+]
+
 
 def make_pair_page(cfg):
     def _page():

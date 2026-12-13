@@ -3022,8 +3022,8 @@ ANSWER = {
         "forms and landing pages, tagging, digital products — but visual automations and email sequences are not on the free plan at all. "
         "The upgrade is bought for that feature, not for more subscribers: Creator is $39/month.",
 
-    "privacy/": "<b>In short:</b> this site stores nothing. No accounts, no analytics, no pixel and no cookie of its own — only the affiliate partners' "
-        "own cookies, set after you click a labelled link, and only your email if you write to us.",
+    "privacy/": "<b>In short:</b> no accounts, no cookie of ours and no pixel. One cookieless analytics script counts page views in aggregate only — "
+        "plus the affiliate partners' own cookies, set after you click a labelled link, and your email only if you write to us.",
     "about/": "<b>In short:</b> one independent publisher, prices read from each vendor's own pricing page and dated, affiliate commissions labelled "
         "at the click and never able to buy a ranking.",
     "contact/": "<b>In short:</b> one form, one inbox, read by the person who writes the pages — a correction, a price that moved, or a tool worth adding goes straight there.",

@@ -399,8 +399,8 @@ def service_hook(slug):
 <div class="hook">
 <h3>{look} I build the same table for your own shortlist.</h3>
 <p>Three days, sourced row by row: monthly vs annual, seats, caps, overage, and the vendor link behind every cell. From $30 on Fiverr, or send the list and I will scope it first.</p>
-<p class="small"><a class="cta2" href="{gig}" rel="noopener" target="_blank">See tiers and order the comparison</a> &nbsp;·&nbsp; <a href="mailto:hello@funnelcompare.com?subject=Pricing%20table%20for%20my%20shortlist">send your list</a></p>
-<p class="small">Run a newsletter or community for SaaS buyers? I can give your audience a co-branded version of this table — your logo, your link — and pay 30% of any order that comes through it. <a href="mailto:hello@funnelcompare.com?subject=Data%20partnership">Say hello</a>.</p>
+<p class="small"><a class="cta2" href="{gig}" rel="noopener" target="_blank" data-umami-event="hook-gig-click" data-umami-event-page="{s}">See tiers and order the comparison</a> &nbsp;·&nbsp; <a href="mailto:hello@funnelcompare.com?subject=Pricing%20table%20for%20my%20shortlist" data-umami-event="hook-list-mail" data-umami-event-page="{s}">send your list</a></p>
+<p class="small">Run a newsletter or community for SaaS buyers? I can give your audience a co-branded version of this table — your logo, your link — and pay 30% of any order that comes through it. <a href="mailto:hello@funnelcompare.com?subject=Data%20partnership" data-umami-event="hook-partner-mail" data-umami-event-page="{s}">Say hello</a>.</p>
 </div>
 """
 

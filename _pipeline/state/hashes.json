@@ -12,19 +12,19 @@
       "$97",
       "$245"
     ],
-    "checked": "2026-12-07T17:54:46Z",
+    "checked": "2026-12-14T23:56:04Z",
     "source": "https://systeme.io/pricing"
   },
   "clickfunnels": {
     "sha": "d11b6e87daf8e1447636a9e3e7d401ed4df0db7cfba78957e08bdcb54807282a",
     "size": 20773,
     "prices": [],
-    "checked": "2026-12-07T17:54:46Z",
+    "checked": "2026-12-14T23:56:04Z",
     "source": "https://www.clickfunnels.com/pricing"
   },
   "leadpages": {
-    "sha": "a64cbccc70bf8e25bc4b7f188c273f1635896bf57f5924f182a8f41ab54fbdc8",
-    "size": 13680,
+    "sha": "2a13bc4f3f38782841d99122938f3da2b0f3154d94dfed6328931f1803fa8907",
+    "size": 13629,
     "prices": [
       "$2.50",
       "$11.58",
@@ -48,12 +48,12 @@
       "$707.97",
       "$1,187.92"
     ],
-    "checked": "2026-12-07T17:54:46Z",
+    "checked": "2026-12-14T23:56:04Z",
     "source": "https://www.leadpages.com/pricing"
   },
   "aweber": {
-    "sha": "1eb5049b51cb49315a5cfb9ab815ae94ce1a162e96098598307caa68fe1523b3",
-    "size": 6218,
+    "sha": "7b57f7e188d0ef95388bce32dd5aa52093d0de38b501418d13dfec42ced57529",
+    "size": 6173,
     "prices": [
       "$12.49",
       "$15.00",
@@ -111,7 +111,7 @@
       "$9,200.00",
       "$10,500.00"
     ],
-    "checked": "2026-12-07T17:54:46Z",
+    "checked": "2026-12-14T23:56:04Z",
     "source": "https://www.aweber.com/pricing.htm"
   },
   "kartra": {
@@ -128,7 +128,7 @@
       "$429",
       "$549"
     ],
-    "checked": "2026-12-07T17:54:46Z",
+    "checked": "2026-12-14T23:56:04Z",
     "source": "https://kartra.com/pricing/"
   },
   "getresponse": {
@@ -146,18 +146,18 @@
       "$127",
       "$149"
     ],
-    "checked": "2026-12-07T17:54:46Z",
+    "checked": "2026-12-14T23:56:04Z",
     "source": "https://www.getresponse.com/pricing"
   },
   "brevo": {
-    "sha": "5644e37efe58d80cd91014dd41acd70cb03c11eb7319c1aa6b90c5c226eaa992",
-    "size": 39370,
+    "sha": "ad6fff8321e3b10a0acca4d057ecd953e4bf56e5814ccb8f901994593920f9c9",
+    "size": 39333,
     "prices": [
       "$0.00",
       "$8",
       "$8.08",
-      "$9.00",
       "$9",
+      "$9.00",
       "$10.80",
       "$16",
       "$18",
@@ -167,12 +167,12 @@
       "$499",
       "$2,499"
     ],
-    "checked": "2026-12-07T17:54:46Z",
+    "checked": "2026-12-14T23:56:04Z",
     "source": "https://www.brevo.com/pricing/"
   },
   "mailerlite": {
-    "sha": "d7e4a3b891cc1a3db7c7d85220be8d3281c0b122a5a38c350ed63600fbb8e135",
-    "size": 100263,
+    "sha": "2db3d7ec7652dc5683af5c12d0fda8b10e03ff2085991a8279cf1cd360ec27e0",
+    "size": 103810,
     "prices": [
       "$0",
       "$10.80",
@@ -182,7 +182,7 @@
       "$129.60",
       "$270.00"
     ],
-    "checked": "2026-12-07T17:54:46Z",
+    "checked": "2026-12-14T23:56:04Z",
     "source": "https://www.mailerlite.com/pricing"
   }
 }

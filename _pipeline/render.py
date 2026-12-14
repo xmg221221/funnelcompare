@@ -145,6 +145,10 @@ a{color:var(--acc)}
 .gig .price{font-weight:700;color:var(--acc);white-space:nowrap}
 .gig ul{margin:12px 0 16px}
 .gig .small{margin:10px 0 0}
+.hook{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:18px 20px;margin:26px 0}
+.hook h3{margin:0 0 8px;font-size:18px;letter-spacing:-.01em}
+.hook p{margin:8px 0}
+.hook .small{margin:9px 0 0}
 """
 
 
@@ -378,6 +382,29 @@ def alt_cta(slug):
 """
 
 
+def service_hook(slug):
+    """把页面正在回答的问题，延伸成一个可买的交付。只挂在比价类页面，不挂工具页。"""
+    s = slug.strip("/")
+    if s in ("", "services", "contact", "privacy", "about", "method"):
+        return ""
+    sides = _pair_sides(slug.rstrip("/"))
+    if sides:
+        look = f"Comparing {PNAME.get(sides[0], sides[0])} and {PNAME.get(sides[1], sides[1])}?"
+    else:
+        look = "Weighing these plans?"
+    gig = ("https://www.fiverr.com/funnelcompare/"
+           "research-and-compare-saas-pricing-plans-with-a-sourced-table"
+           "?utm_source=funnelcompare&utm_medium=site&utm_campaign=pricing-table")
+    return f"""
+<div class="hook">
+<h3>{look} I build the same table for your own shortlist.</h3>
+<p>Three days, sourced row by row: monthly vs annual, seats, caps, overage, and the vendor link behind every cell. From $30 on Fiverr, or send the list and I will scope it first.</p>
+<p class="small"><a class="cta2" href="{gig}" rel="noopener" target="_blank">See tiers and order the comparison</a> &nbsp;·&nbsp; <a href="mailto:hello@funnelcompare.com?subject=Pricing%20table%20for%20my%20shortlist">send your list</a></p>
+<p class="small">Run a newsletter or community for SaaS buyers? I can give your audience a co-branded version of this table — your logo, your link — and pay 30% of any order that comes through it. <a href="mailto:hello@funnelcompare.com?subject=Data%20partnership">Say hello</a>.</p>
+</div>
+"""
+
+
 def faq_block(faqs):
     if not faqs:
         return ""
@@ -472,6 +499,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 {body}
 {cta_block(product) if cta else ''}
 {alt_cta(slug)}
+{service_hook(slug)}
 {faq_block(faqs)}
 <div class="meta">Every price on this page was read directly from the vendor's own pricing page on {CAPTURED} and re-checked against the plan limits they publish. Where a vendor was running a promotion, the standard price is listed first and the promotional price is labelled separately.</div>
 </div></main>

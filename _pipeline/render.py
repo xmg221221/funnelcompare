@@ -41,6 +41,14 @@ SITE = "https://funnelcompare.com"
 AUTHOR = "Magong Xiao"
 LAST_REVIEWED = "2026-12-15"  # 政策页人工复核日期（数据页用 CAPTURED）
 
+# 复核日志：每次真读过厂商定价页就记一行，读到"无变化"也记。
+# 关键：记"无变化"不等于把页面的日期往后推 —— 日期跟着事实走，
+# 所以下面没有任何一条会去覆盖 CAPTURED。
+REVIEW_LOG = [
+    ("2026-12-14", "Scheduled Monday re-read of all 9 pricing pages. Fetched text matched the previous capture for every vendor, so no page was rewritten."),
+    ("2026-12-15", "Manual re-read of all 9 pricing pages. No change to list prices, plan limits or annual-billing figures. Capture date therefore stays 2026-12-03 and no page was re-dated."),
+]
+
 # 作者接单的三个服务（Fiverr），页脚与 about 页共用同一份文案，避免两处说法不一致
 SERVICES = (
     '<br><br>Commissioned work, written under the same rule as this site: '
@@ -1391,7 +1399,11 @@ def page_methodology():
 <li><strong>Policy documents:</strong> this page and the editorial policy are read by hand quarterly; current review date {LAST_REVIEWED}.</li>
 <li><strong>Dataset reuse:</strong> <a href="/data/plans.json">/data/plans.json</a> is free to reuse with attribution to funnelcompare.com — a dated snapshot that anyone can re-check is worth more than another undated opinion.</li>
 </ul>
-<h2>8. How to challenge a number</h2>
+<h3>The review log</h3>
+<p>Every completed re-read is logged here, including the runs that found nothing. A log that records only changes cannot tell a reader how often the site was actually read, which is the question behind most suspicions of a stale comparison table.</p>
+{table(["Date read", "What the re-read found"], REVIEW_LOG)}
+<p class="small">A "no changes" entry does not move any page's date. The date beside a figure is the last time that figure itself was confirmed — currently {CAPTURED} for the price data — not the last time the site was touched. Changing a stamp without re-reading the vendor page would make this site look fresher while making it less true, so it is not done.</p>
+<h2>9. How to challenge a number</h2>
 <p>Send the page URL, the figure as printed, and the vendor page that contradicts it to hello@funnelcompare.com. A confirmed error is corrected and re-dated, usually within seven days; a report that cannot be confirmed gets a reply pointing at the vendor page that was read. The process, including the response times, is written out on <a href="/editorial-policy/">the editorial policy page</a>.</p>
 """
     faqs = [

@@ -488,13 +488,13 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
     home = rel or "."
     body = body.replace('href="/', 'href="' + rel)
     # 署名行：谁写的、哪天核对的、政策页在哪。审核方（联盟/品牌）与读者最先看这一行。
-    if slug:
-        stamp = verified or CAPTURED
-        by = (f'<div class="byline">By <a href="{rel}about/">{AUTHOR}</a> · '
-              f'Last verified {stamp} · '
-              f'<a href="{rel}editorial-policy/">Editorial policy</a> · '
-              f'<a href="{rel}methodology/">Methodology</a></div>')
-        body = body.replace("</h1>", f"</h1>\n{by}", 1)
+    stamp = verified or CAPTURED
+    root = rel or "./"
+    by = (f'<div class="byline">By <a href="{root}about/">{AUTHOR}</a> · '
+          f'Last verified {stamp} · '
+          f'<a href="{root}editorial-policy/">Editorial policy</a> · '
+          f'<a href="{root}methodology/">Methodology</a></div>')
+    body = body.replace("</h1>", f"</h1>\n{by}", 1)
     lead = ANSWER.get(slug, "")
     if lead:
         body = body.replace("</h1>", f'</h1>\n<p class="answer">{lead}</p>', 1)

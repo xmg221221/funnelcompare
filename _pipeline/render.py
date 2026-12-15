@@ -405,7 +405,7 @@ def alt_cta(slug):
 def service_hook(slug):
     """把页面正在回答的问题，延伸成一个可买的交付。只挂在比价类页面，不挂工具页。"""
     s = slug.strip("/")
-    if s in ("", "services", "contact", "privacy", "about", "method"):
+    if s in ("", "services", "contact", "privacy", "about", "method", "editorial-policy", "methodology"):
         return ""
     sides = _pair_sides(slug.rstrip("/"))
     if sides:

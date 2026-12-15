@@ -118,6 +118,13 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .logo span{color:var(--acc)}
 nav a{color:var(--mute);text-decoration:none;font-size:14px;margin-left:18px}
 nav a:hover{color:var(--ink)}
+/* 窄屏：导航原本是一整行九个链接，在 390px 下把整页撑到 737px，手机上一整页都能左右拖。
+   改成换行，桌面布局不受影响。 */
+@media (max-width:720px){
+header .wrap{height:auto;min-height:62px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;row-gap:6px}
+nav{display:flex;flex-wrap:wrap;gap:4px 14px;width:100%}
+nav a{margin-left:0}
+}
 main{padding:42px 0 60px}
 h1{font-size:34px;line-height:1.2;letter-spacing:-.025em;margin:0 0 14px}
 h2{font-size:22px;letter-spacing:-.015em;margin:38px 0 12px;padding-top:8px}

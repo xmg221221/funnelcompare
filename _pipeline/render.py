@@ -124,6 +124,9 @@ nav a:hover{color:var(--ink)}
 header .wrap{height:auto;min-height:62px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;row-gap:6px}
 nav{display:flex;flex-wrap:wrap;gap:4px 14px;width:100%}
 nav a{margin-left:0}
+/* 表格在窄屏是横向滑动的，但滑动条被子元素遮住时看不出还有内容，
+   右下角给一条内阴影，提示右边还有列。 */
+.tblwrap{box-shadow:inset -16px 0 12px -12px rgba(0,0,0,.22)}
 }
 main{padding:42px 0 60px}
 h1{font-size:34px;line-height:1.2;letter-spacing:-.025em;margin:0 0 14px}

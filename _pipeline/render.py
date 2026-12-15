@@ -36,6 +36,11 @@ def promo_active():
 # 站点绝对地址：域名到手后改成 https://funnelcompare.com 重新生成即可
 SITE = "https://funnelcompare.com"
 
+# 内容责任人。姓名与 about/ 页、LinkedIn 资料、Fiverr 店铺保持一致：
+# 联署一个查不到的人比不署名更糟，所以这里只写能对得上的名字。
+AUTHOR = "Magong Xiao"
+LAST_REVIEWED = "2026-12-15"  # 政策页人工复核日期（数据页用 CAPTURED）
+
 # 作者接单的三个服务（Fiverr），页脚与 about 页共用同一份文案，避免两处说法不一致
 SERVICES = (
     '<br><br>Commissioned work, written under the same rule as this site: '
@@ -130,6 +135,8 @@ tr:last-child td{border-bottom:none}
 .cta2{display:inline-block;border:1px solid var(--acc);color:var(--acc);text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600;font-size:15px;background:#fff}
 .cta2:hover{background:#f2f7f5}
 .small{font-size:13px;color:var(--mute)}
+.byline{font-size:13px;color:var(--mute);margin:-4px 0 20px}
+.byline a{color:var(--mute);text-decoration:underline}
 ul{margin:0 0 15px;padding-left:20px}
 li{margin-bottom:6px}
 details{border-bottom:1px solid var(--line);padding:14px 0}
@@ -445,6 +452,8 @@ def page_jsonld(slug, title, desc):
     }
     if slug:
         page["isPartOf"] = {"@type": "WebSite", "name": "funnelcompare", "url": SITE + "/"}
+        page["author"] = {"@type": "Person", "name": AUTHOR, "url": SITE + "/about/"}
+        page["publisher"] = {"@type": "Organization", "name": "funnelcompare", "url": SITE + "/"}
     blocks = [page]
     if slug:
         blocks.append({
@@ -461,11 +470,19 @@ def page_jsonld(slug, title, desc):
     )
 
 
-def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="systeme", cta=True):
+def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="systeme", cta=True, verified=None):
     faqs = faqs or []
     rel = "" if not slug else "../"
     home = rel or "."
     body = body.replace('href="/', 'href="' + rel)
+    # 署名行：谁写的、哪天核对的、政策页在哪。审核方（联盟/品牌）与读者最先看这一行。
+    if slug:
+        stamp = verified or CAPTURED
+        by = (f'<div class="byline">By <a href="{rel}about/">{AUTHOR}</a> · '
+              f'Last verified {stamp} · '
+              f'<a href="{rel}editorial-policy/">Editorial policy</a> · '
+              f'<a href="{rel}methodology/">Methodology</a></div>')
+        body = body.replace("</h1>", f"</h1>\n{by}", 1)
     lead = ANSWER.get(slug, "")
     if lead:
         body = body.replace("</h1>", f'</h1>\n<p class="answer">{lead}</p>', 1)
@@ -506,7 +523,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 <footer><div class="wrap">
 funnelcompare tracks what funnel, landing-page and email tools actually cost and what their plans actually limit you to. Prices change without notice — treat every figure here as a snapshot, not a promise.<br><br>
 This site is reader-supported. Links to systeme.io, ClickFunnels, Leadpages, italki and MailerLite are affiliate links: if you subscribe through one, we may earn a commission at no extra cost to you, and each one is labelled on the page before you click it. In the wording ClickFunnels asks for: we are an independent ClickFunnels affiliate, not an employee, and we receive referral payments from ClickFunnels. Every other outbound link goes straight to the vendor's own pricing page, unmonetised. No vendor has paid for placement, ranking or wording, and no ranking on this site is for sale. Prices are read directly from the vendors' own pricing pages and dated on each page.
-<br><br><a href="{rel}services/">Hire</a> · <a href="{rel}about/">About</a> · <a href="{rel}method/">Method</a> · <a href="{rel}privacy/">Privacy</a> · <a href="{rel}contact/">Contact</a> · email: hello@funnelcompare.com{SERVICES}
+<br><br><a href="{rel}services/">Hire</a> · <a href="{rel}about/">About</a> · <a href="{rel}editorial-policy/">Editorial policy</a> · <a href="{rel}methodology/">Methodology</a> · <a href="{rel}method/">Method notes</a> · <a href="{rel}privacy/">Privacy</a> · <a href="{rel}contact/">Contact</a> · email: hello@funnelcompare.com{SERVICES}
 </div></footer>
 </body></html>"""
 
@@ -1245,6 +1262,138 @@ def page_method():
     return layout("method/", "How funnelcompare collects its pricing data",
                   "The capture process behind every price on this site: text-rendered reads of vendor pricing pages, weekly re-checks, promotions separated from list prices, and the limits of what can be verified.",
                   body, faqs, product="systeme")
+
+
+# ---------- 编辑方针页：谁在负责、钱从哪来、错了怎么改 ----------
+def page_editorial_policy():
+    body = f"""
+<h1>Editorial policy</h1>
+<p class="lede">This site is published by one person, funded by labelled commissions, and corrected in public when it is wrong. This page is the written version of that arrangement — it exists so a reader, a vendor or a partnership reviewer can check how the comparisons are made instead of guessing from the markup.</p>
+<div class="box verdict">
+<strong>The three commitments this page turns into rules</strong>
+<p>Commission never decides what wins a comparison. Every figure carries the vendor page it came from and the date it was read. Any figure that could not be read is printed as absent, not estimated. Everything below is the detail behind those three sentences.</p>
+</div>
+<h2>Who is responsible for the content</h2>
+<p>Every page on this site is written, generated and maintained by {AUTHOR}, who also answers the email and runs the capture pipeline that produces the price data. The same name appears in the byline of every page, on the about page, and on the Fiverr profile where the commissioned work is sold — one identifiable person, not a brand with no author behind it.</p>
+<p>Contact is a single inbox read by that person: <a href="/contact/">the contact page</a> or hello@funnelcompare.com. There is no marketing team, no freelance content pool and no outsourced review layer between a reader and the person who can change a number.</p>
+<h2>How this site is funded</h2>
+<ul>
+<li><strong>Affiliate commissions.</strong> Links to systeme.io, ClickFunnels, Leadpages, italki and MailerLite are affiliate links. If a reader subscribes through one, the site may earn a commission at no extra cost to the reader. Each of those links is marked with <code>rel="sponsored nofollow noopener"</code> and labelled in the surrounding text before the click.</li>
+<li><strong>Commissioned work.</strong> Three jobs — a sourced pricing comparison, spreadsheet cleanup and a competitor brief — are sold through Fiverr. That money comes from a client buying a deliverable, not from a vendor buying a position.</li>
+<li><strong>Nothing else.</strong> There are no display ads, no sponsored posts, no paid guest articles, no newsletter sponsorship and no payment for inclusion in any table.</li>
+</ul>
+<p>The monthly cost of running this site is hosting, a domain and a cookieless analytics script. It has not been profitable at any point so far, and that is stated here rather than dressed up: a comparison site with no commissions to protect is easier to trust than one that claims to be above the thing it is doing.</p>
+<h2>What determines the order of a comparison</h2>
+<p>Not commission. Tables are ordered by the property the page is about — entry price, cost per contact, what a tier withholds, whether a free plan can take a payment. Where a tool wins because it is free or cheapest, it is named as the winner even when it pays the site nothing; the free-plan comparisons are the clearest example, because the two tools with the most generous free tiers are also two of the ones that pay least.</p>
+<p>Two tools that pay commission are never described as better than one that does not without the specific reason being written out in the same paragraph: the price, the limit or the feature that decides it. "Recommended" without one of those three is not a sentence this site publishes.</p>
+<h2>What is never published</h2>
+<ul>
+<li>Prices that were not read from the vendor's own page on a recorded date.</li>
+<li>Estimates, ranges or "starts around" figures standing in for a published price.</li>
+<li>Scores, star ratings and "best overall" verdicts, because a score is an editorial preference wearing a number.</li>
+<li>Vendor marketing claims quoted as facts, when the vendor's own pricing page does not support them.</li>
+<li>Undated comparisons. A page that does not carry its verification date is a page that has stopped being maintained.</li>
+</ul>
+<h2>Who checks the numbers, and how often</h2>
+<p>A scheduled job re-reads all {len(P)} vendor pricing pages every Monday, compares the fetched text against the previous capture and rewrites a page only when something actually changed. Each page carries the date its figures were last read; the site-wide capture currently in force is {CAPTURED}. A fetch that is blocked by a bot filter is recorded as blocked rather than as a price change, because those two states look identical to a naive scraper and only one of them should alter a page.</p>
+<p>The policy and methodology pages on this site are read by hand each quarter and re-dated when they change. The full technical description of the pipeline, including what cannot be verified, is on <a href="/methodology/">the methodology page</a>; the working notes on capture are on <a href="/method/">the method notes</a>.</p>
+<h2>Commissioned work is kept out of the comparisons</h2>
+<p>A paying client's tool is not reviewed here, ranked here, or mentioned as an example, and a commission never buys a sentence in a table. The Fiverr work is a private deliverable: the client gets a table or a cleaned file, the site gets a fee, and nothing about the site's rankings changes as a result. If a client asks for a write-up that would order a comparison, that job is refused rather than quoted.</p>
+<h2>Corrections: how to send one and what happens next</h2>
+<p>If a number here is wrong, the vendor changed something and the weekly job has not caught it yet, or a page overstates what a plan includes, write to hello@funnelcompare.com or use <a href="/contact/">the contact form</a> with three things: the page URL, the figure as it appears, and the vendor page that shows the correct value.</p>
+<ul>
+<li><strong>Within three business days:</strong> a reply confirming receipt and saying whether the report is being acted on.</li>
+<li><strong>When a correction is confirmed:</strong> the page is regenerated from the corrected data and re-dated, usually within seven days, and the change is visible in the public commit history of the repository the site is built from.</li>
+<li><strong>When a report cannot be confirmed:</strong> the reply points at the vendor page that was read, so the disagreement is about a checkable page rather than about opinions.</li>
+<li><strong>Substantive corrections</strong> — a wrong price, a wrong limit, a claim the vendor page does not support — are noted on the page itself, not silently overwritten.</li>
+</ul>
+<h2>Independence, stated plainly</h2>
+<p>No vendor has ever been given a draft of a page before publication, no vendor has been offered the chance to remove a comparison, and no vendor has paid for a placement. Where a tool is poor value, the page says so in the same tone it uses when a tool is good value; the MailerLite, Kartra and ClickFunnels pages each contain a sentence a vendor would rather not read. That is the practical test of whether the disclosure above is real.</p>
+"""
+    faqs = [
+        ("Does funnelcompare accept payment for a ranking?",
+         "No. Affiliate commissions are earned only when a reader subscribes through a labelled link, and no vendor can pay for a position, a wording change or the removal of a comparison. No ranking on this site is for sale."),
+        ("Who writes and maintains the site?",
+         f"{AUTHOR} — one person who writes the pages, runs the price-capture pipeline, and answers hello@funnelcompare.com. The same name appears in the byline of every page and on the about page."),
+        ("How do I report a wrong price?",
+         "Email hello@funnelcompare.com with the page URL, the figure as printed, and the vendor page showing the correct value. Receipt is acknowledged within three business days, and a confirmed correction is published and re-dated, usually within seven days."),
+        ("Are the affiliate links marked?",
+         "Yes. Every affiliate link carries rel=\"sponsored nofollow noopener\" and the sentence around it says a commission may be earned. Every other outbound link goes straight to the vendor's own page, unmonetised."),
+    ]
+    return layout("editorial-policy/", "Editorial policy: funding, independence and corrections",
+                  "Who publishes funnelcompare, how it is funded by labelled affiliate commissions, what is never published, and exactly what happens when a reader reports a wrong price.",
+                  body, faqs, cta=False, verified=LAST_REVIEWED)
+
+
+# ---------- 方法论文档：数据源、核对方式、能做什么与不能做什么 ----------
+def page_methodology():
+    body = f"""
+<h1>Methodology</h1>
+<p class="lede">A comparison site is only as useful as the reader's ability to check it. This page documents where the numbers come from, how they are re-checked, which fields are compared, what is deliberately left out, and the specific places where this site cannot verify a figure at all.</p>
+<div class="box verdict">
+<strong>What this site is, in one paragraph</strong>
+<p>A dated snapshot of published list prices and plan limits for {len(P)} funnel-building and email-marketing tools, read from the vendors' own pricing pages, stored as one structured file, and rendered into {len(PAGES)} pages so that no page can drift from the data behind it. Nothing is quoted from a press kit, a review roundup, an affiliate network's product feed or another comparison site.</p>
+</div>
+<h2>1. Where the data comes from</h2>
+<p>One primary source per vendor: the vendor's own public pricing page. The exact URL for each is recorded in the dataset itself, at <a href="/data/plans.json">/data/plans.json</a>, under <code>meta.sources</code>. Those pages are the only authority this site treats as final — not a help-centre article, not a sales deck, and not a pricing screenshot that cannot be linked to.</p>
+<p>Secondary material is used only to explain a limit, never to create a price: a vendor's plan-comparison table, its documentation on a specific feature (sending limits, automation rules, transaction fees), or its public changelog when a price moved and the reason matters. Where secondary material contradicts the pricing page, the pricing page wins and the discrepancy is noted on the page rather than smoothed over.</p>
+<h2>2. How a price is read</h2>
+<p>Vendors increasingly build their price tables in JavaScript, so a plain request to the pricing URL often returns an empty shell. Each page is therefore opened through a text-rendering fetch that executes the page before the text is read, and the rendered text is parsed into structured fields. Every row that reaches a page carries seven things:</p>
+<ul>
+<li>the vendor and the exact plan name as published;</li>
+<li>the monthly list price;</li>
+<li>the billing basis — contacts, subscribers, sending volume or seats;</li>
+<li>the capacity that price buys;</li>
+<li>the limits or features that tier withholds;</li>
+<li>the URL of the page it was read from;</li>
+<li>the date it was read.</li>
+</ul>
+<p>A row missing any of the seven is not published. That rule is why some cells on this site read "not published" instead of a number: AWeber advertises a free account but its pricing page routes free signups into a 14-day trial without stating a free-tier send cap, so no cap is printed anywhere on this site. An absent figure is a fact about the vendor's page; an estimated one would be a fact about the estimator, and this site does not publish those.</p>
+<p>Promotional prices are stored in a separate field from list prices. Where a vendor was running an offer, the page shows the standard price first and labels the discount as a promotional or first-year rate, with the end date where the vendor publishes one. When the promotion expires, the labelled block disappears on the next render rather than lingering as a stale "special offer".</p>
+<h2>3. The weekly re-check</h2>
+<p>A scheduled job re-reads all {len(P)} pricing pages every Monday, compares the fetched text against the previous capture, and regenerates the site only when something changed. Two states are kept apart on purpose: <em>blocked</em> (a bot filter prevented the read) and <em>changed</em> (the text differs). A blocked fetch does not alter a page, because a bot wall and a price rise look identical to a scraper and only one of them is information.</p>
+<p>The site-wide capture currently in force is <strong>{CAPTURED}</strong>. It is printed at the top of every page, next to the byline, so a reader never has to hunt for the age of a number.</p>
+<h2>4. What is compared, and why those fields</h2>
+<p>The comparison is built around the decision a reader is actually making: what the entry price buys, what it withholds, and what it costs per unit of capacity. Concretely, every comparison page answers four questions with checkable figures — the entry price of each tool, the capacity that entry price buys, the feature the entry tier does not include, and the cost per contact or per send where a vendor bills by that unit.</p>
+<p>Cost per contact is computed, not quoted: the entry monthly price divided by the entry capacity, printed to three decimals. Where a vendor does not bill by contact, the column reads n/a rather than a number that would imply it does. Different vendors also count different things — contacts, subscribers, sending volume, seats, pages — and the pages name the basis beside each figure instead of pretending the units are interchangeable.</p>
+<h2>5. What is deliberately not compared</h2>
+<ul>
+<li><strong>Custom and enterprise quotes.</strong> Prices negotiated by sales are not published, so they cannot be dated or reproduced. A page that guesses at them is a page that will be wrong.</li>
+<li><strong>Annual or multi-year contracts</strong>, except where the vendor publishes an annual price, in which case it is shown as a separate column with the note that it is one payment covering twelve months.</li>
+<li><strong>Regional pricing, currency and tax.</strong> Figures are USD list prices as published on the vendor's own page. VAT, local currency rounding and regional plan differences are out of scope.</li>
+<li><strong>Deliverability and inbox placement</strong>, which cannot be measured from a pricing page and should not be asserted from a blog post.</li>
+<li><strong>Subjective quality</strong> — editor quality, support responsiveness, template taste. Where those matter to the decision, the page says so as a judgement and labels it as one.</li>
+</ul>
+<h2>6. Known limitations, stated rather than hidden</h2>
+<p><strong>Kit.</strong> Kit's pricing page sits behind a Cloudflare challenge and is blocked on most automated runs, so its figures are the least fresh on the site. They are re-checked by hand each quarter rather than trusted indefinitely, and the Kit pages are flagged accordingly.</p>
+<p><strong>JavaScript-rendered pages.</strong> Kartra and GetResponse build their price tables client-side; a plain fetch returns no prices at all. They are read through the text-rendering path and parsed, which is why their rows carry the same source URL and read date as every other row.</p>
+<p><strong>Withheld features are not exhaustively listed.</strong> The "withheld" column records the limits a buyer is most likely to hit — automation rules, sequences, transaction fees, branding, integrations — not every line of a vendor's feature matrix.</p>
+<p><strong>Promotions change faster than the schedule.</strong> A discount that starts and ends inside one week can be missed entirely between two Monday runs. Where a promotion is time-limited, the page prints its end date so a reader can judge the freshness without trusting the snapshot blindly.</p>
+<p><strong>One publisher, one time zone.</strong> Reads happen from China (UTC+8). A vendor that publishes a price change during a US working day appears here at the next scheduled read, not within the hour.</p>
+<h2>7. Version history and reproducibility</h2>
+<p>The site is generated from a single structured file and rendered by a script, so every page can be regenerated from the data that produced it. The repository that holds both the data and the renderer keeps a public commit history; a reader who wants to know when a figure changed can see the commit rather than take a date on trust.</p>
+<ul>
+<li><strong>Data capture in force:</strong> {CAPTURED} (all {len(P)} vendors).</li>
+<li><strong>Cadence:</strong> automated re-read every Monday; page rewritten only on an actual difference.</li>
+<li><strong>Policy documents:</strong> this page and the editorial policy are read by hand quarterly; current review date {LAST_REVIEWED}.</li>
+<li><strong>Dataset reuse:</strong> <a href="/data/plans.json">/data/plans.json</a> is free to reuse with attribution to funnelcompare.com — a dated snapshot that anyone can re-check is worth more than another undated opinion.</li>
+</ul>
+<h2>8. How to challenge a number</h2>
+<p>Send the page URL, the figure as printed, and the vendor page that contradicts it to hello@funnelcompare.com. A confirmed error is corrected and re-dated, usually within seven days; a report that cannot be confirmed gets a reply pointing at the vendor page that was read. The process, including the response times, is written out on <a href="/editorial-policy/">the editorial policy page</a>.</p>
+"""
+    faqs = [
+        ("How often is the pricing data updated?",
+         f"A scheduled job re-reads every vendor's pricing page each Monday and regenerates the site only when something changed. The capture date printed on each page — currently {CAPTURED} — is the last time those figures were actually read."),
+        ("Are the prices list prices or promotional prices?",
+         "List prices first, always. Where a vendor was running an offer, the standard price is shown and the discount is labelled separately as a promotional or first-year rate, with an end date where the vendor publishes one. When the offer expires the labelled block disappears on the next render."),
+        ("Why does a table cell say a figure is not published?",
+         "Because the vendor's own pricing page does not state it. AWeber, for example, advertises a free account but routes free signups into a 14-day trial without publishing a free-tier send cap, so this site prints no cap for it. An absent number is a fact about the vendor's page; an estimated one would be a fact about this site."),
+        ("Can the underlying data be reused?",
+         "Yes — /data/plans.json holds every plan, price, capacity and limit the pages are generated from, free to reuse with attribution to funnelcompare.com. The point of publishing it is that a dated, checkable snapshot beats another undated opinion."),
+    ]
+    return layout("methodology/", "Methodology: sources, checks and limits of the price data",
+                  "How funnelcompare reads vendor pricing pages, the seven fields every price carries, the weekly re-check, what is deliberately not compared, and the specific figures that cannot be verified.",
+                  body, faqs, cta=False, verified=LAST_REVIEWED)
 
 
 # ---------- 参数化对比页 ----------
@@ -2919,6 +3068,8 @@ PAGES.extend([
     ("clickfunnels-pricing/", page_clickfunnels_pricing),
     ("leadpages-pricing/", page_leadpages_pricing),
     ("method/", page_method),
+    ("editorial-policy/", page_editorial_policy),
+    ("methodology/", page_methodology),
     ("cheapest-funnel-builder/", page_cheapest_funnel),
     ("email-marketing-or-funnel-builder-first/", page_email_vs_funnel),
     ("kartra-pricing/", page_kartra_pricing),
@@ -3054,6 +3205,11 @@ ANSWER = {
         "plus the affiliate partners' own cookies, set after you click a labelled link, and your email only if you write to us.",
     "about/": "<b>In short:</b> one independent publisher, prices read from each vendor's own pricing page and dated, affiliate commissions labelled "
         "at the click and never able to buy a ranking.",
+    "editorial-policy/": "<b>In short:</b> one named author is responsible for every page, the site is funded by labelled affiliate commissions and "
+        "commissioned Fiverr work, no ranking is for sale, and a confirmed wrong price is corrected and re-dated within about seven days of a report.",
+    "methodology/": "<b>In short:</b> every price is read from the vendor's own pricing page through a text-rendering fetch, stored with its source URL "
+        "and read date, re-checked every Monday, and printed as absent rather than estimated when the vendor's page does not state it. Custom quotes, "
+        "regional pricing and deliverability are deliberately out of scope.",
     "contact/": "<b>In short:</b> one form, one inbox, read by the person who writes the pages — a correction, a price that moved, or a tool worth adding goes straight there.",
     "services/": "<b>In short:</b> three jobs can be commissioned through Fiverr: a sourced SaaS pricing comparison from $30, a spreadsheet cleanup from $15, and a competitor brief with verified sources from $40. The price, the scope and the date are fixed before work starts, and payment is held until you accept delivery.",
 }

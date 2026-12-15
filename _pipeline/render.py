@@ -363,6 +363,18 @@ ALT = {
         "systeme", "If you also need somewhere to send the traffic",
         "Leadpages builds the page and stops. systeme.io's $17 plan builds the funnel, sends the email and hosts the course, which is the rest of the stack.",
         "See systeme.io's current plans"),
+    "mailerlite-vs-kit/": (
+        "mailerlite", "If the list is paid for by sending, not by size",
+        "Kit gives away 10,000 subscribers and withholds the automations. MailerLite Comfort is $12 for 500 subscribers, 5,000 emails a month, ten landing pages, ten sites and five digital products; Kit Creator is $39. Cheaper by $27 at the paid entry, smaller at the free one.",
+        "See MailerLite's current plans"),
+    "getresponse-vs-mailerlite/": (
+        "mailerlite", "If you do not actually send more than 5,000 emails",
+        "GetResponse Starter is $19 and never counts a send. MailerLite Comfort is $12 and stops at 5,000 a month, but throws in ten landing pages, ten sites and five digital products. The $7 is the price of not doing the arithmetic.",
+        "See MailerLite's current plans"),
+    "brevo-vs-mailerlite/": (
+        "mailerlite", "If the page matters as much as the email",
+        "Brevo Starter is $9 for 5,000 emails and 500 contacts and sends SMS as well — cheaper per send. MailerLite Comfort is $12 and includes the landing pages, the sites and the digital products Brevo charges separately for.",
+        "See MailerLite's current plans"),
 }
 
 

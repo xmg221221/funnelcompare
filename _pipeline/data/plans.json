@@ -11,7 +11,8 @@
       "kartra": "https://kartra.com/pricing/",
       "getresponse": "https://www.getresponse.com/pricing",
       "brevo": "https://www.brevo.com/pricing/",
-      "mailerlite": "https://www.mailerlite.com/pricing"
+      "mailerlite": "https://www.mailerlite.com/pricing",
+      "omnisend": "https://www.omnisend.com/pricing/"
     }
   },
   "products": {
@@ -448,6 +449,47 @@
       ],
       "send_rule": "Comfort allows 10x the top of your subscriber tier in monthly emails (the 500 tier gets 5,000 whether you hold 320 or 500 people). Power is unlimited up to 200,000 subscribers under a fair-use policy.",
       "positioning": "The only plan here that bundles sites, landing pages and digital products into the email bill at the entry price, and the only free tier of the tracked tools that stops at 250 subscribers."
+    },
+    "omnisend": {
+      "name": "Omnisend",
+      "category": "Ecommerce email + SMS",
+      "pricing_model": "contact tiers; Standard sends 12x the tier, Pro removes the send cap and starts at a 2,500-contact floor",
+      "captured": "2026-12-21",
+      "bracket": "251-500 contacts (the list-size step the pricing page opened on, with the 3-month prepay toggle on)",
+      "free_tier": {
+        "available": true,
+        "note": "Free plan: 250 contacts, 500 monthly emails, 500 web push notifications, no credit card, no expiry.",
+        "contacts": 250,
+        "emails_per_month": 500
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "price_monthly": 0,
+          "contacts": 250,
+          "emails_per_month": 500,
+          "adds": "500 web push notifications a month, pre-built ecommerce workflows, segmentation, A/B testing, pop-ups and landing pages, free migration, 24/7 chat and email support"
+        },
+        {
+          "name": "Standard",
+          "price_monthly": 16,
+          "price_prepay_3mo": 11.2,
+          "contacts": 500,
+          "emails_per_month": 6000,
+          "adds": "6,000 monthly emails at the 500-contact tier, unlimited web push, the Forms and Chat agent tools, free migration, 24/7 support"
+        },
+        {
+          "name": "Pro",
+          "price_monthly": 59,
+          "price_prepay_3mo": 41.3,
+          "contacts": 2500,
+          "emails_per_month": "unlimited",
+          "adds": "Unlimited monthly emails, SMS and MMS credits from $0.007 per SMS, five Agent Pro tools, advanced reporting, priority support, and a named account expert once the bill passes $400 a month"
+        }
+      ],
+      "send_rule": "Standard allows 12x the top of your contact tier in monthly emails (the 251-500 tier gets 6,000). Pro removes the send cap entirely and is priced from a 2,500-contact floor, so it does not appear below that list size.",
+      "positioning": "The only tracked tool that sells SMS and MMS on the same bill as email, and the only one whose second tier is priced from a 2,500-contact floor rather than from the smallest list.",
+      "notes": "The 3-month-prepay toggle on Omnisend's pricing page was on: Standard listed at $16/mo shows as $11.20/mo and Pro at $59/mo shows as $41.30/mo, each a 30% reduction for paying three months up front, after which billing returns to the monthly rate. The list prices are recorded in price_monthly and the prepay rates in price_annual_effective so the two are not confused."
     }
   },
   "pending": {}

@@ -85,6 +85,7 @@ OFFICIAL = {
     "getresponse": "https://www.getresponse.com/pricing",
     "brevo": "https://www.brevo.com/pricing/",
     "mailerlite": "https://www.mailerlite.com/pricing",
+    "omnisend": "https://www.omnisend.com/pricing/",
     "italki": "https://www.italki.com/en/teachers/english",
 }
 
@@ -243,6 +244,11 @@ CTA_COPY = {
         "The cheapest way to get sites, forms and email on one bill",
         "MailerLite Comfort is $12 for 500 subscribers and 5,000 emails, with 10 landing pages, 10 sites and 5 digital products included — things the email-only tools here charge extra for. Its free plan stops at 250 subscribers, which is the tightest free tier on this site.",
         "See MailerLite's current plans",
+    ),
+    "omnisend": (
+        "Buy it for the SMS rail, not for the email price",
+        "Omnisend Standard is $16 for 500 contacts against $12 at MailerLite for the same list. What the extra $4 buys is text messages, ecommerce flows and a free 5-day migration — so check whether you actually want SMS before paying for it, because unlimited sending here only starts at 2,500 contacts.",
+        "See Omnisend's current plans",
     ),
     "italki": (
         "If you are going to try teachers, use the trial slots first",
@@ -464,7 +470,7 @@ def faq_jsonld(faqs, slug):
     return f'<script type="application/ld+json">{json.dumps(data)}</script>'
 
 
-def page_jsonld(slug, title, desc):
+def page_jsonld(slug, title, desc, stamp=None):
     """机器可读的页面身份：这是哪一页、属于哪个站、什么时候改的。
 
     对比站被 AI 搜索引用的前提不是"写得好"，而是能一眼解析出
@@ -479,7 +485,7 @@ def page_jsonld(slug, title, desc):
         "name": title,
         "description": desc,
         "inLanguage": "en",
-        "dateModified": CAPTURED,
+        "dateModified": stamp or CAPTURED,
     }
     if slug:
         page["isPartOf"] = {"@type": "WebSite", "name": "funnelcompare", "url": SITE + "/"}
@@ -534,7 +540,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 <meta property="og:site_name" content="funnelcompare">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 {gv}{iv}<style>{CSS}</style>
-{page_jsonld(slug, title, desc)}
+{page_jsonld(slug, title, desc, stamp)}
 {faq_jsonld(faqs, slug)}
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c6892b7e-19c4-4ac0-9026-251c0b63ded7"></script>
 </head>
@@ -549,7 +555,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 {alt_cta(slug)}
 {service_hook(slug)}
 {faq_block(faqs)}
-<div class="meta">Every price on this page was read directly from the vendor's own pricing page on {CAPTURED} and re-checked against the plan limits they publish. Where a vendor was running a promotion, the standard price is listed first and the promotional price is labelled separately.</div>
+<div class="meta">Every price on this page was read directly from the vendor's own pricing page on {stamp} and re-checked against the plan limits they publish. Where a vendor was running a promotion, the standard price is listed first and the promotional price is labelled separately.</div>
 </div></main>
 <footer><div class="wrap">
 funnelcompare tracks what funnel, landing-page and email tools actually cost and what their plans actually limit you to. Prices change without notice — treat every figure here as a snapshot, not a promise.<br><br>
@@ -637,6 +643,7 @@ def page_home():
 <li><a href="/kit-pricing/">Kit pricing</a> — free up to {P['kit']['plans'][0]['subscribers_up_to']:,} subscribers, paid plans priced around 1,000</li>
 <li><a href="/clickfunnels-pricing/">ClickFunnels pricing</a> — $97, $197, $297, and what the yearly rate really costs</li>
 <li><a href="/leadpages-pricing/">Leadpages pricing</a> — $29 to $199, and the tier where split testing actually starts</li>
+<li><a href="/omnisend-pricing/">Omnisend pricing</a> — {money(P['omnisend']['plans'][1]['price_monthly'])} for 500 contacts, and unlimited sending only from {P['omnisend']['plans'][2]['contacts']:,}</li>
 <li><a href="/cheapest-funnel-builder/">The cheapest funnel builder</a> — and what each entry tier leaves out</li>
 <li><a href="/cheapest-email-marketing-tool/">The cheapest email tool we could verify</a></li>
 <li><a href="/kartra-pricing/">Kartra pricing</a> — {money(P['kartra']['plans'][0]['price_monthly'])} for {P['kartra']['plans'][0]['contacts']} contacts, four tiers to {money(P['kartra']['plans'][3]['price_monthly'])}</li>
@@ -2490,6 +2497,7 @@ def page_mailerlite_pricing():
 <p>Feature limits behave differently from subscriber limits: exceed your automations, sites or landing pages and you cannot publish more until you upgrade or deactivate something, with no charge and no deletion. Subscriber and email overages on a paid plan auto-upgrade you at a prorated charge. Nonprofits get 30% off paid plans, and only one discount applies at a time — the annual 10% and the nonprofit discount do not stack. Neither limitation is hidden: both rules are in the pricing page's own FAQ, which is more than most of the tools on this site offer.</p>
 <h2>MailerLite against the entry prices here</h2>
 <p>Kit's free tier is {money(0)} for 10,000 subscribers. Brevo is {money(br['price_monthly'])} for 500 contacts and 5,000 emails. AWeber is {money(P['aweber']['tiers']['Lite'][0]['monthly'])}. MailerLite is {money(comfort['price_monthly'])}. systeme.io {money(17)}. GetResponse {money(gr['price_monthly'])}. Kartra {money(59)}. ClickFunnels {money(97)}. MailerLite is the only one under $19 that hands over a website builder, a landing page builder and digital product selling in the same bill — and the only one whose free tier is smaller than its own paid entry tier by a factor of two.</p>
+<p>The nearest ecommerce specialist is <a href="/omnisend-pricing/">Omnisend</a>, which at the 500-contact step costs {money(P['omnisend']['plans'][1]['price_monthly'])} for {P['omnisend']['plans'][1]['emails_per_month']:,} emails — a third more than Comfort for 20% more sends — and does not sell unlimited sending below {P['omnisend']['plans'][2]['contacts']:,} contacts, where Power here offers it at {money(power['price_monthly'])}.</p>
 """
     faqs = [
         ("How much does MailerLite cost?",
@@ -2502,6 +2510,65 @@ def page_mailerlite_pricing():
     return layout("mailerlite-pricing/", "MailerLite pricing: $12 for 500 subscribers with pages included",
                   "MailerLite Comfort $12 ($10.80 billed yearly) for 500 subscribers and 5,000 emails, Power $25 for unlimited sending, free plan at 250 subscribers — and the 10x send multiplier explained.",
                   body, faqs, product="mailerlite")
+
+
+# ---------- 页面 29b：Omnisend pricing ----------
+def page_omnisend_pricing():
+    o = P["omnisend"]
+    free, std, pro = o["plans"]
+    fr = o["free_tier"]
+    ml = P["mailerlite"]["plans"][0]
+    mlf = P["mailerlite"]["free_tier"]
+    br = P["brevo"]["plans"][0]
+    gr = P["getresponse"]["plans"][0]
+    aw = P["aweber"]["tiers"]["Lite"][0]
+    kf = P["kit"]["plans"][0]
+    campaigns = std["emails_per_month"] // std["contacts"]
+    rows = []
+    for p in o["plans"]:
+        prepay = p.get("price_prepay_3mo")
+        rows.append([
+            p["name"],
+            money(p["price_monthly"]),
+            money(prepay) if prepay else "—",
+            f"{p['contacts']:,}",
+            f"{p['emails_per_month']:,}" if isinstance(p["emails_per_month"], int) else p["emails_per_month"],
+            p["adds"],
+        ])
+    body = f"""
+<h1>Omnisend pricing: {money(std['price_monthly'])} for {std['contacts']} contacts, and a Pro plan that starts at {pro['contacts']:,}</h1>
+<p class="lede">Omnisend bills email by contact tier and throws in web push without metering it. The figure that decides your bill is not the sticker on Standard — it is the list size at which Pro becomes the only unlimited-send option, and that size is {pro['contacts']:,} contacts, not {std['contacts']}.</p>
+<div class="box verdict">
+<strong>Where {money(std['price_monthly'])} sits at {std['contacts']} contacts</strong>
+<p>Omnisend Standard is {money(std['price_monthly'])} for {std['contacts']} contacts and {std['emails_per_month']:,} monthly emails — {money(std['price_prepay_3mo'])} a month if you pay three months up front. MailerLite Comfort is {money(ml['price_monthly'])} for {ml['subscribers']} subscribers and {ml['emails_per_month']:,} emails; Brevo Starter is {money(br['price_monthly'])} for {br['contacts']} contacts and {br['emails_per_month']:,} emails; AWeber Lite is {money(aw['monthly'])} for {aw['subscribers']} subscribers and {aw['sends']:,} sends; GetResponse Starter is {money(gr['price_monthly'])} for 1,000 subscribers with no send cap at all. So Omnisend is dearer than Brevo, MailerLite and AWeber at the same list size and cheaper than systeme.io and GetResponse — and its 12x multiplier is the tightest send allowance of the capped plans here, against 10x at MailerLite and Brevo.</p>
+</div>
+{table(["Plan", "$/month", "3 months up front", "Contacts", "Emails/month", "What it adds"], rows)}
+<p class="small">Read from Omnisend's own pricing page on {o['captured']}, in USD, at {o['bracket']}. The 3-month column is the same plans with Omnisend's "pay 3 months upfront" toggle on, which takes 30% off the monthly rate; billing returns to the $/month figure after the first three months. Nothing here is estimated.</p>
+<h2>The send cap is a multiple of the list, not a number</h2>
+<p>Standard allows twelve times your contact tier in monthly emails: the {std['contacts']}-contact step gets {std['emails_per_month']:,}, which is {campaigns} sends to the whole list or any mix that totals the same. It is the same arithmetic MailerLite uses (ten times), and it fails in the same place — a list that is half full of inactive addresses pays for sends it will never use. Brevo's {br['emails_per_month']:,} at {br['contacts']} contacts works out to the same shape; GetResponse, ClickFunnels and systeme.io do not count sends at all, which is the cleaner promise and the reason their entry prices look higher per contact.</p>
+<h2>Pro does not start where the other ladders start</h2>
+<p>At a {std['contacts']}-contact list size, Omnisend's Pro column is quoted against {pro['contacts']:,} contacts at {money(pro['price_monthly'])} — the plan's floor, not your list size. That is the structural difference from everything else here: unlimited sending is not purchasable at a small list. MailerLite Power is {money(P['mailerlite']['plans'][1]['price_monthly'])} at {P['mailerlite']['plans'][1]['subscribers']} subscribers, GetResponse is {money(gr['price_monthly'])} at 1,000 subscribers, and both remove the send cap. If you hold 500 contacts and send more than {std['emails_per_month']:,} emails a month, Omnisend's answer is to jump a tier and a half.</p>
+<h2>The 30% toggle changes the headline you see</h2>
+<p>Omnisend's pricing page opens with "pay 3 months upfront" switched on, so the number in the card is {money(std['price_prepay_3mo'])} rather than {money(std['price_monthly'])}, and the small print underneath says billing goes monthly after three months. Both figures are recorded above because both are real: {money(std['price_prepay_3mo'])} is what the first quarter costs per month, {money(std['price_monthly'])} is what it costs afterwards. Anyone comparing Omnisend's card price against MailerLite's {money(ml['price_monthly'])} is comparing a discount against a list price.</p>
+<h2>Free is {fr['contacts']} contacts and {fr['emails_per_month']} emails</h2>
+<p>The free plan gives {fr['contacts']} contacts, {fr['emails_per_month']} monthly emails and {fr['emails_per_month']} web push notifications, with no card and no expiry. The contact number is the same {fr['contacts']} as MailerLite's free tier, but the send allowance is a fifth of it — {fr['emails_per_month']} emails is two campaigns to a full list, against {mlf['emails_per_month']:,} at MailerLite and unlimited broadcasts to {kf['subscribers_up_to']:,} subscribers at Kit. For a shop testing whether email earns anything, two sends is enough to learn the open rate and not much else.</p>
+<h2>What Omnisend sells that nothing else on this site does</h2>
+<p>SMS and MMS on the same bill as email, priced from $0.007 a message and available on Pro rather than on Standard. None of the other tracked tools send text messages at all — Brevo comes closest, bundling SMS and WhatsApp into its paid tiers. Omnisend also migrates an existing list, segments and flows for free within five days, which is the work most people underestimate when switching, and it puts a named account expert on any account paying $400 a month or more.</p>
+<h2>Where it lands against the rest of the set</h2>
+<p>At 500 contacts the order is Kit {money(0)}, Brevo {money(br['price_monthly'])}, MailerLite {money(ml['price_monthly'])}, AWeber {money(aw['monthly'])}, Omnisend {money(std['price_monthly'])}, systeme.io {money(P['systeme-io']['plans'][1]['price_monthly'])}, GetResponse {money(gr['price_monthly'])}, Leadpages {money(29)}, ClickFunnels {money(97)}. Omnisend is not the cheap option at that size and does not pretend to be — the argument for it is the SMS rail, the ecommerce integrations and a free tier with no clock on it. The argument against is the jump once you outgrow Standard: unlimited sending is {money(pro['price_monthly'])} here against {money(P['mailerlite']['plans'][1]['price_monthly'])} at MailerLite Power.</p>
+"""
+    faqs = [
+        ("How much does Omnisend cost?",
+         f"At the {std['contacts']}-contact tier, Standard is {money(std['price_monthly'])} a month or {money(std['price_prepay_3mo'])} on the 3-month prepay, for {std['emails_per_month']:,} monthly emails. Pro is {money(pro['price_monthly'])} ({money(pro['price_prepay_3mo'])} prepaid) from a {pro['contacts']:,}-contact floor with unlimited emails. Below {fr['contacts']} contacts the free plan applies."),
+        ("Does Omnisend have a free plan?",
+         f"Yes — {fr['contacts']} contacts, {fr['emails_per_month']} emails a month and {fr['emails_per_month']} web push notifications, no credit card and no expiry. The send allowance is the tightest of the free tiers on this site: MailerLite gives {mlf['emails_per_month']:,} emails at the same {mlf['subscribers']} contacts."),
+        ("Can I buy unlimited sending on Omnisend with a small list?",
+         f"Not at the {std['contacts']}-contact tier. Pro is priced from {pro['contacts']:,} contacts, so a small list that sends heavily is pushed to the {money(pro['price_monthly'])} plan. The unlimited-send plans priced at small list sizes here are MailerLite Power at {money(P['mailerlite']['plans'][1]['price_monthly'])} and GetResponse Starter at {money(gr['price_monthly'])}."),
+    ]
+    return layout("omnisend-pricing/",
+                  "Omnisend pricing: $16 for 500 contacts, Pro from 2,500",
+                  "Omnisend Standard $16 ($11.20 on the 3-month prepay) for 500 contacts and 6,000 emails; Pro $59 from a 2,500-contact floor with unlimited emails; free plan 250 contacts and 500 emails.",
+                  body, faqs, product="omnisend", verified="2026-12-21")
 
 
 # ---------- 页面 31：Kit free plan ----------
@@ -3115,6 +3182,7 @@ PAGES.extend([
     ("getresponse-vs-aweber/", page_getresponse_vs_aweber),
     ("brevo-pricing/", page_brevo_pricing),
     ("mailerlite-pricing/", page_mailerlite_pricing),
+    ("omnisend-pricing/", page_omnisend_pricing),
     ("italki-pricing/", page_italki_pricing),
     ("systeme-io-review/", page_systeme_review),
     ("funnel-tool-cost-per-1000-contacts/", page_cost_per_1000),
@@ -3221,6 +3289,11 @@ ANSWER = {
     "mailerlite-pricing/": f"<b>In short:</b> Comfort {money(12)} for 500 subscribers and 5,000 emails, Power {money(25)} for "
         "unlimited sending, free plan at 250 subscribers and 2,500 emails. Comfort's send allowance is ten times your "
         "subscriber tier, and the plan bundles 10 landing pages, 10 sites and 5 digital products.",
+
+    "omnisend-pricing/": f"<b>In short:</b> Standard {money(16)} for 500 contacts and 6,000 emails "
+        f"({money(11.2)} a month if you pay three months up front), Pro {money(59)} from a 2,500-contact floor with "
+        "unlimited emails, free plan at 250 contacts and 500 emails a month. The 30% discount on the card is the "
+        "prepay rate, not the monthly price, and unlimited sending is not sold below 2,500 contacts.",
 
     "italki-pricing/": "<b>In short:</b> there is no lesson subscription — Community Tutors start at $4, Professional Teachers at $8, "
         "most lessons land between $4 and $40, and Plus at $5.99 a month is optional. From December 20, 2026 a Platform Service Fee "

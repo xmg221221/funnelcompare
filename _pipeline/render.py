@@ -108,6 +108,46 @@ AFF = {
 def vendor_link(key):
     return AFF.get(key, OFFICIAL[key])
 
+
+def aff_href(product, slug="", medium="cta"):
+    """联盟链接统一加页面级 UTM。
+
+    没有 utm_content 的点击在 TrackDesk / 联盟后台里只能看到"来了一次点击"，
+    分不清是哪一页把人送出去的；站点只有个位数访客时，这个区分是唯一能用的信号。
+    """
+    url = vendor_link(product)
+    if product not in AFF:
+        return url
+    page = (slug or "").strip("/") or "home"
+    sep = "&" if "?" in url else "?"
+    return (f"{url}{sep}utm_source=funnelcompare&utm_medium={medium}"
+            f"&utm_campaign=aff-{product}&utm_content={page}")
+
+
+# 只在"邮件工具"这条主题线上补一条站内指路，不额外挂联盟按钮：
+# 编辑独立性靠"联盟按钮只出现在 MailerLite 自己的页面上"来守，
+# 其余相关页只负责把读者送过去。
+ML_RELATED = {
+    "kit-pricing/", "kit-free-plan/", "getresponse-pricing/",
+    "getresponse-alternatives/", "brevo-pricing/",
+    "cheapest-email-marketing-tool/", "free-email-marketing-plans/",
+    "email-marketing-or-funnel-builder-first/", "omnisend-pricing/",
+}
+
+
+def mailerlite_related(slug):
+    s = slug.strip("/")
+    key = s + "/" if s else ""
+    if key not in ML_RELATED:
+        return ""
+    ml = P["mailerlite"]["plans"][0]
+    return (f'<p class="small" style="margin:26px 0 0">Comparing the email tools at the '
+            f'same list size? MailerLite\'s tiers are priced line by line at '
+            f'<a href="/mailerlite-pricing/" data-umami-event="relink-mailerlite" '
+            f'data-umami-event-page="{s}">/mailerlite-pricing/</a> — '
+            f'{money(ml["price_monthly"])} at {ml["subscribers"]:,} subscribers with '
+            f'{ml["emails_per_month"]:,} sends, against the numbers above.</p>')
+
 CSS = """
 :root{--ink:#14161a;--mute:#5c6470;--line:#e3e6ec;--acc:#0b6b4f;--bg:#fbfbfa}
 *{box-sizing:border-box}
@@ -258,20 +298,26 @@ CTA_COPY = {
 }
 
 
-def cta_block(product="systeme"):
+def cta_block(product="systeme", slug=""):
     head, text, btn = CTA_COPY[product]
     aff = product in AFF
+    page = (slug or "").strip("/") or "home"
     rel = ' rel="sponsored nofollow noopener"' if aff else ' rel="nofollow noopener"'
     note = (
         "Affiliate link. Same price for you."
         if aff
         else "Direct link to the vendor's own pricing page."
     )
+    track = (
+        f' data-umami-event="aff-cta" data-umami-event-product="{product}"'
+        f' data-umami-event-page="{page}"'
+        if aff else ""
+    )
     return f"""
 <div class="box verdict">
 <strong>{head}</strong>
 <p>{text}</p>
-<a class="cta" href="{vendor_link(product)}"{rel} target="_blank">{btn}</a>
+<a class="cta" href="{aff_href(product, slug, 'cta')}"{rel}{track} target="_blank">{btn}</a>
 <p class="small" style="margin-top:12px">{note}</p>
 </div>
 """
@@ -416,11 +462,17 @@ def alt_cta(slug):
         if aff
         else "Direct link to the vendor's own pricing page."
     )
+    page = slug.strip("/") or "home"
+    track = (
+        f' data-umami-event="aff-alt" data-umami-event-product="{product}"'
+        f' data-umami-event-page="{page}"'
+        if aff else ""
+    )
     return f"""
 <div class="box">
 <strong>{head}</strong>
 <p>{text}</p>
-<a class="cta2" href="{vendor_link(product)}"{rel} target="_blank">{btn}</a>
+<a class="cta2" href="{aff_href(product, slug, 'alt')}"{rel}{track} target="_blank">{btn}</a>
 <p class="small" style="margin-top:12px">{note}</p>
 </div>
 """
@@ -438,7 +490,8 @@ def service_hook(slug):
         look = "Weighing these plans?"
     gig = ("https://www.fiverr.com/funnelcompare/"
            "research-and-compare-saas-pricing-plans-with-a-sourced-table"
-           "?utm_source=funnelcompare&utm_medium=site&utm_campaign=pricing-table")
+           "?utm_source=funnelcompare&utm_medium=site&utm_campaign=pricing-table"
+           f"&utm_content={s or 'home'}")
     return f"""
 <div class="hook">
 <h3>{look} I build the same table for your own shortlist.</h3>
@@ -511,6 +564,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
     faqs = faqs or []
     rel = "" if not slug else "../"
     home = rel or "."
+    body = body + mailerlite_related(slug)
     body = body.replace('href="/', 'href="' + rel)
     # 署名行：谁写的、哪天核对的、政策页在哪。审核方（联盟/品牌）与读者最先看这一行。
     stamp = verified or CAPTURED
@@ -551,7 +605,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 </div></header>
 <main><div class="wrap">
 {body}
-{cta_block(product) if cta else ''}
+{cta_block(product, slug) if cta else ''}
 {alt_cta(slug)}
 {service_hook(slug)}
 {faq_block(faqs)}

@@ -709,6 +709,8 @@ def page_home():
 <h2>Head to head</h2>
 <ul>
 <li><a href="/systeme-io-vs-clickfunnels/">systeme.io vs ClickFunnels</a> — $17 against $97 for overlapping work</li>
+<li><a href="/clickfunnels-vs-getresponse/">ClickFunnels vs GetResponse</a> — $97 with the checkout against $19 with unlimited sends</li>
+<li><a href="/clickfunnels-vs-aweber/">ClickFunnels vs AWeber</a> — $97 with email inside against $15 capped at 5,000 sends</li>
 <li><a href="/systeme-io-vs-leadpages/">systeme.io vs Leadpages</a> — the A/B testing tier is not the cheap one</li>
 <li><a href="/aweber-vs-systeme-io/">AWeber vs systeme.io</a> — specialist email or an all-in-one bundle</li>
 <li><a href="/free-email-marketing-plans/">Free plans compared</a> — 10,000 subscribers against 2,000</li>
@@ -717,7 +719,7 @@ def page_home():
 <li><a href="/getresponse-vs-aweber/">GetResponse vs AWeber</a> — {money(P['getresponse']['plans'][0]['price_monthly'])} unlimited against {money(P['aweber']['tiers']['Lite'][0]['monthly'])} capped at 5,000</li>
 <li><a href="/kartra-alternatives/">Kartra alternatives</a> · <a href="/getresponse-alternatives/">GetResponse alternatives</a></li>
 </ul>
-<p class="small">Also compared here: <a href="/systeme-io-vs-kit/">systeme.io vs Kit</a> · <a href="/systeme-io-vs-getresponse/">systeme.io vs GetResponse</a> · <a href="/clickfunnels-vs-leadpages/">ClickFunnels vs Leadpages</a> · <a href="/clickfunnels-vs-kit/">ClickFunnels vs Kit</a> · <a href="/clickfunnels-vs-kartra/">ClickFunnels vs Kartra</a> · <a href="/clickfunnels-vs-getresponse/">ClickFunnels vs GetResponse</a> · <a href="/kit-vs-kartra/">Kit vs Kartra</a> · <a href="/kartra-vs-getresponse/">Kartra vs GetResponse</a></p>
+<p class="small">Also compared here: <a href="/systeme-io-vs-kit/">systeme.io vs Kit</a> · <a href="/systeme-io-vs-getresponse/">systeme.io vs GetResponse</a> · <a href="/clickfunnels-vs-leadpages/">ClickFunnels vs Leadpages</a> · <a href="/clickfunnels-vs-kit/">ClickFunnels vs Kit</a> · <a href="/clickfunnels-vs-kartra/">ClickFunnels vs Kartra</a> · <a href="/clickfunnels-vs-aweber/">ClickFunnels vs AWeber</a> · <a href="/kit-vs-kartra/">Kit vs Kartra</a> · <a href="/kartra-vs-getresponse/">Kartra vs GetResponse</a></p>
 <h2>Decide before you subscribe</h2>
 <ul>
 <li><a href="/email-marketing-or-funnel-builder-first/">Email tool or funnel builder first?</a> — the decision rule, and the cost of getting it backwards</li>
@@ -812,7 +814,7 @@ def page_vs_clickfunnels():
         ["Annual discount", "No annual lock-in needed", f"{money(81)}/mo billed annually"],
     ],
 )}
-<h2>The real difference</h2>
+{cost_block("systeme", "clickfunnels")}{pricing_links_line("systeme", "clickfunnels")}<h2>The real difference</h2>
 <p>ClickFunnels sells one thing extremely well: a funnel editor with a template library and a community built around it. systeme.io sells consolidation. Which is better depends entirely on whether you already pay for email and course hosting.</p>
 <p>Do the arithmetic before you decide. If you are paying for a separate email platform and a separate course platform, the total is already above ClickFunnels' entry price, and systeme.io at {money(17)} replaces three line items at once.</p>
 <h2>Where ClickFunnels still wins</h2>
@@ -835,6 +837,10 @@ def page_vs_clickfunnels():
          "There is no one-click import. Pages have to be rebuilt, though the structure usually ports faster the second time. Budget a few hours for a simple funnel, and keep both subscriptions running for one billing cycle while you check that opt-ins and automations fire correctly."),
         ("Does ClickFunnels include email marketing?",
          "Not in the Launch tier in the way systeme.io does. ClickFunnels has moved toward bundling email and other tools into higher tiers, but the entry plan is priced as a funnel builder, and most users still run a separate email platform alongside it."),
+        ("Is systeme.io cheaper than ClickFunnels?",
+         f"Yes, on every comparable tier: {money(17)} against {money(97)} at entry, {money(47)} against {money(197)} in the middle, {money(97)} against {money(297)} at the top. The comparison that matters is systeme.io's {money(17)} against whatever you already pay for funnel, email and course tools separately."),
+        ("Can ClickFunnels host an online course?",
+         "Only as an add-on. ClickFunnels' plans are priced as a funnel builder and course delivery sits outside them. systeme.io includes course hosting from the free plan up — 500 students free, five courses on Startup."),
     ]
     return layout("systeme-io-vs-clickfunnels/", "systeme.io vs ClickFunnels (2026): $17 vs $97, Compared", "systeme.io starts at $17/month with email and courses included; ClickFunnels starts at $97/month as a funnel builder. Side-by-side plan limits, real prices, and which one fits your stack.", body, faqs)
 
@@ -1007,6 +1013,7 @@ def page_aweber_pricing():
 <p>Paying yearly saves about two months on most tiers: {money(lite[0]['annual'])} against {money(lite[0]['monthly']*12)} for 500 subscribers on Lite. That is a real discount, but it also locks the price for a year — and AWeber's pricing page was running a headline discount when this was captured, which is exactly the kind of thing that can disappear between renewals.</p>
 <h2>The thing AWeber sells on top</h2>
 <p>There is a done-for-you service listed at {money(a['addons']['expert_services']['price_monthly'])}/month billed annually, with a setup fee that was showing {money(a['addons']['expert_services']['setup_fee_promo'])} against a {money(a['addons']['expert_services']['setup_fee_standard'])} standard price at capture. That is a services purchase, not a software plan, and it is the single most expensive line on the page.</p>
+<p class="small">If the question is whether a funnel builder's bundled email can replace this: <a href="/clickfunnels-vs-aweber/">ClickFunnels vs AWeber</a>. Against the closest email rival: <a href="/getresponse-vs-aweber/">GetResponse vs AWeber</a>.</p>
 """
     faqs = [
         ("How much does AWeber cost per month?",
@@ -1529,6 +1536,93 @@ def price_rows(a, b):
     return table(["Tool", "Free tier", "Paid entry", "Mid", "Top", "Entry capacity", "Per contact"], rows)
 
 
+# 费用结构补充表：只填能从厂商定价页读到的项。读不到的一律写 not published，
+# 因为"没公开"和"不收费"是两件事，混写等于替厂商承诺。
+def cost_facts(k):
+    s = LADDER[k]
+    if k == "clickfunnels":
+        pl = P["clickfunnels"]["plans"][0]
+        return [
+            money(s["entry"]) + " Launch",
+            f"{money(pl['price_annual_effective'])} effective monthly, billed as one payment of {money(pl['price_annual_effective'] * 12)}",
+            "Included with the plan; the pricing page does not publish a monthly send cap",
+            "Not published on the pricing page",
+            f"1 workspace — tiers add workspaces, not funnels (funnels are unlimited on all three)",
+        ]
+    if k == "getresponse":
+        pl = P["getresponse"]["plans"][0]
+        return [
+            money(s["entry"]) + " Starter at 1,000 subscribers",
+            f"{money(pl['price_annual_effective'])} effective monthly, billed yearly",
+            "Unlimited on Starter",
+            "n/a — GetResponse takes no payment, so there is no per-sale fee to pay",
+            "1,000 subscribers at entry; every plan is bracketed by list size, so the bill moves with the list",
+        ]
+    if k == "systeme":
+        return [
+            money(s["entry"]) + " Startup at 5,000 contacts",
+            "Not published — the pricing page lists monthly billing only",
+            "Unlimited on every plan including the free one",
+            "0% — systeme.io publishes no per-sale fee",
+            "2,000 contacts on the free plan, 5,000 on Startup",
+        ]
+    if k == "aweber":
+        t = P["aweber"]["tiers"]["Lite"][0]
+        return [
+            money(t["monthly"]) + f" Lite at {t['subscribers']:,} subscribers",
+            f"{money(t['annual'] / 12)} effective monthly ({money(t['annual'])} a year)",
+            f"{t['sends']:,} — ten sends per subscriber per month",
+            "n/a — AWeber takes no payment, so there is no per-sale fee to pay",
+            f"{t['subscribers']:,} subscribers on Lite; the send cap scales with the subscriber count",
+        ]
+    return ["—", "—", "—", "—", "—"]
+
+
+def cost_block(a, b=None):
+    keys = [a] + ([b] if b and b != a else [])
+    head = ["", ] + [LADDER[k]["name"] for k in keys]
+    labels = [
+        "Paid entry",
+        "Cheaper if paid yearly",
+        "Monthly email sends",
+        "Transaction fee on sales",
+        "What the entry price actually limits",
+    ]
+    facts = [cost_facts(k) for k in keys]
+    rows = [[labels[i]] + [f[i] for f in facts] for i in range(5)]
+    # 这张表是长句不是数字，所以用普通单元格，避免 table() 把前几列当数值右对齐
+    head = "".join(f"<th>{h}</th>" for h in head)
+    trs = "".join(
+        "<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows
+    )
+    grid = f'<div class="tblwrap"><table><thead><tr>{head}</tr></thead><tbody>{trs}</tbody></table></div>'
+    note = (
+        ("Both vendors' own pricing pages were read on " if len(keys) > 1 else "Read from the vendor's own pricing page on ")
+        + f"{CAPTURED}. Where a vendor does not publish a figure it says so here rather than "
+        "being filled in with an estimate — an unpublished send cap or fee is not the same as none."
+    )
+    return f"<h2>The parts of the bill the headline price hides</h2>\n{grid}\n<p class=\"small\">{note}</p>\n"
+
+
+PRICING_SLUG = {
+    "systeme": "systeme-io-pricing", "clickfunnels": "clickfunnels-pricing",
+    "leadpages": "leadpages-pricing", "aweber": "aweber-pricing", "kit": "kit-pricing",
+    "kartra": "kartra-pricing", "getresponse": "getresponse-pricing",
+    "brevo": "brevo-pricing", "mailerlite": "mailerlite-pricing",
+}
+
+
+def pricing_links_line(a, b):
+    """把对比页指向两家的完整套餐页：锚文本说清点进去能读到什么，不用 click here。"""
+    parts = [
+        f'<a href="/{PRICING_SLUG[k]}">{LADDER[k]["name"]} plans and per-tier limits in full</a>'
+        for k in (a, b) if k in PRICING_SLUG
+    ]
+    if not parts:
+        return ""
+    return f'<p class="small">Every plan, not just the entry tier: {" · ".join(parts)}.</p>\n'
+
+
 PAIR_DEFS = [
     dict(
         slug="systeme-io-vs-kit/", a="systeme", b="kit",
@@ -1681,7 +1775,7 @@ PAIR_DEFS = [
         answer="<b>In short:</b> at 500 contacts Kartra Essentials is $59 and ClickFunnels Launch is $97; at 25,000 contacts Kartra is $549 and ClickFunnels is unchanged. Kartra bills your list size, ClickFunnels bills your tier.",
     ),
     dict(
-        slug="clickfunnels-vs-getresponse/", a="clickfunnels", b="getresponse",
+        slug="clickfunnels-vs-getresponse/", a="clickfunnels", b="getresponse", deep_dive=True,
         title="ClickFunnels vs GetResponse (2026): $97 Buys Funnels, $19 Buys Sends",
         desc="ClickFunnels starts at $97 and includes the checkout; GetResponse starts at $19 with unlimited sends. Five times the price for a different job, not a better version of the same one.",
         h1="ClickFunnels vs GetResponse: $97 buys funnels, $19 buys sends",
@@ -1707,6 +1801,10 @@ PAIR_DEFS = [
              "It builds landing pages and automation flows. The checkout, the order bump and the hosted course are where it stops — the same wall Leadpages hits."),
             ("What does $97 buy that $19 does not?",
              "A payment path. Funnels, order forms, upsells, the delivery email and the template library that makes building them fast."),
+            ("Does ClickFunnels charge a transaction fee on top of the subscription?",
+             "Its pricing page publishes no per-sale fee — the only cost it states is the monthly tier, $97, $197 or $297. Card processing is charged separately by whichever processor you connect, so the subscription is not the whole bill."),
+            ("Is GetResponse free for 1,000 subscribers?",
+             "No. GetResponse has a free account with its own contact ceiling and a 14-day trial, but 1,000 subscribers on Starter is $19 a month, or $13.24 effective monthly if you pay for a year up front."),
         ],
         answer="<b>In short:</b> ClickFunnels is $97 with the checkout included; GetResponse is $19 with unlimited sends and no checkout. Five times the price buys the part of the funnel that takes the money, not a better email tool.",
     ),
@@ -1775,7 +1873,7 @@ PAIR_DEFS = [
 
 PAIR_DEFS += [
     dict(
-        slug="clickfunnels-vs-aweber/", a="clickfunnels", b="aweber",
+        slug="clickfunnels-vs-aweber/", a="clickfunnels", b="aweber", deep_dive=True,
         title="ClickFunnels vs AWeber (2026): $97 With Email, $15 Without Funnels",
         desc="ClickFunnels includes email sending at $97 a month; AWeber charges $15 and builds no funnel. The question is whether the email inside ClickFunnels is good enough to retire the specialist.",
         h1="ClickFunnels vs AWeber: $97 with email, $15 without funnels",
@@ -1801,6 +1899,10 @@ PAIR_DEFS += [
              "At entry, $15 against $97. But AWeber builds no funnel, checkout or course, so the comparison at equal capability shifts by several times in the other direction."),
             ("Can I use both?",
              "Plenty of people do — AWeber for the list, ClickFunnels for the offer. It is only rational once the list is big enough that losing it would hurt more than $15 a month."),
+            ("Does AWeber have a free plan?",
+             "Not one you can plan around. AWeber advertises a free account and a 14-day trial, but its pricing page routes free signups into the trial instead of publishing a free tier's send limits — so budget for the $15 Lite tier at 500 subscribers."),
+            ("What does 5,000 sends a month actually mean?",
+             "Ten sends per subscriber, per month, at 500 subscribers on Lite. A five-email welcome sequence delivered twice already spends it. ClickFunnels publishes no send cap on its pricing table, which is not the same as unlimited."),
         ],
         answer="<b>In short:</b> ClickFunnels at $97 includes email sending; AWeber at $15 does email only, with 5,000 sends for 500 subscribers. If your funnel sends a handful of emails, the $15 is a second inbox; if the list is the business, it is the better $15 you will spend.",
     ),
@@ -2266,6 +2368,9 @@ def make_pair_page(cfg):
             else "The two sets of figures carry the dates above rather than a single date, so treat this as a "
             "snapshot of two pages read a few days apart instead of one simultaneous read."
         )
+        deep = ""
+        if cfg.get("deep_dive"):
+            deep = cost_block(cfg["a"], cfg["b"]) + pricing_links_line(cfg["a"], cfg["b"])
         body = f"""
 <h1>{cfg['h1']}</h1>
 <p class="lede">{cfg['lede']}</p>
@@ -2275,7 +2380,7 @@ def make_pair_page(cfg):
 </div>
 {price_rows(cfg['a'], cfg['b'])}
 <p class="small">{read_note} Per-contact figures divide the paid entry price by the entry capacity and are rounded to the cent; where a vendor does not bill by contacts, the column reads n/a rather than being forced into a number.</p>
-<h2>{cfg['mid_head']}</h2>
+{deep}<h2>{cfg['mid_head']}</h2>
 <p>{cfg['mid_text']}</p>
 <h2>Pick {s_a['name']} if</h2>
 <ul>{''.join(f'<li>{x}</li>' for x in cfg['pick_a'])}</ul>
@@ -2305,10 +2410,18 @@ def page_clickfunnels_pricing():
         [pl[2]['name'], money(pl[2]['price_monthly']), money(pl[2]['price_annual_effective']), money(pl[2]['annual_saving']), "Custom code, API, priority support"],
     ])}
 <p class="small">Read from ClickFunnels' pricing page on {CAPTURED}. A promotional offer was running at capture — the standard prices above are what you pay when it ends.</p>
+{cost_block("clickfunnels")}
+<h2>Who the three tiers are actually for</h2>
+<ul>
+<li><b>Launch, {money(pl[0]['price_monthly'])}</b> — one workspace, unlimited funnels. Fine while one person builds every funnel and nobody else needs edit rights.</li>
+<li><b>Scale, {money(pl[1]['price_monthly'])}</b> — the upgrade that catches people. You are not buying more funnels (every tier has unlimited); you are buying workspaces, seats and the automation capacity ClickFunnels does not publish as a number.</li>
+<li><b>Optimize, {money(pl[2]['price_monthly'])}</b> — the only tier that ships the custom code editor, webhooks and full API access. If you need to code inside the funnel or pipe data out of it, the cheaper tiers cannot do it at any add-on price.</li>
+</ul>
 <h2>The jump that catches people</h2>
 <p>Launch to Scale is {money(pl[1]['price_monthly']-pl[0]['price_monthly'])} a month — a {round((pl[1]['price_monthly']/pl[0]['price_monthly']-1)*100)}% increase. You are not buying more funnels; every tier includes unlimited funnels. You are buying workspaces, seats and the automation limits that ClickFunnels does not publish as a single number on its pricing table, which is exactly why the comparison table above the price is worth reading before you upgrade.</p>
 <h2>ClickFunnels against the cheaper builders here</h2>
 <p>ClickFunnels' cheapest plan is {money(pl[0]['price_monthly'])}/month. systeme.io's entry is {money(17)} and includes email, courses and an affiliate program. Leadpages' entry is {money(29)}. ClickFunnels is not competing on price at any tier — it is competing on templates, community and funnel-specific tooling.</p>
+<p class="small">Head-to-head, tier by tier: <a href="/systeme-io-vs-clickfunnels/">systeme.io vs ClickFunnels</a> · <a href="/clickfunnels-vs-getresponse/">ClickFunnels vs GetResponse</a> · <a href="/clickfunnels-vs-aweber/">ClickFunnels vs AWeber</a> · <a href="/clickfunnels-vs-leadpages/">ClickFunnels vs Leadpages</a></p>
 """
     faqs = [
         ("How much does ClickFunnels cost?",
@@ -2317,6 +2430,10 @@ def page_clickfunnels_pricing():
          "No. It offers a free trial rather than a permanent free tier. Both systeme.io and Kit give away a permanent free plan; ClickFunnels does not."),
         ("Is the yearly ClickFunnels price worth it?",
          f"Only if you are certain you will stay a year. The saving is {money(pl[0]['annual_saving'])} on Launch, but it requires paying roughly {money(pl[0]['price_annual_effective']*12)} up front, which is more than a year of systeme.io at {money(17)}/month."),
+        ("Are there hidden costs on top of the $97?",
+         "Two things sit outside the subscription: card processing, which your payment processor charges separately, and course hosting, which is not part of the entry plan even though the funnel can carry the checkout. ClickFunnels' pricing page publishes no per-sale fee of its own."),
+        ("How does ClickFunnels compare with systeme.io and Leadpages on price?",
+         f"ClickFunnels starts at {money(pl[0]['price_monthly'])}, systeme.io at {money(17)} with email and courses inside the plan, Leadpages at {money(29)} for pages only. Comparing ClickFunnels against either one is only fair once you add back the email or course tool you would otherwise buy separately."),
     ]
     return layout("clickfunnels-pricing/", "ClickFunnels pricing: Launch, Scale, Optimize with yearly math",
                   "ClickFunnels costs $97, $197 or $297 a month, or $81, $164 and $248 effective monthly on annual billing. What each tier adds and where the price jumps.",
@@ -2460,6 +2577,7 @@ def page_getresponse_pricing():
 <p>Marketer at {money(pl[1]['price_monthly'])} is {money(pl[1]['price_monthly']-pl[0]['price_monthly'])} more than Starter and Creator at {money(pl[2]['price_monthly'])} is {money(pl[2]['price_monthly']-pl[1]['price_monthly'])} more than Marketer. The gaps are small in absolute terms compared to ClickFunnels' {money(297-197)} step, which suggests the tiers are separated by automation and ecommerce features rather than by capacity — read the feature list on the page before assuming the middle tier is where you belong.</p>
 <h2>The free account is not a trial</h2>
 <p>GetResponse runs a free account alongside the {g['trial_days']}-day trial. The free account adds a GetResponse badge to every message unless you upgrade, which is the trade: free sending in exchange for advertising them. That is a different bargain from Kit's, which gives away capacity without stamping your emails.</p>
+<p class="small">Where this plan sits against a funnel builder that also sends email: <a href="/clickfunnels-vs-getresponse/">ClickFunnels vs GetResponse</a> · and against the closest email rival: <a href="/getresponse-vs-aweber/">GetResponse vs AWeber</a>.</p>
 """
     faqs = [
         ("How much does GetResponse cost?",

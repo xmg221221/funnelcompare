@@ -223,7 +223,10 @@ a{color:var(--acc)}
     r.readAsText(f,'utf-8');
   }
   function ready(){
-    rows=rows.filter(function(r){return r.length && r.join('').trim()!=='';});
+    rows=rows.filter(function(r){return r && r.length;});
+    var first=0;
+    while(first<rows.length-1 && rows[first].join('').trim()==='') first++;
+    rows=rows.slice(first);
     if(!rows.length){say('That file has no readable rows.');return;}
     header=rows[0].map(function(h){return h;});
     runBtn.disabled=false;dlBtn.disabled=true;prev.style.display='none';

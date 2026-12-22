@@ -32,7 +32,9 @@ for p in pages:
     # omnisend-pricing/ 的主 CTA 产品（Omnisend）目前没有联盟账号，
     # 按"只挂已批准渠道"的规则，这页本来就不该出现 sponsored 链接；
     # 2026-12-22 起明确豁免，不为过检查而硬塞一个联盟按钮。
-    NO_AFF_PAGE = {"services", "editorial-policy", "methodology", "omnisend-pricing"}
+    # csv-cleaner 是免费工具页，不是比价页：它卖的是"自己动手"，页尾只承接
+    # 超出工具能力的清洗单。给它挂一个联盟按钮会自相矛盾，因此豁免。
+    NO_AFF_PAGE = {"services", "editorial-policy", "methodology", "omnisend-pricing", "csv-cleaner"}
     if p not in NO_AFF_PAGE and 'rel="sponsored nofollow noopener"' not in h:
         fail.append((slug, "no sponsored link"))
     # 只抓"模板/字段没渲染出来"的形态，不抓英文单词。

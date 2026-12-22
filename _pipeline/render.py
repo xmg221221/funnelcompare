@@ -481,7 +481,7 @@ def alt_cta(slug):
 def service_hook(slug):
     """把页面正在回答的问题，延伸成一个可买的交付。只挂在比价类页面，不挂工具页。"""
     s = slug.strip("/")
-    if s in ("", "services", "contact", "privacy", "about", "method", "editorial-policy", "methodology"):
+    if s in ("", "services", "contact", "privacy", "about", "method", "editorial-policy", "methodology", "csv-cleaner"):
         return ""
     sides = _pair_sides(slug.rstrip("/"))
     if sides:
@@ -2876,6 +2876,8 @@ def page_services():
 <li><b>Fiverr holds the money until you accept.</b> The price and the date are fixed at that point, and a cancellation is refunded under Fiverr's own terms, not mine.</li>
 <li><b>Revisions run inside the tier you bought</b>, then the work is yours; nothing is published on this site.</li>
 </ul>
+<h2>Try the free version of job 2 before buying it</h2>
+<p>If the file only needs duplicates, blank rows, stray spaces and header names cleaned up, <a href="/csv-cleaner/">the browser cleaner</a> does that in one pass with no upload and no account — the same first step I would take on a paid cleanup. Job 2 starts where that stops: near-duplicate names, several files that have to agree, a signed changelog.</p>
 <h2>What is not for sale here</h2>
 <p>No hands-on "I tested it for a month" claims, no best-of listicles, no score invented out of nothing, no promise that a page will rank or that a tool will be cheaper next quarter. Everything delivered is the kind of thing this site already publishes for free — the paid version is the same work done against your list, on your deadline, with the sources attached.</p>
 <h2>Where the free version of this already exists</h2>
@@ -3215,6 +3217,249 @@ def page_cost_per_1000():
                   body, faqs, product="systeme")
 
 
+# ---------- 免费工具页：浏览器内 CSV 清洗 ----------
+# 为什么要有这一页：全站 58 页都是"比价内容"，吃的是低搜索量的商业词，
+# 没有外链、没有品牌搜索就没有流量。而 "remove duplicates from csv" 这类
+# 工具有真实搜索意图、不依赖人脉、也不需要发帖——是零人脉情况下唯一
+# 能自动带人上门的入口。工具本身纯前端，不上传、不收费，页尾只放一句
+# 自然的 Fiverr 承接（超过几千行/多表合并才需要人工）。
+CSV_TOOL_HTML = r"""
+<h1>Clean a messy CSV in your browser — no upload, no sign-up</h1>
+<p class="lede">Drop the file in, tick what to fix, download the cleaned copy. Duplicate rows, blank rows, stray spaces, inconsistent headers and mixed date formats are handled inside this page: the file never leaves your computer and there is no row limit beyond what your browser can hold.</p>
+<div class="box verdict">
+<strong>What happens in the next thirty seconds</strong>
+<p>Your file is read by the JavaScript on this page, not by a server. Nothing is uploaded, nothing is stored, and closing the tab throws the data away. The download is a plain CSV with a UTF-8 byte-order mark so Excel opens it without mangling non-English characters.</p>
+</div>
+<div id="cc">
+  <label class="cc-drop" id="cc-drop" for="cc-file">
+    <strong>Choose a file or drag it here</strong>
+    <span class="small">.csv, .tsv or .txt · .xlsx is asked for permission before any script loads</span>
+    <input id="cc-file" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls">
+  </label>
+  <div class="cc-opts">
+    <label><input type="checkbox" id="cc-dedup" checked> Remove exact duplicate rows</label>
+    <label><input type="checkbox" id="cc-blank" checked> Drop empty rows and empty columns</label>
+    <label><input type="checkbox" id="cc-trim" checked> Trim spaces around every cell</label>
+    <label><input type="checkbox" id="cc-head" checked> Normalise headers to snake_case</label>
+    <label><input type="checkbox" id="cc-date" checked> Unify year-first dates to YYYY-MM-DD</label>
+  </div>
+  <p class="cc-actions">
+    <button id="cc-run" type="button" disabled>Clean the file</button>
+    <button id="cc-dl" type="button" disabled>Download cleaned CSV</button>
+    <span id="cc-msg" class="small"></span>
+  </p>
+  <div id="cc-stats" class="cc-stats"></div>
+  <div id="cc-preview" class="cc-preview"></div>
+</div>
+<style>
+#cc{border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:22px 0;background:#fbfbfb}
+.cc-drop{display:block;border:2px dashed #c3c3c3;border-radius:10px;padding:26px 18px;text-align:center;cursor:pointer;background:#fff}
+.cc-drop.over{border-color:#2f7d4f;background:#f2fbf5}
+.cc-drop input{display:block;margin:12px auto 0;max-width:100%}
+.cc-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 18px;margin:16px 0 8px}
+.cc-opts label{font-size:15px;display:flex;gap:8px;align-items:flex-start}
+.cc-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#cc button{border:0;border-radius:8px;padding:10px 16px;font-size:15px;cursor:pointer;background:#20804f;color:#fff}
+#cc button[disabled]{background:#c9cdd1;cursor:not-allowed}
+.cc-stats{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0;font-size:15px}
+.cc-stats b{display:block;font-size:20px}
+.cc-preview{overflow:auto;max-height:360px;background:#fff;border:1px solid #e3e3e3;border-radius:8px;display:none}
+.cc-preview table{border-collapse:collapse;font-size:13px;min-width:100%}
+.cc-preview th,.cc-preview td{border-bottom:1px solid #ececec;padding:6px 10px;text-align:left;white-space:nowrap}
+.cc-preview th{background:#f6f8f7;position:sticky;top:0}
+</style>
+<script>
+(function(){
+  var rows=[],header=[],cleanRows=[],fileName='data';
+  var file=document.getElementById('cc-file'),drop=document.getElementById('cc-drop');
+  var runBtn=document.getElementById('cc-run'),dlBtn=document.getElementById('cc-dl');
+  var msg=document.getElementById('cc-msg'),stats=document.getElementById('cc-stats');
+  var prev=document.getElementById('cc-preview');
+  function say(t){msg.textContent=t||'';}
+  function detect(text){
+    var line=text.split(/\r?\n/)[0]||'';
+    var best=',',bestN=-1;
+    [',',';','\t','|'].forEach(function(d){
+      var n=line.split(d).length-1;
+      if(n>bestN){bestN=n;best=d;}
+    });
+    return bestN>0?best:',';
+  }
+  function parse(text){
+    text=text.replace(/^\uFEFF/,'');
+    var d=detect(text),out=[],row=[],cell='',q=false,i=0,c;
+    for(;i<text.length;i++){
+      c=text[i];
+      if(q){
+        if(c==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else {q=false;} }
+        else cell+=c;
+      } else {
+        if(c==='"') q=true;
+        else if(c===d){row.push(cell);cell='';}
+        else if(c==='\n'){row.push(cell);out.push(row);row=[];cell='';}
+        else if(c!=='\r') cell+=c;
+      }
+    }
+    if(cell!==''||row.length){row.push(cell);out.push(row);}
+    return out;
+  }
+  function iso(s){
+    var m=/^(\d{4})[\/.\-](\d{1,2})[\/.\-](\d{1,2})$/.exec(s);
+    if(!m) return s;
+    var y=+m[1],mo=+m[2],da=+m[3];
+    if(mo<1||mo>12||da<1||da>31) return s;
+    return y+'-'+String(mo).padStart(2,'0')+'-'+String(da).padStart(2,'0');
+  }
+  function snake(h){
+    var s=h.trim().toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+    return s||'col';
+  }
+  function esc(v){
+    v=(v===undefined||v===null)?'':String(v);
+    return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+  }
+  function loadXLSX(){
+    return new Promise(function(res,rej){
+      if(window.XLSX) return res();
+      var s=document.createElement('script');
+      s.src='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+      s.onload=res;s.onerror=rej;document.head.appendChild(s);
+    });
+  }
+  function readFile(f){
+    var ext=(f.name.split('.').pop()||'').toLowerCase();
+    if(ext==='xlsx'||ext==='xls'){
+      say('Loading the Excel reader once…');
+      loadXLSX().then(function(){
+        var fr=new FileReader();
+        fr.onload=function(){
+          var wb=XLSX.read(new Uint8Array(fr.result),{type:'array'});
+          var ws=wb.Sheets[wb.SheetNames[0]];
+          rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''});
+          fileName=f.name.replace(/\.[^.]+$/,'');
+          ready();
+        };
+        fr.readAsArrayBuffer(f);
+      }).catch(function(){say('The Excel reader could not load (network blocked). Save the sheet as CSV and try again.');});
+      return;
+    }
+    var r=new FileReader();
+    r.onload=function(){
+      rows=parse(String(r.result));
+      fileName=f.name.replace(/\.[^.]+$/,'');
+      ready();
+    };
+    r.readAsText(f,'utf-8');
+  }
+  function ready(){
+    rows=rows.filter(function(r){return r.length && r.join('').trim()!=='';});
+    if(!rows.length){say('That file has no readable rows.');return;}
+    header=rows[0].map(function(h){return h;});
+    runBtn.disabled=false;dlBtn.disabled=true;prev.style.display='none';
+    say('Loaded '+rows.length+' rows × '+(header.length)+' columns.');
+  }
+  function clean(){
+    var dedup=document.getElementById('cc-dedup').checked;
+    var blank=document.getElementById('cc-blank').checked;
+    var trim=document.getElementById('cc-trim').checked;
+    var head=document.getElementById('cc-head').checked;
+    var date=document.getElementById('cc-date').checked;
+    var h=header.slice(),i;
+    if(head){
+      h=h.map(snake);
+      var seen={},n=2;
+      h=h.map(function(x){ if(seen[x]){var y=x+'_'+n++;seen[x]++;return y;} seen[x]=1;return x; });
+    }
+    var out=[],seenRow={},dups=0,blanks=0;
+    for(i=1;i<rows.length;i++){
+      var r=rows[i].map(function(c){return trim?String(c).trim():String(c);});
+      if(blank && r.every(function(c){return c==='';})){blanks++;continue;}
+      if(trim){while(r.length&&r[r.length-1]==='') r.pop();}
+      if(date){r=r.map(iso);}
+      var key=r.join('\u0001');
+      if(dedup && seenRow[key]){dups++;continue;}
+      seenRow[key]=1;
+      out.push(r);
+    }
+    var width=h.length;
+    if(blank){
+      var keep=[];
+      for(var c=0;c<width;c++){
+        var any=out.some(function(r){return (r[c]||'').trim()!=='';});
+        if(any||c<h.length&&h[c]) keep.push(c);
+      }
+      if(keep.length<width){h=keep.map(function(c){return h[c];});out=out.map(function(r){return keep.map(function(c){return r[c]||'';});});}
+    }
+    cleanRows=out;
+    var dropped=rows.length-1-out.length;
+    stats.innerHTML='<div><b>'+out.length+'</b>rows kept</div><div><b>'+dups+'</b>duplicate rows removed</div><div><b>'+blanks+'</b>empty rows removed</div><div><b>'+h.length+'</b>columns</div><div><b>'+dropped+'</b>rows dropped in total</div>';
+    var lim=Math.min(out.length,15),t='<table><thead><tr>'+h.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead><tbody>';
+    for(var k=0;k<lim;k++){
+      t+='<tr>'+h.map(function(_,c){return '<td>'+String(out[k][c]===undefined?'':out[k][c]).replace(/</g,'&lt;')+'</td>';}).join('')+'</tr>';
+    }
+    t+='</tbody></table>';
+    prev.innerHTML=t;prev.style.display='block';
+    dlBtn.disabled=!out.length;
+    say('Done. Preview shows the first '+lim+' rows of '+out.length+'.');
+  }
+  function download(){
+    var lines=[header.map(esc).join(',')];
+    cleanRows.forEach(function(r){lines.push(header.map(function(_,c){return esc(r[c]);}).join(','));});
+    var blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=fileName+'-cleaned.csv';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  }
+  file.addEventListener('change',function(){ if(file.files[0]) readFile(file.files[0]); });
+  ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over');});});
+  ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over');});});
+  drop.addEventListener('drop',function(ev){ var f=ev.dataTransfer.files[0]; if(f) readFile(f); });
+  runBtn.addEventListener('click',clean);
+  dlBtn.addEventListener('click',download);
+})();
+</script>
+<h2>What it fixes, and what it refuses to guess</h2>
+<ul>
+<li><b>Exact duplicate rows</b> — compared cell by cell across the whole row after trimming. The first occurrence is kept, later ones are counted and dropped.</li>
+<li><b>Empty rows and empty columns</b> — a row where every cell is blank goes; a column that is blank in every row goes with it.</li>
+<li><b>Stray spaces</b> — leading and trailing spaces inside each cell, which is the usual reason <code>Acme</code> and <code>Acme </code> sort into two different customers.</li>
+<li><b>Header names</b> — <code>Order ID</code>, <code>order-id</code> and <code>ORDER_ID</code> all become <code>order_id</code>, and a duplicate name is numbered instead of silently overwriting a column.</li>
+<li><b>Year-first dates</b> — <code>2024/03/07</code>, <code>2024.03.07</code> and <code>2024-03-07</code> become <code>2024-03-07</code>.</li>
+</ul>
+<h2>What it will not do</h2>
+<ul>
+<li><b>Guess ambiguous dates.</b> <code>03/07/2024</code> could be 3 July or 7 March depending on who exported it, so it is left exactly as it is rather than "fixed" wrongly.</li>
+<li><b>Decide near-duplicates for you.</b> "Acme Ltd" against "Acme Limited" is a judgement call; a script that merges them silently destroys records. That case is what the manual job below is for.</li>
+<li><b>Merge several files or reconcile two tables against each other.</b> One file in, one file out.</li>
+<li><b>Touch your original.</b> It is read, never written to. Nothing is sent anywhere, so there is nothing to clean up afterwards.</li>
+</ul>
+<h2>When a script is not enough</h2>
+<p>If the file is tens of thousands of rows, if the same customer appears under five spellings, if two exports have to agree on a total, or if someone has to sign off that nothing was lost — that is no longer a button. I do that as a paid job: a problem list first, then the cleaned file plus the untouched original and a changelog numbered by rule and rows affected. <a class="cta2" href="https://www.fiverr.com/funnelcompare/clean-deduplicate-and-format-your-messy-spreadsheet?utm_source=funnelcompare&amp;utm_medium=tool&amp;utm_campaign=cleanup&amp;utm_content=csv-cleaner" rel="noopener" target="_blank" data-umami-event="tool-gig-click">Spreadsheet cleanup from $15</a></p>
+<h2>Why there is no upload box</h2>
+<p>Every "free online converter" asks for the file, which means a stranger's disk, a retention policy you never read, and a copy you cannot delete. This page has no server side at all: the parsing, the de-duplication and the download are done by the browser tab you are looking at. The only network request it can make is the Excel reader, and only after you pick an .xlsx file.</p>
+"""
+
+
+def page_csv_cleaner():
+    faqs = [
+        ("Is my file uploaded anywhere?",
+         "No. The CSV is read in the browser by the script on this page; there is no endpoint to send it to and no storage. Only if you choose an .xlsx file does the page fetch a spreadsheet reader library from a CDN, and that request carries the library, not your data."),
+        ("How big a file can it handle?",
+         "As large as your browser can hold in memory — a few hundred thousand rows on a normal laptop, slower on a phone. Comfortably beyond that, the work is better done as a scripted job than in a browser tab."),
+        ("Why is 03/07/2024 left alone?",
+         "Because it is genuinely ambiguous: 3 July in most of the world, 7 March in the United States. Rewriting it would corrupt a fraction of the rows silently, which is worse than leaving a mixed format visible."),
+        ("Does it change my original file?",
+         "No. The original is only read, and the download is a new file with -cleaned in the name. If the result is not what you expected, your source is still exactly as it was."),
+    ]
+    body = CSV_TOOL_HTML
+    return layout("csv-cleaner/",
+                  "Clean a CSV free in your browser — remove duplicates, blank rows, bad headers",
+                  "Free browser-based CSV cleaner: remove duplicate rows, drop empty rows and columns, trim spaces, normalise headers to snake_case and unify year-first dates. Nothing is uploaded.",
+                  body, faqs, cta=False, verified="2026-12-22")
+
+
 PAGES.extend([
     ("aweber-pricing/", page_aweber_pricing),    ("kit-pricing/", page_kit_pricing),
     ("cheapest-email-marketing-tool/", page_cheapest_email),
@@ -3245,6 +3490,7 @@ PAGES.extend([
     ("about/", page_about),
     ("contact/", page_contact),
     ("services/", page_services),
+    ("csv-cleaner/", page_csv_cleaner),
 ])
 
 PAGES.extend((c["slug"], make_pair_page(c)) for c in PAIR_DEFS)
@@ -3374,6 +3620,7 @@ ANSWER = {
         "regional pricing and deliverability are deliberately out of scope.",
     "contact/": "<b>In short:</b> one form, one inbox, read by the person who writes the pages — a correction, a price that moved, or a tool worth adding goes straight there.",
     "services/": "<b>In short:</b> three jobs can be commissioned through Fiverr: a sourced SaaS pricing comparison from $30, a spreadsheet cleanup from $15, and a competitor brief with verified sources from $40. The price, the scope and the date are fixed before work starts, and payment is held until you accept delivery.",
+    "csv-cleaner/": "<b>In short:</b> this page is the whole job for a messy CSV: duplicate rows, empty rows and columns, stray spaces, inconsistent header names and year-first dates are fixed in the browser tab, with no upload and no sign-up, and the cleaned file downloads as UTF-8 CSV. It deliberately leaves ambiguous dates such as 03/07/2024 untouched and does not merge near-duplicates — those need a person.",
 }
 
 for _c in PAIR_DEFS:

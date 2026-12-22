@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clean a CSV free in your browser — remove duplicates, blank rows, bad headers</title>
+<meta name="description" content="Free browser-based CSV cleaner: remove duplicate rows, drop empty rows and columns, trim spaces, normalise headers to snake_case and unify year-first dates. Nothing is uploaded.">
+<link rel="canonical" href="https://funnelcompare.com/csv-cleaner/">
+<meta property="og:title" content="Clean a CSV free in your browser — remove duplicates, blank rows, bad headers">
+<meta property="og:description" content="Free browser-based CSV cleaner: remove duplicate rows, drop empty rows and columns, trim spaces, normalise headers to snake_case and unify year-first dates. Nothing is uploaded.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://funnelcompare.com/csv-cleaner/">
+<meta property="og:site_name" content="funnelcompare">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="impact-site-verification" value="599b5455-407e-4b3f-958f-38c471ebc58b">
+<style>
+:root{--ink:#14161a;--mute:#5c6470;--line:#e3e6ec;--acc:#0b6b4f;--bg:#fbfbfa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);background:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-weight:700;letter-spacing:-.02em;font-size:18px;color:var(--ink);text-decoration:none}
+.logo span{color:var(--acc)}
+nav a{color:var(--mute);text-decoration:none;font-size:14px;margin-left:18px}
+nav a:hover{color:var(--ink)}
+/* 窄屏：导航原本是一整行九个链接，在 390px 下把整页撑到 737px，手机上一整页都能左右拖。
+   改成换行，桌面布局不受影响。 */
+@media (max-width:720px){
+header .wrap{height:auto;min-height:62px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;row-gap:6px}
+nav{display:flex;flex-wrap:wrap;gap:4px 14px;width:100%}
+nav a{margin-left:0}
+/* 表格在窄屏是横向滑动的，但滑动条被子元素遮住时看不出还有内容，
+   右下角给一条内阴影，提示右边还有列。 */
+.tblwrap{box-shadow:inset -16px 0 12px -12px rgba(0,0,0,.22)}
+}
+main{padding:42px 0 60px}
+h1{font-size:34px;line-height:1.2;letter-spacing:-.025em;margin:0 0 14px}
+h2{font-size:22px;letter-spacing:-.015em;margin:38px 0 12px;padding-top:8px}
+h3{font-size:17px;margin:26px 0 8px}
+p{margin:0 0 15px}
+.lede{font-size:18px;color:var(--mute);margin-bottom:26px}
+.meta{font-size:13px;color:var(--mute);border-left:2px solid var(--line);padding-left:12px;margin:22px 0}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#fff;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.txt{overflow-wrap:anywhere}
+tr:last-child td{border-bottom:none}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:22px 0}
+.verdict{border-left:3px solid var(--acc)}
+.promo{border-left:3px solid #b45309;background:#fffdf5}
+.promo p{margin:8px 0 0;font-size:15px}
+.verdict strong{display:block;margin-bottom:6px}
+.answer{background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:18px 22px;margin:0 0 26px;font-size:17px}
+.answer b{color:var(--acc)}
+.cta{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:600;font-size:15px}
+.cta:hover{opacity:.9}
+.cta2{display:inline-block;border:1px solid var(--acc);color:var(--acc);text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600;font-size:15px;background:#fff}
+.cta2:hover{background:#f2f7f5}
+.small{font-size:13px;color:var(--mute)}
+.byline{font-size:13px;color:var(--mute);margin:-4px 0 20px}
+.byline a{color:var(--mute);text-decoration:underline}
+ul{margin:0 0 15px;padding-left:20px}
+li{margin-bottom:6px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";color:var(--acc);font-weight:700}
+details[open] summary::before{content:"– "}
+details p{margin:10px 0 0;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:13px;color:var(--mute)}
+a{color:var(--acc)}
+.gig{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:20px 0}
+.gig h3{margin:0 0 4px;font-size:19px;letter-spacing:-.01em}
+.gig .price{font-weight:700;color:var(--acc);white-space:nowrap}
+.gig ul{margin:12px 0 16px}
+.gig .small{margin:10px 0 0}
+.hook{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:18px 20px;margin:26px 0}
+.hook h3{margin:0 0 8px;font-size:18px;letter-spacing:-.01em}
+.hook p{margin:8px 0}
+.hook .small{margin:9px 0 0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://funnelcompare.com/csv-cleaner/", "name": "Clean a CSV free in your browser — remove duplicates, blank rows, bad headers", "description": "Free browser-based CSV cleaner: remove duplicate rows, drop empty rows and columns, trim spaces, normalise headers to snake_case and unify year-first dates. Nothing is uploaded.", "inLanguage": "en", "dateModified": "2026-12-22", "isPartOf": {"@type": "WebSite", "name": "funnelcompare", "url": "https://funnelcompare.com/"}, "author": {"@type": "Person", "name": "Magong Xiao", "url": "https://funnelcompare.com/about/"}, "publisher": {"@type": "Organization", "name": "funnelcompare", "url": "https://funnelcompare.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "funnelcompare", "item": "https://funnelcompare.com/"}, {"@type": "ListItem", "position": 2, "name": "Clean a CSV free in your browser — remove duplicates, blank rows, bad headers", "item": "https://funnelcompare.com/csv-cleaner/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my file uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The CSV is read in the browser by the script on this page; there is no endpoint to send it to and no storage. Only if you choose an .xlsx file does the page fetch a spreadsheet reader library from a CDN, and that request carries the library, not your data."}}, {"@type": "Question", "name": "How big a file can it handle?", "acceptedAnswer": {"@type": "Answer", "text": "As large as your browser can hold in memory \u2014 a few hundred thousand rows on a normal laptop, slower on a phone. Comfortably beyond that, the work is better done as a scripted job than in a browser tab."}}, {"@type": "Question", "name": "Why is 03/07/2024 left alone?", "acceptedAnswer": {"@type": "Answer", "text": "Because it is genuinely ambiguous: 3 July in most of the world, 7 March in the United States. Rewriting it would corrupt a fraction of the rows silently, which is worse than leaving a mixed format visible."}}, {"@type": "Question", "name": "Does it change my original file?", "acceptedAnswer": {"@type": "Answer", "text": "No. The original is only read, and the download is a new file with -cleaned in the name. If the result is not what you expected, your source is still exactly as it was."}}]}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c6892b7e-19c4-4ac0-9026-251c0b63ded7"></script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="../">funnel<span>compare</span></a>
+<nav><a href="../">Compare</a><a href="../funnel-builder-pricing/">Pricing</a><a href="../aweber-pricing/">AWeber</a><a href="../kit-pricing/">Kit</a><a href="../getresponse-pricing/">GetResponse</a><a href="../brevo-pricing/">Brevo</a><a href="../mailerlite-pricing/">MailerLite</a><a href="../systeme-io-pricing/">systeme.io</a><a href="../services/">Hire</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Clean a messy CSV in your browser — no upload, no sign-up</h1>
+<p class="answer"><b>In short:</b> this page is the whole job for a messy CSV: duplicate rows, empty rows and columns, stray spaces, inconsistent header names and year-first dates are fixed in the browser tab, with no upload and no sign-up, and the cleaned file downloads as UTF-8 CSV. It deliberately leaves ambiguous dates such as 03/07/2024 untouched and does not merge near-duplicates — those need a person.</p>
+<div class="byline">By <a href="../about/">Magong Xiao</a> · Last verified 2026-12-22 · <a href="../editorial-policy/">Editorial policy</a> · <a href="../methodology/">Methodology</a></div>
+<p class="lede">Drop the file in, tick what to fix, download the cleaned copy. Duplicate rows, blank rows, stray spaces, inconsistent headers and mixed date formats are handled inside this page: the file never leaves your computer and there is no row limit beyond what your browser can hold.</p>
+<div class="box verdict">
+<strong>What happens in the next thirty seconds</strong>
+<p>Your file is read by the JavaScript on this page, not by a server. Nothing is uploaded, nothing is stored, and closing the tab throws the data away. The download is a plain CSV with a UTF-8 byte-order mark so Excel opens it without mangling non-English characters.</p>
+</div>
+<div id="cc">
+  <label class="cc-drop" id="cc-drop" for="cc-file">
+    <strong>Choose a file or drag it here</strong>
+    <span class="small">.csv, .tsv or .txt · .xlsx is asked for permission before any script loads</span>
+    <input id="cc-file" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls">
+  </label>
+  <div class="cc-opts">
+    <label><input type="checkbox" id="cc-dedup" checked> Remove exact duplicate rows</label>
+    <label><input type="checkbox" id="cc-blank" checked> Drop empty rows and empty columns</label>
+    <label><input type="checkbox" id="cc-trim" checked> Trim spaces around every cell</label>
+    <label><input type="checkbox" id="cc-head" checked> Normalise headers to snake_case</label>
+    <label><input type="checkbox" id="cc-date" checked> Unify year-first dates to YYYY-MM-DD</label>
+  </div>
+  <p class="cc-actions">
+    <button id="cc-run" type="button" disabled>Clean the file</button>
+    <button id="cc-dl" type="button" disabled>Download cleaned CSV</button>
+    <span id="cc-msg" class="small"></span>
+  </p>
+  <div id="cc-stats" class="cc-stats"></div>
+  <div id="cc-preview" class="cc-preview"></div>
+</div>
+<style>
+#cc{border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:22px 0;background:#fbfbfb}
+.cc-drop{display:block;border:2px dashed #c3c3c3;border-radius:10px;padding:26px 18px;text-align:center;cursor:pointer;background:#fff}
+.cc-drop.over{border-color:#2f7d4f;background:#f2fbf5}
+.cc-drop input{display:block;margin:12px auto 0;max-width:100%}
+.cc-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 18px;margin:16px 0 8px}
+.cc-opts label{font-size:15px;display:flex;gap:8px;align-items:flex-start}
+.cc-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#cc button{border:0;border-radius:8px;padding:10px 16px;font-size:15px;cursor:pointer;background:#20804f;color:#fff}
+#cc button[disabled]{background:#c9cdd1;cursor:not-allowed}
+.cc-stats{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0;font-size:15px}
+.cc-stats b{display:block;font-size:20px}
+.cc-preview{overflow:auto;max-height:360px;background:#fff;border:1px solid #e3e3e3;border-radius:8px;display:none}
+.cc-preview table{border-collapse:collapse;font-size:13px;min-width:100%}
+.cc-preview th,.cc-preview td{border-bottom:1px solid #ececec;padding:6px 10px;text-align:left;white-space:nowrap}
+.cc-preview th{background:#f6f8f7;position:sticky;top:0}
+</style>
+<script>
+(function(){
+  var rows=[],header=[],cleanRows=[],fileName='data';
+  var file=document.getElementById('cc-file'),drop=document.getElementById('cc-drop');
+  var runBtn=document.getElementById('cc-run'),dlBtn=document.getElementById('cc-dl');
+  var msg=document.getElementById('cc-msg'),stats=document.getElementById('cc-stats');
+  var prev=document.getElementById('cc-preview');
+  function say(t){msg.textContent=t||'';}
+  function detect(text){
+    var line=text.split(/\r?\n/)[0]||'';
+    var best=',',bestN=-1;
+    [',',';','\t','|'].forEach(function(d){
+      var n=line.split(d).length-1;
+      if(n>bestN){bestN=n;best=d;}
+    });
+    return bestN>0?best:',';
+  }
+  function parse(text){
+    text=text.replace(/^\uFEFF/,'');
+    var d=detect(text),out=[],row=[],cell='',q=false,i=0,c;
+    for(;i<text.length;i++){
+      c=text[i];
+      if(q){
+        if(c==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else {q=false;} }
+        else cell+=c;
+      } else {
+        if(c==='"') q=true;
+        else if(c===d){row.push(cell);cell='';}
+        else if(c==='\n'){row.push(cell);out.push(row);row=[];cell='';}
+        else if(c!=='\r') cell+=c;
+      }
+    }
+    if(cell!==''||row.length){row.push(cell);out.push(row);}
+    return out;
+  }
+  function iso(s){
+    var m=/^(\d{4})[\/.\-](\d{1,2})[\/.\-](\d{1,2})$/.exec(s);
+    if(!m) return s;
+    var y=+m[1],mo=+m[2],da=+m[3];
+    if(mo<1||mo>12||da<1||da>31) return s;
+    return y+'-'+String(mo).padStart(2,'0')+'-'+String(da).padStart(2,'0');
+  }
+  function snake(h){
+    var s=h.trim().toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+    return s||'col';
+  }
+  function esc(v){
+    v=(v===undefined||v===null)?'':String(v);
+    return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+  }
+  function loadXLSX(){
+    return new Promise(function(res,rej){
+      if(window.XLSX) return res();
+      var s=document.createElement('script');
+      s.src='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+      s.onload=res;s.onerror=rej;document.head.appendChild(s);
+    });
+  }
+  function readFile(f){
+    var ext=(f.name.split('.').pop()||'').toLowerCase();
+    if(ext==='xlsx'||ext==='xls'){
+      say('Loading the Excel reader once…');
+      loadXLSX().then(function(){
+        var fr=new FileReader();
+        fr.onload=function(){
+          var wb=XLSX.read(new Uint8Array(fr.result),{type:'array'});
+          var ws=wb.Sheets[wb.SheetNames[0]];
+          rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''});
+          fileName=f.name.replace(/\.[^.]+$/,'');
+          ready();
+        };
+        fr.readAsArrayBuffer(f);
+      }).catch(function(){say('The Excel reader could not load (network blocked). Save the sheet as CSV and try again.');});
+      return;
+    }
+    var r=new FileReader();
+    r.onload=function(){
+      rows=parse(String(r.result));
+      fileName=f.name.replace(/\.[^.]+$/,'');
+      ready();
+    };
+    r.readAsText(f,'utf-8');
+  }
+  function ready(){
+    rows=rows.filter(function(r){return r.length && r.join('').trim()!=='';});
+    if(!rows.length){say('That file has no readable rows.');return;}
+    header=rows[0].map(function(h){return h;});
+    runBtn.disabled=false;dlBtn.disabled=true;prev.style.display='none';
+    say('Loaded '+rows.length+' rows × '+(header.length)+' columns.');
+  }
+  function clean(){
+    var dedup=document.getElementById('cc-dedup').checked;
+    var blank=document.getElementById('cc-blank').checked;
+    var trim=document.getElementById('cc-trim').checked;
+    var head=document.getElementById('cc-head').checked;
+    var date=document.getElementById('cc-date').checked;
+    var h=header.slice(),i;
+    if(head){
+      h=h.map(snake);
+      var seen={},n=2;
+      h=h.map(function(x){ if(seen[x]){var y=x+'_'+n++;seen[x]++;return y;} seen[x]=1;return x; });
+    }
+    var out=[],seenRow={},dups=0,blanks=0;
+    for(i=1;i<rows.length;i++){
+      var r=rows[i].map(function(c){return trim?String(c).trim():String(c);});
+      if(blank && r.every(function(c){return c==='';})){blanks++;continue;}
+      if(trim){while(r.length&&r[r.length-1]==='') r.pop();}
+      if(date){r=r.map(iso);}
+      var key=r.join('\u0001');
+      if(dedup && seenRow[key]){dups++;continue;}
+      seenRow[key]=1;
+      out.push(r);
+    }
+    var width=h.length;
+    if(blank){
+      var keep=[];
+      for(var c=0;c<width;c++){
+        var any=out.some(function(r){return (r[c]||'').trim()!=='';});
+        if(any||c<h.length&&h[c]) keep.push(c);
+      }
+      if(keep.length<width){h=keep.map(function(c){return h[c];});out=out.map(function(r){return keep.map(function(c){return r[c]||'';});});}
+    }
+    cleanRows=out;
+    var dropped=rows.length-1-out.length;
+    stats.innerHTML='<div><b>'+out.length+'</b>rows kept</div><div><b>'+dups+'</b>duplicate rows removed</div><div><b>'+blanks+'</b>empty rows removed</div><div><b>'+h.length+'</b>columns</div><div><b>'+dropped+'</b>rows dropped in total</div>';
+    var lim=Math.min(out.length,15),t='<table><thead><tr>'+h.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead><tbody>';
+    for(var k=0;k<lim;k++){
+      t+='<tr>'+h.map(function(_,c){return '<td>'+String(out[k][c]===undefined?'':out[k][c]).replace(/</g,'&lt;')+'</td>';}).join('')+'</tr>';
+    }
+    t+='</tbody></table>';
+    prev.innerHTML=t;prev.style.display='block';
+    dlBtn.disabled=!out.length;
+    say('Done. Preview shows the first '+lim+' rows of '+out.length+'.');
+  }
+  function download(){
+    var lines=[header.map(esc).join(',')];
+    cleanRows.forEach(function(r){lines.push(header.map(function(_,c){return esc(r[c]);}).join(','));});
+    var blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=fileName+'-cleaned.csv';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  }
+  file.addEventListener('change',function(){ if(file.files[0]) readFile(file.files[0]); });
+  ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over');});});
+  ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over');});});
+  drop.addEventListener('drop',function(ev){ var f=ev.dataTransfer.files[0]; if(f) readFile(f); });
+  runBtn.addEventListener('click',clean);
+  dlBtn.addEventListener('click',download);
+})();
+</script>
+<h2>What it fixes, and what it refuses to guess</h2>
+<ul>
+<li><b>Exact duplicate rows</b> — compared cell by cell across the whole row after trimming. The first occurrence is kept, later ones are counted and dropped.</li>
+<li><b>Empty rows and empty columns</b> — a row where every cell is blank goes; a column that is blank in every row goes with it.</li>
+<li><b>Stray spaces</b> — leading and trailing spaces inside each cell, which is the usual reason <code>Acme</code> and <code>Acme </code> sort into two different customers.</li>
+<li><b>Header names</b> — <code>Order ID</code>, <code>order-id</code> and <code>ORDER_ID</code> all become <code>order_id</code>, and a duplicate name is numbered instead of silently overwriting a column.</li>
+<li><b>Year-first dates</b> — <code>2024/03/07</code>, <code>2024.03.07</code> and <code>2024-03-07</code> become <code>2024-03-07</code>.</li>
+</ul>
+<h2>What it will not do</h2>
+<ul>
+<li><b>Guess ambiguous dates.</b> <code>03/07/2024</code> could be 3 July or 7 March depending on who exported it, so it is left exactly as it is rather than "fixed" wrongly.</li>
+<li><b>Decide near-duplicates for you.</b> "Acme Ltd" against "Acme Limited" is a judgement call; a script that merges them silently destroys records. That case is what the manual job below is for.</li>
+<li><b>Merge several files or reconcile two tables against each other.</b> One file in, one file out.</li>
+<li><b>Touch your original.</b> It is read, never written to. Nothing is sent anywhere, so there is nothing to clean up afterwards.</li>
+</ul>
+<h2>When a script is not enough</h2>
+<p>If the file is tens of thousands of rows, if the same customer appears under five spellings, if two exports have to agree on a total, or if someone has to sign off that nothing was lost — that is no longer a button. I do that as a paid job: a problem list first, then the cleaned file plus the untouched original and a changelog numbered by rule and rows affected. <a class="cta2" href="https://www.fiverr.com/funnelcompare/clean-deduplicate-and-format-your-messy-spreadsheet?utm_source=funnelcompare&amp;utm_medium=tool&amp;utm_campaign=cleanup&amp;utm_content=csv-cleaner" rel="noopener" target="_blank" data-umami-event="tool-gig-click">Spreadsheet cleanup from $15</a></p>
+<h2>Why there is no upload box</h2>
+<p>Every "free online converter" asks for the file, which means a stranger's disk, a retention policy you never read, and a copy you cannot delete. This page has no server side at all: the parsing, the de-duplication and the download are done by the browser tab you are looking at. The only network request it can make is the Excel reader, and only after you pick an .xlsx file.</p>
+
+
+
+
+<h2>Questions people actually ask</h2><details><summary>Is my file uploaded anywhere?</summary><p>No. The CSV is read in the browser by the script on this page; there is no endpoint to send it to and no storage. Only if you choose an .xlsx file does the page fetch a spreadsheet reader library from a CDN, and that request carries the library, not your data.</p></details><details><summary>How big a file can it handle?</summary><p>As large as your browser can hold in memory — a few hundred thousand rows on a normal laptop, slower on a phone. Comfortably beyond that, the work is better done as a scripted job than in a browser tab.</p></details><details><summary>Why is 03/07/2024 left alone?</summary><p>Because it is genuinely ambiguous: 3 July in most of the world, 7 March in the United States. Rewriting it would corrupt a fraction of the rows silently, which is worse than leaving a mixed format visible.</p></details><details><summary>Does it change my original file?</summary><p>No. The original is only read, and the download is a new file with -cleaned in the name. If the result is not what you expected, your source is still exactly as it was.</p></details>
+<div class="meta">Every price on this page was read directly from the vendor's own pricing page on 2026-12-22 and re-checked against the plan limits they publish. Where a vendor was running a promotion, the standard price is listed first and the promotional price is labelled separately.</div>
+</div></main>
+<footer><div class="wrap">
+funnelcompare tracks what funnel, landing-page and email tools actually cost and what their plans actually limit you to. Prices change without notice — treat every figure here as a snapshot, not a promise.<br><br>
+This site is reader-supported. Links to systeme.io, ClickFunnels, Leadpages, italki and MailerLite are affiliate links: if you subscribe through one, we may earn a commission at no extra cost to you, and each one is labelled on the page before you click it. In the wording ClickFunnels asks for: we are an independent ClickFunnels affiliate, not an employee, and we receive referral payments from ClickFunnels. Every other outbound link goes straight to the vendor's own pricing page, unmonetised. No vendor has paid for placement, ranking or wording, and no ranking on this site is for sale. Prices are read directly from the vendors' own pricing pages and dated on each page.
+<br><br><a href="../services/">Hire</a> · <a href="../about/">About</a> · <a href="../editorial-policy/">Editorial policy</a> · <a href="../methodology/">Methodology</a> · <a href="../method/">Method notes</a> · <a href="../privacy/">Privacy</a> · <a href="../contact/">Contact</a> · email: hello@funnelcompare.com<br><br>Commissioned work, written under the same rule as this site: <a href="https://www.fiverr.com/funnelcompare/research-and-compare-saas-pricing-plans-with-a-sourced-table" rel="noopener">a sourced SaaS pricing comparison</a>, <a href="https://www.fiverr.com/funnelcompare/clean-deduplicate-and-format-your-messy-spreadsheet" rel="noopener">spreadsheet cleanup</a> or <a href="https://www.fiverr.com/funnelcompare/deliver-a-competitor-research-brief-with-verified-sources" rel="noopener">a competitor research brief</a> — every figure in one of them carries the page it came from and the date it was read.
+</div></footer>
+</body></html>

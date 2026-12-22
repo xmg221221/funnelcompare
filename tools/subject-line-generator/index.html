@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free subject line generator (with length and spam check)</title><meta name="description" content="Generate 12 email subject lines from one topic, with character length and spam-trigger checks. Runs in your browser, no signup.">
+<link rel="canonical" href="https://funnelcompare.com/tools/subject-line-generator"><meta name="robots" content="index,follow">
+<meta property="og:title" content="Free subject line generator (with length and spam check)"><meta property="og:description" content="Generate 12 email subject lines from one topic, with character length and spam-trigger checks. Runs in your browser, no signup."><meta property="og:type" content="website">
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:#14161a;background:#fff}.wrap{max-width:900px;margin:0 auto;padding:0 20px}header{border-bottom:1px solid #e8eaed;background:#fff;position:sticky;top:0;z-index:5}header .wrap{display:flex;align-items:center;gap:24px;height:60px}.logo{font-weight:700;font-size:18px;text-decoration:none;color:#14161a;letter-spacing:-.02em}nav a{margin-right:16px;color:#5b6470;text-decoration:none;font-size:14px}nav a:hover{color:#14161a}h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:32px 0 12px}h2{font-size:22px;margin:36px 0 12px;letter-spacing:-.01em}h3{font-size:17px;margin:24px 0 8px}p{color:#2b3038}small,.muted{color:#6b7280}.lede{font-size:18px;color:#4a5260}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #eceef1;vertical-align:top}th{background:#f7f8fa;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#5b6470}.cta{display:block;background:#111827;color:#fff;text-decoration:none;padding:14px 18px;border-radius:10px;font-weight:600;margin:22px 0;text-align:center}.cta small{color:#c7ccd4;font-weight:400;display:block;margin-top:4px}.card{border:1px solid #e8eaed;border-radius:12px;padding:18px 20px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}.tag{display:inline-block;background:#eef2ff;color:#3730a3;font-size:12px;padding:3px 9px;border-radius:99px;font-weight:600}footer{border-top:1px solid #e8eaed;margin-top:60px;padding:28px 0;color:#6b7280;font-size:14px}textarea,input{width:100%;padding:11px 12px;border:1px solid #d9dde2;border-radius:8px;font:inherit}button{background:#111827;color:#fff;border:0;border-radius:8px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}ul{padding-left:20px}li{margin:6px 0}.badge{font-weight:700;color:#047857}</style>
+</head><body>
+<header><div class="wrap"><a class="logo" href="/">FunnelCompare</a><nav>
+<a href="/compare/">Compare</a><a href="/best/">Best by use case</a><a href="/tools/subject-line-generator">Free tools</a><a href="/about">About</a>
+</nav></div></header><main class="wrap"><h1>Subject line generator</h1>
+<p class="lede">Type what your email is about. You get 12 subject lines with a length and spam-risk check — all in your browser, nothing is uploaded.</p>
+<div class="card">
+<label for="topic"><strong>What is the email about?</strong></label>
+<input id="topic" placeholder="e.g. new winter collection for our candle shop" autocomplete="off">
+<p><button id="go">Generate</button></p>
+<p class="muted">Length target: 30–50 characters. Mobile inboxes cut around 40.</p>
+</div>
+<div id="out"></div>
+<a class="cta" href="https://www.mailerlite.com/?linkId=lp_170762&amp;sourceId=funnelcompare&amp;tenantId=mailerlite&amp;utm_source=funnelcompare&amp;utm_medium=cta&amp;utm_campaign=aff-mailerlite" rel="nofollow sponsored" target="_blank">Try MailerLite free (1,000 subscribers, no card)<small>Our pick for best value under 5,000 subscribers</small></a>
+<h2>How to use these</h2><p>The highest-open subject lines are specific and short: one concrete noun, one benefit, no hype. Anything over 60 characters gets truncated on iPhone and Android, which costs you clicks even when the line is good. The spam score below flags classic triggers (ALL CAPS, "free!!!", "act now") that filters and readers both punish.</p><script>
+const T=[
+ t=>`${t} — worth a look?`,
+ t=>`A quick note about ${t}`,
+ t=>`${t}: 3 things you should know`,
+ t=>`We changed something about ${t}`,
+ t=>`Yes, ${t} can be simpler`,
+ t=>`${t} — inside, in 60 seconds`,
+ t=>`What nobody tells you about ${t}`,
+ t=>`${t}? here is the short version`,
+ t=>`Save this: ${t}`,
+ t=>`One idea for ${t}`,
+ t=>`${t} — before you decide`,
+ t=>`Still thinking about ${t}?`
+];
+const SPAM=[/free!{2,}/i,/act now/i,/\b(guarantee|guaranteed)\b/i,/\$\$\$/,/\b(urgent|last chance)\b/i,/all caps/];
+function score(s){
+  const len=s.length; let notes=[];
+  if(len<=40) notes.push(['ok','fits mobile inbox']); else if(len<=60) notes.push(['warn','may be cut on small screens']); else notes.push(['bad','will be truncated']);
+  const caps=(s.match(/[A-Z]/g)||[]).length;
+  if(caps>8 && caps/len>0.5) notes.push(['warn','too much uppercase']);
+  const hits=SPAM.filter(r=>r.test(s)).length;
+  notes.push(hits?['bad',hits+' spam trigger(s)']:['ok','no spam triggers']);
+  return notes;
+}
+document.getElementById('go').onclick=()=>{
+  const t=document.getElementById('topic').value.trim()||'your list';
+  const out=document.getElementById('out');
+  out.innerHTML='<h2>12 subject lines</h2>'+T.map(f=>{
+    const s=f(t); const ns=score(s);
+    return '<div class="card"><p style="margin:0 0 6px"><strong>'+s.replace(/</g,'&lt;')+'</strong></p><p class="muted" style="margin:0">'+s.length+' chars · '+ns.map(n=>n[1]).join(' · ')+'</p></div>';
+  }).join('');
+};
+</script></main><footer><div class="wrap">
+<p><strong>FunnelCompare</strong> — independent comparisons of email marketing and funnel software. Some links on this site are affiliate links; we may earn a commission at no extra cost to you. We do not accept payment for rankings.</p>
+<p><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/compare/">All comparisons</a> · <a href="/best/">Best by use case</a></p>
+</div></footer></body></html>

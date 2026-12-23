@@ -20,6 +20,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import date
 
 BASE = "https://funnelcompare.com"
 SITE_URL = BASE + "/"
@@ -90,8 +91,15 @@ def remaining_quota():
 
 
 if "--all" in sys.argv:
-    print("submitting every sitemap URL (manual run)")
-    targets = list(all_urls)
+    # A fixed order would keep resubmitting the same head of the list: Bing takes
+    # at most `quota` URLs a day, so targets[:quota] never reaches the tail.
+    # Rotate by day-of-year so repeated runs walk the whole sitemap.
+    offset = date.today().toordinal() % len(all_urls)
+    targets = all_urls[offset:] + all_urls[:offset]
+    print(
+        "submitting every sitemap URL (manual run), rotated by %d so repeated "
+        "runs cover the tail of the list" % offset
+    )
 else:
     changed = changed_urls()
     if changed is None:

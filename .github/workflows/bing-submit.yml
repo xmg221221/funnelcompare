@@ -3,6 +3,10 @@ name: bing-submit
 on:
   push:
     branches: [main]
+  # Weekly full pass: Bing accepts only ~40 URLs a day, so the whole 60-page
+  # sitemap takes two weekly runs to walk through (the script rotates by date).
+  schedule:
+    - cron: "0 3 * * 1"
   workflow_dispatch:
     inputs:
       all:
@@ -26,4 +30,4 @@ jobs:
       - name: Submit sitemap URLs to Bing URL Submission API
         env:
           BING_API_KEY: ${{ secrets.BING_API_KEY }}
-        run: python _pipeline/bing_submit.py ${{ inputs.all && '--all' || '' }}
+        run: python _pipeline/bing_submit.py ${{ (github.event_name == 'schedule' || inputs.all) && '--all' || '' }}

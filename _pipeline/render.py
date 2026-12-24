@@ -3848,6 +3848,23 @@ for _c in PAIR_DEFS:
     ANSWER[_c["slug"]] = _c["answer"]
 
 
+# 手写页：HTML 由外部直接提交进仓库（不经 render 模板），render 不覆盖它们，
+# 但必须登记进 sitemap 与 llms.txt，否则 page/loc 数量对不上、这两页也无法被收录。
+# 2026-12-24：这两个页面随 12-23 的外部提交进来，当时 sitemap 仍是 60 条，校验因此是红的。
+STATIC_PAGES = [
+    (
+        "store-website-templates/",
+        "Store website templates",
+        "Three ready-to-edit store templates — coffee shop, photo studio, gym — one HTML file each for $19, no page-builder subscription.",
+    ),
+    (
+        "compare/email-marketing-real-pricing/",
+        "Email marketing real prices",
+        "Hand-checked list prices, free-tier limits, refund windows and transaction fees for six email tools, each figure stamped with the date it was read.",
+    ),
+]
+
+
 def write_sitemap():
     base = SITE
     urls = "".join(
@@ -3855,6 +3872,11 @@ def write_sitemap():
         f"<changefreq>weekly</changefreq>"
         f"<priority>{'1.0' if not slug else '0.8'}</priority></url>"
         for slug, _ in PAGES
+    )
+    urls += "".join(
+        f"<url><loc>{base}/{slug}</loc><lastmod>{CAPTURED}</lastmod>"
+        f"<changefreq>weekly</changefreq><priority>0.8</priority></url>"
+        for slug, _, _ in STATIC_PAGES
     )
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
@@ -3899,6 +3921,8 @@ def write_extras():
             continue
         desc = re.sub(r"<[^>]+>", "", ANSWER.get(slug, "")).replace("In short:", "").strip()
         head.append(f"- [{page_label(slug)}]({SITE}/{slug}): {desc}")
+    for slug, label, desc in STATIC_PAGES:
+        head.append(f"- [{label}]({SITE}/{slug}): {desc}")
     with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(head) + "\n")
     print("wrote llms.txt + data/plans.json")

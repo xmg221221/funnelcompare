@@ -34,7 +34,10 @@ for p in pages:
     # 2026-12-22 起明确豁免，不为过检查而硬塞一个联盟按钮。
     # csv-cleaner 是免费工具页，不是比价页：它卖的是"自己动手"，页尾只承接
     # 超出工具能力的清洗单。给它挂一个联盟按钮会自相矛盾，因此豁免。
-    NO_AFF_PAGE = {"services", "editorial-policy", "methodology", "omnisend-pricing", "csv-cleaner"}
+    # store-website-templates/ 卖的是本站自己的模板（$19 一次买断），页面上没有也不该有
+    # 厂商联盟链接——和 services/ 同一条理由，因此豁免 sponsored 检查。
+    NO_AFF_PAGE = {"services", "editorial-policy", "methodology", "omnisend-pricing", "csv-cleaner",
+                   "store-website-templates"}
     if p not in NO_AFF_PAGE and 'rel="sponsored nofollow noopener"' not in h:
         fail.append((slug, "no sponsored link"))
     # 只抓"模板/字段没渲染出来"的形态，不抓英文单词。

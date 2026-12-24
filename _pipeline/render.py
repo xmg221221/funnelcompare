@@ -148,6 +148,37 @@ def mailerlite_related(slug):
             f'{money(ml["price_monthly"])} at {ml["subscribers"]:,} subscribers with '
             f'{ml["emails_per_month"]:,} sends, against the numbers above.</p>')
 
+
+# Leadpages 已批（PartnerStack，2026-12-04），但它的联盟按钮不该铺满全站：
+# 已经主 CTA 带它的页面有 leadpages-pricing 与四个 leadpages-vs-*，
+# 次选带它的有 systeme-io-vs-leadpages 与 clickfunnels-vs-leadpages。
+# 这里只补"按页价选型"这一条增量入口，而且只挂真正在比落地页价格的那一页。
+# 事件名与 MailerLite 的 aff-cta 分开（aff-inline / medium=inline），
+# 否则两个联盟的点击在 Umami 里糊成一条，分不出是哪个产品出的单。
+LP_INLINE = {"funnel-builder-pricing/"}
+
+
+def leadpages_inline(slug):
+    s = slug.strip("/")
+    key = s + "/" if s else ""
+    if key not in LP_INLINE:
+        return ""
+    lp = P["leadpages"]["plans"]
+    href = aff_href("leadpages", slug, "inline")
+    return (f'<p class="small" style="margin:26px 0 0">'
+            f'<strong>If the page itself is the product.</strong> Leadpages bills '
+            f'{money(lp[0]["price_monthly"])} / {money(lp[1]["price_monthly"])} / '
+            f'{money(lp[2]["price_monthly"])} / {money(lp[3]["price_monthly"])} a month. '
+            f'The {money(lp[0]["price_monthly"])} Publishing tier covers {lp[0]["pages"]} pages '
+            f'and {lp[0]["custom_domains"]} custom domain, and it has no split testing at all — '
+            f'manual tests start on Grow at {money(lp[2]["price_monthly"])}, automated testing on '
+            f'Optimize at {money(lp[3]["price_monthly"])}. '
+            f'<a href="{href}" rel="sponsored nofollow noopener" target="_blank" '
+            f'data-umami-event="aff-inline" data-umami-event-product="leadpages" '
+            f'data-umami-event-page="{s}">See Leadpages\' current plans</a> '
+            f'<span class="small">(affiliate link, same price for you)</span></p>')
+
+
 CSS = """
 :root{--ink:#14161a;--mute:#5c6470;--line:#e3e6ec;--acc:#0b6b4f;--bg:#fbfbfa}
 *{box-sizing:border-box}
@@ -565,6 +596,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
     rel = "" if not slug else "../"
     home = rel or "."
     body = body + mailerlite_related(slug)
+    body = body + leadpages_inline(slug)
     body = body.replace('href="/', 'href="' + rel)
     # 署名行：谁写的、哪天核对的、政策页在哪。审核方（联盟/品牌）与读者最先看这一行。
     stamp = verified or CAPTURED

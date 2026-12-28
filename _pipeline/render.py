@@ -3124,6 +3124,11 @@ def page_services():
 <p>Three finished single-page websites — coffee shop, photo studio, gym — each one plain HTML+CSS file, mobile-ready, no build step and no server. Change the name, phone, address and prices, upload to any static host, done. Instant download on Gumroad; live preview at <a href="https://xmg221221.github.io/site-samples/" rel="noopener" target="_blank">xmg221221.github.io/site-samples</a>.</p>
 <a class="cta2" href="https://storetemplates.gumroad.com/l/store-templates-3in1" rel="noopener" target="_blank">Get the template pack on Gumroad</a>
 </div>
+<div class="gig">
+<h3>5. Email Tool Pricing Watch — <span class="price">$9/month</span></h3>
+<p>Every Monday: the verified pricing table for MailerLite, AWeber, Systeme.io, GetResponse, Brevo and Kit — monthly and annual lowest prices, free-plan limits, refund windows and transaction fees, each figure read from the vendor's own pricing page with capture date and URL, as CSV plus a one-page summary of what changed. Anything a vendor does not publish is marked "not published", never estimated.</p>
+<a class="cta2" href="https://storetemplates.gumroad.com/l/bsmwai" rel="noopener" target="_blank">Subscribe on Gumroad</a>
+</div>
 <h2>How the order actually runs</h2>
 <ul>
 <li><b>Pick the tier on the Gig page.</b> Each tier states how many tools or rows, the delivery date and the revisions included, before payment.</li>

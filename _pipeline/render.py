@@ -3118,6 +3118,11 @@ def page_services():
 </ul>
 <a class="cta2" href="{gig_c}" rel="noopener" target="_blank">See the tiers and order the brief</a>
 </div>
+<div class="gig">
+<h3>4. Three store website templates — <span class="price">$19 one-time</span></h3>
+<p>Three finished single-page websites — coffee shop, photo studio, gym — each one plain HTML+CSS file, mobile-ready, no build step and no server. Change the name, phone, address and prices, upload to any static host, done. Instant download on Gumroad; live preview at <a href="https://xmg221221.github.io/site-samples/" rel="noopener" target="_blank">xmg221221.github.io/site-samples</a>.</p>
+<a class="cta2" href="https://storetemplates.gumroad.com/l/store-templates-3in1" rel="noopener" target="_blank">Get the template pack on Gumroad</a>
+</div>
 <h2>How the order actually runs</h2>
 <ul>
 <li><b>Pick the tier on the Gig page.</b> Each tier states how many tools or rows, the delivery date and the revisions included, before payment.</li>

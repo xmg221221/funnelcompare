@@ -526,7 +526,7 @@ def service_hook(slug):
     return f"""
 <div class="hook">
 <h3>{look} I build the same table for your own shortlist.</h3>
-<p>Three days, sourced row by row: monthly vs annual, seats, caps, overage, and the vendor link behind every cell. From $30 on Fiverr, or send the list and I will scope it first.</p>
+<p>Three days, sourced row by row: monthly vs annual, seats, caps, overage, and the vendor link behind every cell. From $20 on Fiverr, or send the list and I will scope it first.</p>
 <p class="small"><a class="cta2" href="{gig}" rel="noopener" target="_blank" data-umami-event="hook-gig-click" data-umami-event-page="{s}">See tiers and order the comparison</a> &nbsp;·&nbsp; <a href="mailto:hello@funnelcompare.com?subject=Pricing%20table%20for%20my%20shortlist" data-umami-event="hook-list-mail" data-umami-event-page="{s}">send your list</a></p>
 <p class="small">Run a newsletter or community for SaaS buyers? I can give your audience a co-branded version of this table — your logo, your link — and pay 30% of any order that comes through it. <a href="mailto:hello@funnelcompare.com?subject=Data%20partnership" data-umami-event="hook-partner-mail" data-umami-event-page="{s}">Say hello</a>.</p>
 </div>
@@ -3083,10 +3083,10 @@ def page_services():
 <p class="lede">The rule that makes the price pages here usable — every figure carries the page it came from and the date it was read — is what these three jobs sell. The price and the delivery date are fixed before work starts.</p>
 <div class="box verdict">
 <strong>Start with the one that matches what you already have</strong>
-<p>A list of tools and no time to read twenty pricing pages: the comparison. A file that stopped being usable: the cleanup. A market you are about to enter: the brief. Each one is priced from $30, $15 and $40 on Fiverr, and each Gig page states its tiers, delivery date and revision count before you pay.</p>
+<p>A list of tools and no time to read twenty pricing pages: the comparison. A file that stopped being usable: the cleanup. A market you are about to enter: the brief. Each one is priced from $20, $15 and $25 on Fiverr, and each Gig page states its tiers, delivery date and revision count before you pay.</p>
 </div>
 <div class="gig">
-<h3>1. Sourced SaaS pricing comparison — <span class="price">from $30</span></h3>
+<h3>1. Sourced SaaS pricing comparison — <span class="price">from $20</span></h3>
 <p>You name the tools or the category; you get one table where every vendor sits in the same shape: monthly cost, what each tier actually allows, seats included, overage rate, and the pricing page each cell came from with the date it was read. Five tools on the entry tier, twelve on the middle one, twenty plus a written brief at the top.</p>
 <ul>
 <li>One set of columns for every vendor — no "contact us" left standing in for a price</li>
@@ -3108,7 +3108,7 @@ def page_services():
 <a class="cta2" href="{gig_b}" rel="noopener" target="_blank">See the tiers and order the cleanup</a>
 </div>
 <div class="gig">
-<h3>3. Competitor research brief with verified sources — <span class="price">from $40</span></h3>
+<h3>3. Competitor research brief with verified sources — <span class="price">from $25</span></h3>
 <p>Three to eight competitors, and a brief where every claim opens. Positioning, pricing, channels, and the weak spot each one is defending.</p>
 <ul>
 <li>Per competitor: what they sell, who they sell it to, what each tier costs, where they advertise, what they refuse to publish</li>
@@ -3133,7 +3133,7 @@ def page_services():
 <p>Most of what people ask for is already on the site at no cost: <a href="/funnel-builder-pricing/">the funnel builder table</a>, <a href="/mailerlite-pricing/">MailerLite's real tiers</a>, <a href="/cheapest-email-marketing-tool/">the cheapest email tool</a>, and <a href="/method/">how every figure is gathered</a>. Buy the commissioned version only when the list is yours, not mine, or when the deadline is.</p>
 """
     return layout("services/", "Commissioned work — sourced pricing comparison, spreadsheet cleanup, competitor brief",
-                  "Three jobs available for a fee: a sourced SaaS pricing table from $30, spreadsheet cleanup from $15, a competitor brief with verified sources from $40. Scope and date fixed before work starts.",
+                  "Three jobs available for a fee: a sourced SaaS pricing table from $20, spreadsheet cleanup from $15, a competitor brief with verified sources from $25. Scope and date fixed before work starts.",
                   body, faqs, product="systeme", cta=False)
 
 
@@ -3872,7 +3872,7 @@ ANSWER = {
         "and read date, re-checked every Monday, and printed as absent rather than estimated when the vendor's page does not state it. Custom quotes, "
         "regional pricing and deliverability are deliberately out of scope.",
     "contact/": "<b>In short:</b> one form, one inbox, read by the person who writes the pages — a correction, a price that moved, or a tool worth adding goes straight there.",
-    "services/": "<b>In short:</b> three jobs can be commissioned through Fiverr: a sourced SaaS pricing comparison from $30, a spreadsheet cleanup from $15, and a competitor brief with verified sources from $40. The price, the scope and the date are fixed before work starts, and payment is held until you accept delivery.",
+    "services/": "<b>In short:</b> three jobs can be commissioned through Fiverr: a sourced SaaS pricing comparison from $20, a spreadsheet cleanup from $15, and a competitor brief with verified sources from $25. The price, the scope and the date are fixed before work starts, and payment is held until you accept delivery.",
     "csv-cleaner/": "<b>In short:</b> this page is the whole job for a messy CSV: duplicate rows, empty rows and columns, stray spaces, inconsistent header names and year-first dates are fixed in the browser tab, with no upload and no sign-up, and the cleaned file downloads as UTF-8 CSV. It deliberately leaves ambiguous dates such as 03/07/2024 untouched and does not merge near-duplicates — those need a person.",
 }
 

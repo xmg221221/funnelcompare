@@ -55,7 +55,8 @@ SERVICES = (
     '<a href="https://www.fiverr.com/funnelcompare/research-and-compare-saas-pricing-plans-with-a-sourced-table" rel="noopener">a sourced SaaS pricing comparison</a>, '
     '<a href="https://www.fiverr.com/funnelcompare/clean-deduplicate-and-format-your-messy-spreadsheet" rel="noopener">spreadsheet cleanup</a> or '
     '<a href="https://www.fiverr.com/funnelcompare/deliver-a-competitor-research-brief-with-verified-sources" rel="noopener">a competitor research brief</a>'
-    " — every figure in one of them carries the page it came from and the date it was read."
+    " — every figure in one of them carries the page it came from and the date it was read. "
+    'Or skip the subscription entirely: <a href="/store-website-templates/">three ready-to-edit store website templates for $19</a>.' 
 )
 
 ABOUT_SERVICES = """<h2>Commissioned work</h2>

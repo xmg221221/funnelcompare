@@ -59,6 +59,18 @@ SERVICES = (
     'Or skip the subscription entirely: <a href="/store-website-templates/">three ready-to-edit store website templates for $19</a>.' 
 )
 
+# services 页专用页脚：直营版（Fiverr 账号已停用，该页不再挂 Fiverr 链接；
+# 其他页面页脚暂保持原样，避免牵动冻结观察页与全站文案）
+SERVICES_DIRECT = (
+    '<br><br>Commissioned work, written under the same rule as this site: '
+    '<a href="/services/">a competitor pricing teardown</a>, '
+    '<a href="/services/">a China supplier shortlist report</a> or '
+    '<a href="/services/">spreadsheet cleanup</a>'
+    " — every figure in one of them carries the page it came from and the date it was read. "
+    'Order by email: <a href="mailto:hello@funnelcompare.com">hello@funnelcompare.com</a>. '
+    'Or skip the subscription entirely: <a href="/store-website-templates/">three ready-to-edit store website templates for $19</a>.'
+)
+
 ABOUT_SERVICES = """<h2>Commissioned work</h2>
 <p>Three things on this site are done for a fee as well as for free: turning a set of published price sheets into one comparable table, cleaning an export that has stopped being usable, and assembling a competitor brief where every claim still carries a link. They run through Fiverr, so the scope, the price and the delivery date are fixed before work starts and a cancellation is refunded under Fiverr's own terms.</p>
 <ul>
@@ -647,7 +659,7 @@ def layout(slug, title, desc, body, faqs=None, canonical_base=SITE, product="sys
 <footer><div class="wrap">
 funnelcompare tracks what funnel, landing-page and email tools actually cost and what their plans actually limit you to. Prices change without notice — treat every figure here as a snapshot, not a promise.<br><br>
 This site is reader-supported. Links to systeme.io, ClickFunnels, Leadpages, italki and MailerLite are affiliate links: if you subscribe through one, we may earn a commission at no extra cost to you, and each one is labelled on the page before you click it. In the wording ClickFunnels asks for: we are an independent ClickFunnels affiliate, not an employee, and we receive referral payments from ClickFunnels. Every other outbound link goes straight to the vendor's own pricing page, unmonetised. No vendor has paid for placement, ranking or wording, and no ranking on this site is for sale. Prices are read directly from the vendors' own pricing pages and dated on each page.
-<br><br><a href="{rel}services/">Hire</a> · <a href="{rel}about/">About</a> · <a href="{rel}editorial-policy/">Editorial policy</a> · <a href="{rel}methodology/">Methodology</a> · <a href="{rel}method/">Method notes</a> · <a href="{rel}privacy/">Privacy</a> · <a href="{rel}contact/">Contact</a> · email: hello@funnelcompare.com{SERVICES}
+<br><br><a href="{rel}services/">Hire</a> · <a href="{rel}about/">About</a> · <a href="{rel}editorial-policy/">Editorial policy</a> · <a href="{rel}methodology/">Methodology</a> · <a href="{rel}method/">Method notes</a> · <a href="{rel}privacy/">Privacy</a> · <a href="{rel}contact/">Contact</a> · email: hello@funnelcompare.com{SERVICES_DIRECT if slug == "services/" else SERVICES}
 </div></footer>
 </body></html>"""
 
@@ -3061,63 +3073,64 @@ def page_about():
                   body, [], product="systeme")
 
 
-# ---------- 页面：可委托的三件事（Fiverr 接单入口） ----------
-# 这一页是唯一一处"可以直接付钱给我"的地方，所以它必须和全站口径完全一致：
-# 价格写在 Gig 上不写死在这里（币种随买家地区显示），文案只承诺站内已经在做的事
-# ——每个数字带来源页和阅读日期，查不到就写"未公开"，不估算。
+# ---------- 页面：直营委托服务（原 Fiverr 入口，2026-12-31 改直营） ----------
+# Fiverr 账号 funnelcompare 已被永久停用，本页改为邮件直营：
+# $149 竞品定价 Teardown / $349 档 / $35 中国供应商短名单 / 表格清洗询价。
+# 下单 mailto:hello@funnelcompare.com，PayPal 50% 预付 + 50% 交付后付。
+# Gumroad 模板 $19 与 Pricing Watch $9/月入口保留。
 def page_services():
-    gig_a = "https://www.fiverr.com/funnelcompare/research-and-compare-saas-pricing-plans-with-a-sourced-table"
-    gig_b = "https://www.fiverr.com/funnelcompare/clean-deduplicate-and-format-your-messy-spreadsheet"
-    gig_c = "https://www.fiverr.com/funnelcompare/deliver-a-competitor-research-brief-with-verified-sources"
+    mail = "mailto:hello@funnelcompare.com"
     faqs = [
+        ("How do I order?",
+         "Email hello@funnelcompare.com with the job you want and the list, product or file it starts from. You get a fixed scope, price and delivery date in reply before any payment. Payment is by PayPal: 50% upfront to start, 50% after delivery."),
         ("Can you start from a file or a list I send?",
-         "Yes — that is the normal case. Send the list of tools to compare, or the spreadsheet to clean, and the work starts from your file rather than from a template. Files stay private and are not reused on the site."),
+         "Yes — that is the normal case. Send the competitors to tear down, the product you want sourced, or the spreadsheet to clean, and the work starts from your material rather than from a template. Files stay private and are not reused on the site."),
         ("What happens when a vendor does not publish the number I need?",
          "It is written as not published, with a link to the page where it should have been. No estimate and no figure borrowed from a roundup. That is the rule the site is built on and the same rule applies to paid work."),
-        ("Why order through Fiverr instead of paying you directly?",
-         "Because Fiverr holds the money until you accept the delivery, fixes the price and the date before work starts, and has a dispute path. A direct payment gives you none of those three, and this is a stranger's work you are buying."),
+        ("For the supplier shortlist, do you buy or ship the goods?",
+         "No. It is a research report only: 3–5 suppliers compared on price, minimum order quantity, lead time and risk points. I never touch your money for goods, receive shipments, or handle customs — you contact and pay the supplier you choose directly."),
         ("Is anything on this site paid for by a vendor?",
-         "No. These three jobs are private commissions: no vendor pays for them, none of them is mentioned in exchange for money, and nothing here changes a ranking on the price pages."),
+         "No. These jobs are private commissions: no vendor pays for them, none of them is mentioned in exchange for money, and nothing here changes a ranking on the price pages."),
     ]
     body = f"""
-<h1>Commissioned work: three jobs this site is built to do</h1>
-<p class="lede">The rule that makes the price pages here usable — every figure carries the page it came from and the date it was read — is what these three jobs sell. The price and the delivery date are fixed before work starts.</p>
+<h1>Commissioned work: pricing teardowns, supplier shortlists, clean data</h1>
+<p class="lede">The rule that makes the price pages here usable — every figure carries the page it came from and the date it was read — is what these jobs sell. Ordered directly by email, scope and date fixed before work starts, paid by PayPal with 50% upfront and 50% on delivery.</p>
 <div class="box verdict">
 <strong>Start with the one that matches what you already have</strong>
-<p>A list of tools and no time to read twenty pricing pages: the comparison. A file that stopped being usable: the cleanup. A market you are about to enter: the brief. Each one is priced from $20, $15 and $25 on Fiverr, and each Gig page states its tiers, delivery date and revision count before you pay.</p>
+<p>Competitors whose pricing you need taken apart: the teardown. A product you want made in China but no supplier you trust yet: the shortlist. A file that stopped being usable: the cleanup. Email <a href="{mail}">hello@funnelcompare.com</a> with what you have, and the scope, price and date come back fixed before you pay anything.</p>
 </div>
 <div class="gig">
-<h3>1. Sourced SaaS pricing comparison — <span class="price">from $20</span></h3>
-<p>You name the tools or the category; you get one table where every vendor sits in the same shape: monthly cost, what each tier actually allows, seats included, overage rate, and the pricing page each cell came from with the date it was read. Five tools on the entry tier, twelve on the middle one, twenty plus a written brief at the top.</p>
+<h3>1. Competitor pricing teardown — <span class="price">$149</span></h3>
+<p>Three competitors taken apart properly: what each tier really costs, what it actually allows, where the upgrade cliff sits, and the weak spot each one is defending. Every figure carries the vendor page it came from and the date it was read — a document you can hand to someone who will check it.</p>
 <ul>
-<li>One set of columns for every vendor — no "contact us" left standing in for a price</li>
-<li>A link and a reading date behind every number</li>
+<li>3 competitors, delivered in 48 hours, one revision included</li>
+<li>Monthly and annual cost, seats, caps and overage in one comparable shape</li>
 <li>"Not published" written wherever a vendor hides the figure, never an estimate</li>
-<li>A short read at the end: which plan wins for which shape of account, and where the upgrade cliff is</li>
+<li>A short read at the end: which competitor wins for which shape of customer</li>
 </ul>
-<a class="cta2" href="{gig_a}" rel="noopener" target="_blank">See the tiers and order the comparison</a>
+<p><b>Expanded tier — $349:</b> 10 competitors, plus a one-page recommendation and a 30-minute call to walk through it.</p>
+<a class="cta2" href="{mail}?subject=Pricing%20teardown%20order">Email to order the teardown</a>
 </div>
 <div class="gig">
-<h3>2. Spreadsheet cleanup and de-duplication — <span class="price">from $15</span></h3>
-<p>You send a file that has stopped being usable; you get it back clean, with a list of exactly what changed. 500 rows on the entry tier, larger jobs quoted before anything starts.</p>
+<h3>2. China supplier shortlist report — <span class="price">$35</span></h3>
+<p>You name the product; you get 3–5 real suppliers from Chinese platforms (1688, Alibaba, Made-in-China) compared in one English table: unit price, minimum order quantity, lead time, factory or trader, and the risk points worth checking before you commit. Research only — I never touch your money for goods, receive shipments, or handle customs. You contact and pay the supplier you choose directly.</p>
+<ul>
+<li>3–5 suppliers with links, prices, MOQ and lead times side by side</li>
+<li>Factory-vs-trader read and the questions to ask each supplier</li>
+<li>Risk notes: unusually low prices, vague specs, payment terms to avoid</li>
+</ul>
+<a class="cta2" href="{mail}?subject=China%20supplier%20shortlist%20order">Email to order the shortlist</a>
+</div>
+<div class="gig">
+<h3>3. Spreadsheet cleanup and de-duplication — <span class="price">quoted per job</span></h3>
+<p>You send a file that has stopped being usable; you get it back clean, with a list of exactly what changed. Priced by size and mess — email the file (or its row count and column list) for a fixed quote before anything starts.</p>
 <ul>
 <li>A problem list first — duplicates, three date formats at once, stray whitespace, numbers stored as text, orphan rows — and you confirm what to fix before a cell is touched</li>
 <li>Exact duplicates removed against the key column you name; near-duplicates listed for your approval instead of deleted quietly</li>
 <li>Three files back: the untouched original, the cleaned version, and a changelog numbered by rule and rows affected</li>
 <li>Google Sheets or Excel, delivered as .xlsx or .csv</li>
 </ul>
-<a class="cta2" href="{gig_b}" rel="noopener" target="_blank">See the tiers and order the cleanup</a>
-</div>
-<div class="gig">
-<h3>3. Competitor research brief with verified sources — <span class="price">from $25</span></h3>
-<p>Three to eight competitors, and a brief where every claim opens. Positioning, pricing, channels, and the weak spot each one is defending.</p>
-<ul>
-<li>Per competitor: what they sell, who they sell it to, what each tier costs, where they advertise, what they refuse to publish</li>
-<li>Every statement linked and dated — no "industry sources" line that cannot be opened</li>
-<li>Absent data written as absent, with the page that should have carried it</li>
-<li>A document you can hand to someone who will check it, which is the only test that matters</li>
-</ul>
-<a class="cta2" href="{gig_c}" rel="noopener" target="_blank">See the tiers and order the brief</a>
+<a class="cta2" href="{mail}?subject=Spreadsheet%20cleanup%20quote">Email for a cleanup quote</a>
 </div>
 <div class="gig">
 <h3>4. Three store website templates — <span class="price">$19 one-time</span></h3>
@@ -3131,20 +3144,20 @@ def page_services():
 </div>
 <h2>How the order actually runs</h2>
 <ul>
-<li><b>Pick the tier on the Gig page.</b> Each tier states how many tools or rows, the delivery date and the revisions included, before payment.</li>
-<li><b>Send the list or the file with the order.</b> If the scope is unclear, message first — a wrong tier costs a cancellation.</li>
-<li><b>Fiverr holds the money until you accept.</b> The price and the date are fixed at that point, and a cancellation is refunded under Fiverr's own terms, not mine.</li>
-<li><b>Revisions run inside the tier you bought</b>, then the work is yours; nothing is published on this site.</li>
+<li><b>Email first.</b> Write to <a href="{mail}">hello@funnelcompare.com</a> with the job and the list, product or file it starts from.</li>
+<li><b>Scope, price and date fixed in reply.</b> Nothing starts — and nothing is owed — until you accept that quote.</li>
+<li><b>PayPal, 50% upfront and 50% on delivery.</b> The second half is due when the deliverable is in your hands.</li>
+<li><b>Revisions run inside the scope you bought</b> (the $149 teardown includes one), then the work is yours; nothing is published on this site.</li>
 </ul>
-<h2>Try the free version of job 2 before buying it</h2>
-<p>If the file only needs duplicates, blank rows, stray spaces and header names cleaned up, <a href="/csv-cleaner/">the browser cleaner</a> does that in one pass with no upload and no account — the same first step I would take on a paid cleanup. Job 2 starts where that stops: near-duplicate names, several files that have to agree, a signed changelog.</p>
+<h2>Try the free version of job 3 before buying it</h2>
+<p>If the file only needs duplicates, blank rows, stray spaces and header names cleaned up, <a href="/csv-cleaner/">the browser cleaner</a> does that in one pass with no upload and no account — the same first step I would take on a paid cleanup. Job 3 starts where that stops: near-duplicate names, several files that have to agree, a signed changelog.</p>
 <h2>What is not for sale here</h2>
 <p>No hands-on "I tested it for a month" claims, no best-of listicles, no score invented out of nothing, no promise that a page will rank or that a tool will be cheaper next quarter. Everything delivered is the kind of thing this site already publishes for free — the paid version is the same work done against your list, on your deadline, with the sources attached.</p>
 <h2>Where the free version of this already exists</h2>
 <p>Most of what people ask for is already on the site at no cost: <a href="/funnel-builder-pricing/">the funnel builder table</a>, <a href="/mailerlite-pricing/">MailerLite's real tiers</a>, <a href="/cheapest-email-marketing-tool/">the cheapest email tool</a>, and <a href="/method/">how every figure is gathered</a>. Buy the commissioned version only when the list is yours, not mine, or when the deadline is.</p>
 """
-    return layout("services/", "Commissioned work — sourced pricing comparison, spreadsheet cleanup, competitor brief",
-                  "Three jobs available for a fee: a sourced SaaS pricing table from $20, spreadsheet cleanup from $15, a competitor brief with verified sources from $25. Scope and date fixed before work starts.",
+    return layout("services/", "Commissioned work — pricing teardown, China supplier shortlist, spreadsheet cleanup",
+                  "Direct commissions by email: competitor pricing teardown $149 (3 competitors, sourced, 48 hours; $349 for 10 plus recommendation and call), China supplier shortlist report $35, spreadsheet cleanup quoted per job. PayPal, 50% upfront, 50% on delivery.",
                   body, faqs, product="systeme", cta=False)
 
 
@@ -3883,7 +3896,7 @@ ANSWER = {
         "and read date, re-checked every Monday, and printed as absent rather than estimated when the vendor's page does not state it. Custom quotes, "
         "regional pricing and deliverability are deliberately out of scope.",
     "contact/": "<b>In short:</b> one form, one inbox, read by the person who writes the pages — a correction, a price that moved, or a tool worth adding goes straight there.",
-    "services/": "<b>In short:</b> three jobs can be commissioned through Fiverr: a sourced SaaS pricing comparison from $20, a spreadsheet cleanup from $15, and a competitor brief with verified sources from $25. The price, the scope and the date are fixed before work starts, and payment is held until you accept delivery.",
+    "services/": "<b>In short:</b> commissioned directly by email: a competitor pricing teardown for $149 (3 competitors, every figure sourced, 48 hours, one revision; $349 for 10 competitors plus a one-page recommendation and a 30-minute call), a China supplier shortlist report for $35, and spreadsheet cleanup quoted per job. Payment by PayPal, 50% upfront and 50% on delivery.",
     "csv-cleaner/": "<b>In short:</b> this page is the whole job for a messy CSV: duplicate rows, empty rows and columns, stray spaces, inconsistent header names and year-first dates are fixed in the browser tab, with no upload and no sign-up, and the cleaned file downloads as UTF-8 CSV. It deliberately leaves ambiguous dates such as 03/07/2024 untouched and does not merge near-duplicates — those need a person.",
 }
 

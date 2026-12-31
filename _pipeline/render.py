@@ -3918,6 +3918,11 @@ STATIC_PAGES = [
         "Email marketing real prices",
         "Hand-checked list prices, free-tier limits, refund windows and transaction fees for six email tools, each figure stamped with the date it was read.",
     ),
+    (
+        "tools/pricing-calculator/",
+        "Email marketing pricing calculator",
+        "Free calculator: enter contacts and monthly sends for a ranked monthly estimate across MailerLite, AWeber, Systeme.io, GetResponse, Brevo and Kit, with free-plan limits and transaction fees. Prices checked 2026-12-29.",
+    ),
 ]
 
 
